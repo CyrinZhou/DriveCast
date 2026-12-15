@@ -201,9 +201,18 @@ public class ThinkerRideProtocolTest {
             ExecutionException error = assertThrows(ExecutionException.class, () -> started.get(3, TimeUnit.SECONDS));
             assertTrue(error.getCause() instanceof IOException);
             for (int port : new int[]{ThinkerRideConnection.CONTROL_PORT, ThinkerRideConnection.MIRROR_PORT, ThinkerRideConnection.VIDEO_PORT}) {
-                try (ServerSocket bound = new ServerSocket()) {
-                    bound.setReuseAddress(true);
-                    bound.bind(new InetSocketAddress(local, port));
+                // Linux releases an accept() listener after its blocked thread wakes.
+                // Keep the release assertion bounded while allowing that scheduling delay.
+                long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(1);
+                while (true) {
+                    try (ServerSocket bound = new ServerSocket()) {
+                        bound.setReuseAddress(true);
+                        bound.bind(new InetSocketAddress(local, port));
+                        break;
+                    } catch (java.net.BindException pendingClose) {
+                        if (System.nanoTime() >= deadline) throw pendingClose;
+                        Thread.sleep(10);
+                    }
                 }
             }
         }

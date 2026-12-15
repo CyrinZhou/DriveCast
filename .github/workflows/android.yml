@@ -42,6 +42,7 @@ jobs:
           name: android-checks
           path: |
             android/app/build/reports/
+            android/app/build/test-results/
             android/app/build/outputs/apk/debug/app-debug.apk
 
   release:
