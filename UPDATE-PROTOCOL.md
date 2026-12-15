@@ -56,6 +56,6 @@ python3 Tools/make_android_release.py android/app/build/outputs/apk/release/app-
 
 ## 自动发布
 
-`.github/workflows/android.yml` 在 PR（master/main）执行检查；`android-v*` 标签通过后使用仓库 Secrets 恢复专用签名并构建。签名 Secrets 列表见[源码构建](SOURCE-BUILD.md#github-actions)。创建草稿 Release、上传全部附件后才公开；同标签已有 Release 时拒绝覆盖。
+`.github/workflows/android.yml` 在 PR（master/main）执行检查；`android-v*` 标签通过后使用仓库 Secrets 恢复专用签名并构建。签名 Secrets 列表见[源码构建](SOURCE-BUILD.md#github-actions)。创建草稿 Release、上传全部附件后才公开；同标签已有 Release 时拒绝覆盖。手动运行工作流会执行检查与签名构建，并上传可校验的构建附件，不创建或修改正式 Release，可用于验证后续发布环境。
 
 本次 1.0.1 从本地同签名正式包完成发布；后续标签可沿用自动流程。发布前后检查安装包的签名指纹、实际应用版本、清单 URL 与附件哈希。下载计数仅代表 GitHub 附件请求量，不代表独立用户数。
