@@ -32,7 +32,7 @@ jobs:
           manager = Path(os.environ['ANDROID_HOME']) / 'cmdline-tools/latest/bin/sdkmanager'
           subprocess.run([str(manager), '--licenses'], input='y\n' * 100, text=True,
                          stdout=subprocess.DEVNULL, check=True)
-          subprocess.run([str(manager), 'platforms;android-37', 'build-tools;37.0.0'], check=True)
+          subprocess.run([str(manager), 'platforms;android-37.0', 'build-tools;37.0.0'], check=True)
       - name: Run Android checks
         working-directory: android
         run: bash gradlew testDebugUnitTest lintDebug assembleDebug
@@ -65,7 +65,7 @@ jobs:
           manager = Path(os.environ['ANDROID_HOME']) / 'cmdline-tools/latest/bin/sdkmanager'
           subprocess.run([str(manager), '--licenses'], input='y\n' * 100, text=True,
                          stdout=subprocess.DEVNULL, check=True)
-          subprocess.run([str(manager), 'platforms;android-37', 'build-tools;37.0.0'], check=True)
+          subprocess.run([str(manager), 'platforms;android-37.0', 'build-tools;37.0.0'], check=True)
       - name: Restore the dedicated release signing key
         env:
           KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
