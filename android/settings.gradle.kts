@@ -11,9 +11,8 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
-plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
-}
+// JDK 21 is installed explicitly by CI and required for local builds.
+// Gradle's daemon JVM settings already describe the supported runtime downloads.
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
