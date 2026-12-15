@@ -10,6 +10,7 @@ import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.net.InetAddress
 import java.net.InetSocketAddress
+import java.net.BindException
 import java.net.ServerSocket
 import java.net.Socket
 import java.util.Collections
@@ -41,12 +42,22 @@ class CarLifeDeferredChannelTest {
     private val closes = Collections.synchronizedList(mutableListOf<String>())
     private val states = Collections.synchronizedList(mutableListOf<String>())
 
-    private fun listen(port: Int): ServerSocket =
-        ServerSocket().apply {
-            reuseAddress = true
-            bind(InetSocketAddress(InetAddress.getByName("127.0.0.1"), port), 8)
-            servers += this
+    private fun listen(port: Int): ServerSocket {
+        val deadline = System.nanoTime() + java.util.concurrent.TimeUnit.SECONDS.toNanos(2)
+        while (true) {
+            val server = ServerSocket()
+            try {
+                server.reuseAddress = true
+                server.bind(InetSocketAddress(InetAddress.getByName("127.0.0.1"), port), 8)
+                servers += server
+                return server
+            } catch (failure: BindException) {
+                server.close()
+                if (System.nanoTime() >= deadline) throw failure
+                Thread.sleep(10)
+            }
         }
+    }
 
     /** 接受连接并统计 HU 版本协商帧（CMD 短头：2 字节长度 + 2 字节保留 + 4 字节消息号）。 */
     private fun acceptAndCount(server: ServerSocket) {
@@ -207,8 +218,9 @@ class CarLifeDeferredChannelTest {
 
     @After
     fun tearDown() {
-        clients.forEach { runCatching { it.close() } }
+        // Stop accepting before closing clients so teardown cannot miss a newly accepted socket.
         servers.forEach { runCatching { it.close() } }
+        synchronized(clients) { clients.forEach { runCatching { it.close() } } }
         clients.clear()
         servers.clear()
     }
