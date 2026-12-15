@@ -1,5 +1,7 @@
 # Dashboard Connection Steps & Road-Test Notes
 
+These are inherited upstream iOS notes. Their version numbers and vehicle reports do not imply equivalent DriveCast Android validation. See the [Android guide](../../android/README.en.md) for the current release.
+
 Experimental Yadea 4.3/5/6/7-inch output and reconnect: [Yadea setup guide](../yadea-projection.en.md).
 
 **English** · [简体中文](README.md) · [Back to Project Home](../../README.en.md)

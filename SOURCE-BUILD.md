@@ -1,36 +1,60 @@
-# 源码构建说明 / Build from source
+# 驰映源码构建与签名
 
-## iOS
-
-公开 iOS 版本 **1.1.2（构建 26）** 对应 `v1.1.2` 标签。应用版本与构建号来自 `App/Info.plist`。 [iOS 源码标签](https://github.com/xmz28/CarWithin/tree/v1.1.2) · [iOS 发布与源码附件](https://github.com/xmz28/CarWithin/releases/tag/v1.1.2)
-
-需要 Xcode，最低部署目标为 iOS/iPadOS 16.0。项目包含中英文界面资源、浏览器接收页、支持名单资源及完整第三方许可。请从同一版本的标签或源码附件构建，不混用其他版本的 Swift 文件和资源。
-
-```sh
-python3 Tools/generate_project.py
-xcodebuild -project TDSCarKit.xcodeproj -scheme TDSCarKit \
-  -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO \
-  -derivedDataPath build/source
-```
-
-若要编入发布包所带的 CarLink 直连组件，构建前按 [CarLink 构建说明](docs/carlink-direct.md#本地构建)生成 iPhone arm64 静态库。
-
-用于自己的设备时，在 Xcode 设置自己的开发团队与 Bundle ID 并签名。生成脚本保留本地选择，也可用 `TDS_DEVELOPMENT_TEAM` 与 `TDS_BUNDLE_IDENTIFIER` 配置。源码的开发团队为空，不包含 Apple 签名材料。
-
-### MFi 配件身份 / MFi accessory identity
-
-普通编译、界面开发和模拟协议测试可直接使用源码。本机 CarPlay 实车联调需要有权使用的有效 MFi 配件身份。官方开发入口是 [Apple MFi Program](https://mfi.apple.com/)。有真机联调需求的贡献者也可联系项目维护者确认可用的测试材料与授权范围。
-
-本项目维护者构建时沿用 [CarWithin v1.0.10 官方 IPA](https://github.com/xmz28/CarWithin/releases/tag/v1.0.10) 使用的身份资源。源码与源码压缩包均不附这些文件。配件身份用于 CarPlay 配件认证，iOS 安装签名需另行完成。
-
-持有已授权的测试身份后，将同一套 `certificate.p7b`、`leaf.cer` 和 `private.x963` 放入本地 `App/BundledIdentity/`，再运行上面的工程生成和构建命令。也可通过 `Documents/IdentityImport` 与启动参数 `--import-mfi-identity` 导入钥匙串。请将身份材料保留在本地构建环境。
-
-English: source-only builds support UI development and simulated protocol tests. On-device CarPlay requires an authorized MFi accessory identity. See the [Apple MFi Program](https://mfi.apple.com/) or contact the maintainer about test access. The maintainer’s binary reuses the identity resources from the official v1.0.10 IPA. To build with your authorized identity, stage the three matching files above in `App/BundledIdentity/` and regenerate the project. Keep identity resources out of source control.
-
-The combined distribution is AGPL-3.0-only. See `LICENSE`, `THIRD_PARTY_NOTICES.txt`, `LICENSES`, `ThirdParty`, `App/KCP-LICENSE.txt` and `App/ANTBMS-LICENSE.txt`.
-
-Public unsigned builds must specify PRODUCT_BUNDLE_IDENTIFIER=com.hanlinzhou.SameDeviceCarPlayPoC. The maintainer device build uses com.xmz28.SameDeviceCarPlayPoC independently; App/Info.plist remains the sole version source.
+[项目主页](README.md) · [发布与更新协议](UPDATE-PROTOCOL.md)
 
 ## Android
 
-公开 Android 版本 **1.0.7（构建 3）** 对应 `android-v1.0.7` 标签。复现 APK 时，打开该标签或源码 ZIP 中的 `android/` 项目。 [Android 构建说明](android/README.md#从源码构建) · [Android 对应源码](https://github.com/xmz28/CarWithin/tree/android-v1.0.7/android) · [源码 ZIP](https://github.com/xmz28/CarWithin/releases/download/android-v1.0.7/CarWithin-Android-1.0.7-source.zip)
+当前版本为 **DriveCast 1.0.1（构建 1，versionCode 2）**，包名及命名空间均为 `com.cyrin.drivecast`。[对应标签](https://github.com/CyrinZhou/DriveCast/tree/android-v1.0.1)包含本版源码。最低安装目标 Android 8.0（API 26），构建使用 JDK 21、Android SDK 37、Build Tools 37.0.0。
+
+```sh
+git clone https://github.com/CyrinZhou/DriveCast.git
+cd DriveCast/android
+./gradlew testDebugUnitTest lintDebug assembleDebug
+```
+
+Windows 使用 `gradlew.bat`，也可用 Android Studio 打开 `android/`。首次编译需下载 Gradle 和依赖。Debug APK 位于 `app/build/outputs/apk/debug/app-debug.apk`。
+
+## 专用签名
+
+独立版 1.0.0 起使用新的驰映签名，后续升级沿用同一密钥。密钥与凭据不能提交到仓库。创建本地 `android/keystore.properties`：
+
+```properties
+storeFile=../.local/signing/drivecast-release.jks
+storePassword=YOUR_PRIVATE_STORE_PASSWORD
+keyAlias=drivecast-release
+keyPassword=YOUR_PRIVATE_KEY_PASSWORD
+```
+
+`storeFile` 相对 `android/` 解析。当前维护环境的密钥在 `.local/signing/drivecast-release.jks`，请与凭据一起私下备份。没有该配置时，Debug 使用 Android 开发签名，Release 未签名；不能把这样的包作为正式升级分发。有本地配置时 Debug / Release 均使用专用密钥。
+
+```sh
+cd android
+./gradlew testDebugUnitTest lintDebug assembleRelease
+```
+
+正式 APK 位于 `app/build/outputs/apk/release/app-release.apk`。请使用[发布脚本](Tools/make_android_release.py)校验最终文件并生成发布附件。
+
+## 版本控制
+
+`android/app/build.gradle.kts` 是 Android 版本来源：`versionName` 为展示版本，`buildNumber` 为从 0 开始的构建次数，`versionCode = buildNumber + 1` 满足 Android 正整数要求。日常编译不自动递增；每个新的对外发布需要增加 `buildNumber`，并修改 `versionName`，标签为 `android-v<versionName>`。重试同一未公开发布无需再次增加；已公开版本不覆盖。
+
+更新清单必须来自实际 APK，不能把界面构建次数误填进 `versionCode`。包名、专用签名一致且内部版本号更高，才能覆盖更新。
+
+## GitHub Actions
+
+仓库的 Android 工作流在 PR 中运行单元测试与 Lint，在 `android-v*` 标签中完成检查、签名、清单生成与发布。四个仓库 Secrets：
+
+| Secret | 内容 |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | 专用 JKS 文件的 Base64 内容 |
+| `ANDROID_KEYSTORE_PASSWORD` | JKS 密码 |
+| `ANDROID_KEY_ALIAS` | 签名别名 |
+| `ANDROID_KEY_PASSWORD` | 对应私钥密码 |
+
+这些值通过 GitHub 加密 Secrets 保存，工作流结束后清理临时签名文件。运行时 APK 不包含仓库管理凭据。
+
+## 继承的 iOS 源码
+
+`App/`、`Sources/` 与 Swift 工具继承自 [CarWithin](https://github.com/xmz28/CarWithin)，本次驰映只发布 Android APK。iOS 现有标识、签名和更新协议仍属于历史实现；不要把 Android Release 当作 iOS 升级包。
+
+macOS 上可用 `python3 Tools/generate_project.py` 生成 Xcode 工程，再以自己的团队及 Bundle ID 构建。真实 CarPlay 联调需要有权使用的 MFi 配件身份，源码不附带该材料。身份文件、设备签名与发布密钥都应保留在本地授权环境。各原始模块的许可与出处见 [Android 第三方声明](android/THIRD_PARTY_NOTICES.md)及仓库原有许可文件。

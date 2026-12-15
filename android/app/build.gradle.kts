@@ -1,27 +1,53 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
 
+// Local release credentials are deliberately excluded from version control.
+val releaseKeyFile = rootProject.file("keystore.properties")
+val releaseKey = Properties().apply {
+    if (releaseKeyFile.isFile) releaseKeyFile.inputStream().use { load(it) }
+}
+// User-visible builds start at zero; Android requires a positive versionCode.
+val buildNumber = 1
+
 android {
-    namespace = "com.example.carwithin"
+    namespace = "com.cyrin.drivecast"
     compileSdk {
         version = release(37)
     }
     buildToolsVersion = "37.0.0"
 
     defaultConfig {
-        applicationId = "com.xmz28.carwithin"
+        applicationId = "com.cyrin.drivecast"
         minSdk = 26
         targetSdk = 36
-        versionCode = 15
-        versionName = "1.2.0"
+        versionCode = buildNumber + 1
+        versionName = "1.0.1"
+        buildConfigField("int", "BUILD_NUMBER", buildNumber.toString())
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        if (releaseKeyFile.isFile) {
+            create("drivecastRelease") {
+                storeFile = rootProject.file(releaseKey.getProperty("storeFile"))
+                storePassword = releaseKey.getProperty("storePassword")
+                keyAlias = releaseKey.getProperty("keyAlias")
+                keyPassword = releaseKey.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
+        debug {
+            signingConfigs.findByName("drivecastRelease")?.let { signingConfig = it }
+        }
         release {
+            signingConfig = signingConfigs.findByName("drivecastRelease")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))

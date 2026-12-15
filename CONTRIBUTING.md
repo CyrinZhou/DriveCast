@@ -1,27 +1,28 @@
 # 贡献指南
 
-一个 PR 尽量解决一个可独立审阅的问题。新增车型预设时，可以把对应测试放在一起。如果同时要改共享协议、音频、重连、签名或打包，请拆成独立提交，方便分别验证和回退。
+请向 [CyrinZhou/DriveCast](https://github.com/CyrinZhou/DriveCast) 的 `master` 分支提交 PR，通过 [Issues](https://github.com/CyrinZhou/DriveCast/issues) 反馈问题。一个 PR 尽量解决一个可独立审阅的问题。
 
-## 自定义车型预设
+## 改动与验证
 
-可用现有协议引擎的车型，可以按[车型预设包指南](docs/vehicle-presets.md)制作和发布 `.cwprofile`，让用户自行导入和更新。新增协议引擎时，请提交 App 代码和对应的协议测试。
+- 说明平台、车型、仪表尺寸、年款和固件；未知的信息请标明未知。
+- 区分编译通过、模拟仪表、实车出画、持续投屏与断线回连；提供脱敏日志和可重复步骤。
+- 改动共享协议、音频、回连或打包时，说明其他品牌的影响，并运行相关回归。
+- 引入其他项目的实现或协议资料时，保留出处、作者和许可。不要提交 Wi-Fi 密码、签名密钥、管理 Token 或配件身份文件。
 
-## PR 说明
+## 本地检查
 
-- **改动**。说明涉及的平台、车型或功能。适配仪表时注明年款、仪表型号和固件版本，手边查不到的可以标为未知。
-- **影响范围**。说明改动只影响某个预设，还是会影响共享逻辑。如果使用了其他项目的源码或协议资料，请注明来源和许可。
-- **已验证**。注明测试版本、设备和结果。编译、模拟仪表、实车出画、持续投屏和断线回连分别记录。有日志时提供相关片段，先移除 Wi-Fi 密码、配件身份文件及个人信息。
-- **待验证**。列出手边缺少的设备，以及仍需复测的场景。
-
-## 提交与检查
-
-推荐使用 `type(scope): 摘要`，例如 `fix(ios): 修复仪表断线回连`。摘要可用中文或英文。维护者整合外部贡献时保留作者提交，适配主线的修改单独提交。支持仓库技能的工具可选用 [`$git-commit`](.agents/skills/git-commit/SKILL.md)。
-
-向 `main` 发起 PR 后，可在 Checks 查看 Swift 核心测试和极核旧版 6.2 寸兼容检查。本地可以运行：
+Android 使用 JDK 21 和 Android SDK 37，在 `android/` 运行：
 
 ```sh
-python3 Tools/verify_legacy62.py
-bash Tools/test.sh
+./gradlew testDebugUnitTest lintDebug assembleDebug
 ```
 
-测试需要 macOS 和 Swift 工具链。新车型出画及长时间运行仍需对应设备实测。
+Windows 使用 `gradlew.bat`。PR 的 Android Checks 会运行相同检查。涉及更新时覆盖清单身份、附件地址、哈希及版本比较场景。正式发布流程见 [UPDATE-PROTOCOL.md](UPDATE-PROTOCOL.md)。
+
+保留的 Swift 协议实现可在 macOS 上用 `bash Tools/test.sh`、`bash Tools/test_yadea.sh` 和 `python3 Tools/verify_legacy62.py` 验证。Swift 工作流只验证继承模块，不代表已发布 DriveCast iOS 应用。
+
+## 车型与问题反馈
+
+现有协议可参考[预设格式](docs/vehicle-presets.md)，新增协议引擎需要相应测试。Android 和 iOS 的预设导入能力以各自实际实现为准，不能只凭另一平台文档宣称可用。
+
+问题请包含手机型号、Android 版本、车联组件、仪表信息、复现步骤，以及从哪个版本开始出现。可通过 [cyrin.zhou@foxmail.com](mailto:cyrin.zhou@foxmail.com) 提交不适合公开的信息。

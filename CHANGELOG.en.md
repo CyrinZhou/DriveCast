@@ -2,9 +2,27 @@
 
 **English** · [简体中文](CHANGELOG.md) · [Back to Project Home](README.en.md)
 
-For release packages, checksums, and full release assets, see [GitHub Releases](https://github.com/xmz28/CarWithin/releases).
+For release packages, checksums, and full release assets, see [GitHub Releases](https://github.com/CyrinZhou/DriveCast/releases).
 
-## Android 1.2.0 (DriveCast, unreleased)
+## DriveCast Android 1.0.1 (build count 1)
+
+- Moved project, feedback, APK releases, update checks and history to CyrinZhou/DriveCast.
+- Added the supplied Douyin link and original follow code, with preview and gallery saving.
+- Added signed release automation, APK-derived manifests and update identity regression coverage; refreshed current project documentation.
+- Keeps the independent app ID and signing key, updating 1.0.0 in place. Install this version manually to enable the new update source.
+
+## DriveCast Android 1.0.0 (independent first build, unreleased)
+
+- New application ID and namespace `com.cyrin.drivecast`, with a dedicated new signing key; installs alongside the old app with separate settings and permissions.
+- Restarted versioning at 1.0.0 and build count 0. Android versionCode starts at 1 to meet build tool requirements.
+- Added Cyrin's original Alipay and WeChat appreciation images, with preview and gallery saving that preserves the supplied bytes.
+- Retained Yadea reconnect, CarLife, M Power, media projection and message notification behavior.
+
+## Upstream and old-package history
+
+The following inherited version numbers are separate from independent DriveCast releases; original links retain their provenance.
+
+### Android 1.2.0 (old-package test build, unreleased)
 
 - Redesigned home, settings and theme; retained the Android application ID for upgrades.
 - Added one-tap reconnect and in-app first-time Yadea AP selection.

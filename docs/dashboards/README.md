@@ -2,6 +2,8 @@
 
 [English](README.en.md) · **简体中文** · [返回项目首页](../../README.md)
 
+本文为继承的上游 iOS 历史资料，版本号与实测记录不代表 DriveCast Android 已全面验证。驰映用户请先阅读 [Android 使用说明](../../android/README.md)和[雅迪连接说明](../yadea-projection.md)。
+
 本文档汇总 CarWithin（iOS）内置电动车与摩托车仪表档位的具体连接顺序、默认 IP 与实测范围。所有仪表投屏均要求 **iPhone 先加入仪表的 Wi-Fi**（并在「Wi-Fi 与网络」或「Wi-Fi 预设」保存该网络），声音默认走 iPhone 扬声器或已连接的蓝牙耳机／头盔，触控主要在手机端完成（部分车型如极核 AE6 Pro 支持车把按键透传）。
 
 > 车型档位标有「实验」时，表示尚缺少该档位的实车出画记录，或现有实测仍待长期验证。也可以在「设置 → 车型预设」导入外部 `.cwprofile` 预设包，详见 [车型预设包规范](../vehicle-presets.md)。

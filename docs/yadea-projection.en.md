@@ -1,6 +1,6 @@
 # Yadea dashboard projection and automatic reconnect
 
-Experimental iOS CarPlay / Android CarLife output based on [YadaFlow](https://github.com/BanananaKK/YadaFlow), cross-checked against protocol behavior in [Yadea Screen Helper](https://github.com/ydl52/yadea-screen-helper). CarWithin vehicle acceptance is pending.
+DriveCast Yadea output is based on [YadaFlow](https://github.com/BanananaKK/YadaFlow), cross-checked against protocol behavior in [Yadea Screen Helper](https://github.com/ydl52/yadea-screen-helper). A user confirmed Android connection, projection and reconnect on an existing dashboard; other sizes and firmware need separate validation. iOS notes describe inherited upstream code; this release ships Android only.
 
 | Preset | Default projection region | Other reported panel sizes |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Instrument `0x20` dimensions take precedence. Output is capped at 10 FPS or a lo
 
 ## Android
 
-Select the Yadea size in Current Output and grant fine location and nearby Wi-Fi permissions. Enable Wi-Fi and system location. CarWithin follows the regular instrument flow: it scans for the AP and connects automatically using the derived default passphrase. Android asks for approval the first time. Tap the usual Scan Instrument button to retry immediately. Once connected, CarWithin saves the SSID, BSSID and credential, then reconnects when that AP returns.
+Select the Yadea size in Settings, grant precise location and nearby Wi-Fi permissions, and enable Wi-Fi and system location. Tap Connect on Home to scan and reconnect proactively. First use presents an in-app AP chooser, followed by Android's connection confirmation. No prior scan inside connection settings is required. The app saves the SSID, BSSID and credential after connection, then attempts recovery when the AP returns.
 
 The credential is saved only in private app storage, excluded from backups and device migration. Reconnect requires both the saved SSID and full BSSID. Android 11+ also receives an auto-join suggestion, subject to system-managed background behavior.
 
@@ -27,7 +27,7 @@ Ordinary iOS apps cannot scan nearby Wi-Fi. Signing needs the Hotspot Configurat
 
 ## Reconnect limits and acceptance
 
-The user reports that Yadea Screen Helper reconnects after the official app is fully closed and the dashboard is power-cycled. CarWithin Android now derives the default passphrase, saves it after connection, checks the saved SSID/BSSID and scans for AP restarts. On first discovery of multiple same-brand APs, it uses the strongest scan result once, then pins its SSID/BSSID. Real vehicle acceptance is pending.
+The user confirmed connection and automatic reconnect in the existing DriveCast adaptation. Home now triggers scanning directly, with explicit first-time AP selection and subsequent preference for the saved SSID/BSSID. Screen sizes, firmware, Android battery policies and background behavior require individual verification.
 
 Hardware checks should cover first connection and first projected frame; closing the official app and launching only CarWithin after cycling instrument power; reconnect when the AP returns; a second nearby AP; leaving and returning; lock-screen recovery; and DHCP address changes. Include the model, firmware, OS and reproduction steps.
 
