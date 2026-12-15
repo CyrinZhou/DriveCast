@@ -1,0 +1,12 @@
+驰映 · DriveCast
+Copyright © 2026 Cyrin
+Project: https://github.com/CyrinZhou/DriveCast
+Contact: cyrin.zhou@foxmail.com
+
+This application includes code derived from CarWithin.
+Original CarWithin copyright: Copyright © 2026 xmz28 and its contributors.
+Upstream source: https://github.com/xmz28/CarWithin
+
+The combined distribution is AGPL-3.0-only. Original author attributions and
+individual third-party licenses remain applicable to their respective modules.
+See android/THIRD_PARTY_NOTICES.md and the bundled license texts for details.

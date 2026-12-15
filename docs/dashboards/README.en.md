@@ -1,5 +1,7 @@
 # Dashboard Connection Steps & Road-Test Notes
 
+> DriveCast 文档归档说明：本页保留原始平台、版本与实验记录，不代表当前 Android 全部支持或实车验证。使用步骤以[驰映手册](../USER-GUIDE.md)为准，资料分类见[文档中心](../README.md)。
+
 These are inherited upstream iOS notes. Their version numbers and vehicle reports do not imply equivalent DriveCast Android validation. See the [Android guide](../../android/README.en.md) for the current release.
 
 Experimental Yadea 4.3/5/6/7-inch output and reconnect: [Yadea setup guide](../yadea-projection.en.md).

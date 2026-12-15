@@ -2,8 +2,7 @@ import UIKit
 import Photos
 
 enum DeveloperSupport {
-    static let email = "hl8380@qq.com"
-    static let alipay = URL(string: "https://qr.alipay.com/fkx16608y1puemmltuocze0")!
+    static let email = "cyrin.zhou@foxmail.com"
 
     static func groups(in directory: SupporterDirectory?) -> [(tier: Int, people: [SupporterDirectory.Supporter])] {
         guard let directory else { return [] }
@@ -210,7 +209,7 @@ final class ContributionsViewController: UITableViewController {
         }
     }
     override func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
-        if section == 2 { return CWL("作者旗下多个项目共用这份赞赏名单，感谢大家对开发与维护的支持。") }
+        if section == 2 { return CWL("本页仅展示驰映项目获得同意的公开支持名单；上游代码贡献另行署名。") }
         if section == 3 {
             return CWL("名单更新于 {1}。昵称有误、漏登或需要匿名、移除，可通过邮箱联系作者。", [directory?.updatedAt ?? "—"])
         }
@@ -374,7 +373,7 @@ final class SupportInformationViewController: UITableViewController {
         content.directionalLayoutMargins.top = 16; content.directionalLayoutMargins.bottom = 16
         if indexPath.section == 0 {
             content.text = CWL("每一份支持，都值得感谢")
-            content.secondaryText = CWL("这份名单由作者旗下多个项目共用，感谢你帮助项目持续改进。")
+            content.secondaryText = CWL("驰映支持名单独立维护，昵称仅在获得同意后公开，不展示支付信息。")
             content.image = SettingsIcon.image("heart.fill", .systemOrange)
         } else {
             let rule = rules[indexPath.row]
@@ -389,15 +388,12 @@ final class SupportInformationViewController: UITableViewController {
 /// Offline payment cards and the same compact list used by the About page.
 final class DeveloperSupportViewController: UITableViewController {
     private var savingQRCode = false
-    private let openAlipayOnEntry: Bool
-    private static let didAutoOpenAlipayKey = "DeveloperSupport.didAutoOpenAlipay"
     private let store = SupporterDirectoryStore()
     private var refreshTask: Task<Void, Never>?
 
-    init(openAlipayOnEntry: Bool = true) {
-        self.openAlipayOnEntry = openAlipayOnEntry
+    init() {
         super.init(style: .insetGrouped)
-        title = CWL("请我喝杯咖啡")
+        title = CWL("驰映赞赏与支持")
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
     deinit { refreshTask?.cancel() }
@@ -415,14 +411,6 @@ final class DeveloperSupportViewController: UITableViewController {
             refreshTask = nil
         }
     }
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        // Only the first coffee-entry visit opens Alipay automatically, including across app launches.
-        if openAlipayOnEntry && !UserDefaults.standard.bool(forKey: Self.didAutoOpenAlipayKey) {
-            UserDefaults.standard.set(true, forKey: Self.didAutoOpenAlipayKey)
-            openAlipay()
-        }
-    }
     @objc private func showInformation() { navigationController?.pushViewController(SupportInformationViewController(), animated: true) }
     override func numberOfSections(in tableView: UITableView) -> Int { 3 }
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int { 1 }
@@ -430,7 +418,7 @@ final class DeveloperSupportViewController: UITableViewController {
         section == 2 ? CWL("感谢赞赏支持") : nil
     }
     override func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
-        section == 2 ? CWL("作者旗下多个项目共用这份赞赏名单，感谢大家对开发与维护的支持。") : nil
+        section == 2 ? CWL("仅展示驰映项目获得同意的公开支持名单。") : nil
     }
     override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
         super.traitCollectionDidChange(previousTraitCollection)
@@ -488,7 +476,7 @@ final class DeveloperSupportViewController: UITableViewController {
         image.isUserInteractionEnabled = true
         image.tag = wechat ? 1 : 0
         image.accessibilityTraits.insert(.button)
-        image.accessibilityHint = wechat ? CWL("轻点保存，长按确认保存") : CWL("轻点打开支付宝")
+        image.accessibilityHint = CWL("轻点保存收款码到相册")
         let tap = UITapGestureRecognizer(target: self, action: #selector(tappedQRCode(_:)))
         if wechat {
             let hold = UILongPressGestureRecognizer(target: self, action: #selector(heldQRCode(_:)))
@@ -497,8 +485,8 @@ final class DeveloperSupportViewController: UITableViewController {
         }
         image.addGestureRecognizer(tap)
         var configuration = UIButton.Configuration.tinted()
-        configuration.title = wechat ? CWL("保存赞赏码") : CWL("打开支付宝")
-        configuration.image = UIImage(systemName: wechat ? "arrow.down.to.line" : "arrow.up.right")
+        configuration.title = wechat ? CWL("保存赞赏码") : CWL("保存支付宝收款码")
+        configuration.image = UIImage(systemName: "arrow.down.to.line")
         configuration.imagePadding = 5
         configuration.baseForegroundColor = color
         configuration.baseBackgroundColor = color
@@ -507,7 +495,7 @@ final class DeveloperSupportViewController: UITableViewController {
             var result = incoming; result.font = UIFont.preferredFont(forTextStyle: .subheadline); return result
         }
         let button = UIButton(configuration: configuration, primaryAction: UIAction { [weak self] _ in
-            if wechat { self?.saveQRCode() } else { self?.openAlipay() }
+            self?.saveQRCode(wechat: wechat)
         })
         button.heightAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
         let stack = UIStackView(arrangedSubviews: [title, image, button])
@@ -523,7 +511,7 @@ final class DeveloperSupportViewController: UITableViewController {
     }
 
     @objc private func tappedQRCode(_ gesture: UITapGestureRecognizer) {
-        if gesture.view?.tag == 1 { saveQRCode() } else { openAlipay() }
+        saveQRCode(wechat: gesture.view?.tag == 1)
     }
 
     @objc private func heldQRCode(_ gesture: UILongPressGestureRecognizer) {
@@ -532,21 +520,12 @@ final class DeveloperSupportViewController: UITableViewController {
         let prompt = UIAlertController(title: CWL("保存二维码图片？"),
             message: CWL("保存到系统相册，方便稍后在支付应用中扫码。"), preferredStyle: .alert)
         prompt.addAction(UIAlertAction(title: CWL("取消"), style: .cancel))
-        prompt.addAction(UIAlertAction(title: CWL("保存到相册"), style: .default) { [weak self] _ in self?.saveQRCode() })
+        prompt.addAction(UIAlertAction(title: CWL("保存到相册"), style: .default) { [weak self] _ in self?.saveQRCode(wechat: true) })
         present(prompt, animated: true)
     }
 
-    private func openAlipay() {
-        UIApplication.shared.open(DeveloperSupport.alipay) { [weak self] opened in
-            guard !opened else { return }
-            DispatchQueue.main.async {
-                self?.showNotice(CWL("未能打开支付宝"), CWL("请稍后重试，也可以使用支付宝扫描上方收款码。"))
-            }
-        }
-    }
-
-    private func saveQRCode() {
-        guard !savingQRCode, let image = UIImage(named: "support-wechat.png") else { return }
+    private func saveQRCode(wechat: Bool) {
+        guard !savingQRCode, let image = UIImage(named: wechat ? "support-wechat.png" : "support-alipay.png") else { return }
         savingQRCode = true
         Task { @MainActor [weak self] in
             guard let self else { return }
@@ -554,7 +533,7 @@ final class DeveloperSupportViewController: UITableViewController {
             let status = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
             guard status == .authorized || status == .limited else {
                 let prompt = UIAlertController(title: CWL("需要保存照片的权限"),
-                    message: CWL("请在系统设置中允许 CarWithin 添加照片，然后重试。"), preferredStyle: .alert)
+                    message: CWL("请在系统设置中允许 DriveCast 添加照片，然后重试。"), preferredStyle: .alert)
                 prompt.addAction(UIAlertAction(title: CWL("取消"), style: .cancel))
                 prompt.addAction(UIAlertAction(title: CWL("打开设置"), style: .default) { _ in
                     if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
@@ -564,7 +543,7 @@ final class DeveloperSupportViewController: UITableViewController {
             }
             do {
                 try await PHPhotoLibrary.shared().performChanges { PHAssetChangeRequest.creationRequestForAsset(from: image) }
-                showNotice(CWL("已保存到相册"), CWL("可在微信「扫一扫」中从相册选择这张赞赏码。"))
+                showNotice(CWL("已保存到相册"), wechat ? CWL("可在微信「扫一扫」中从相册选择这张赞赏码。") : CWL("可在支付宝「扫一扫」中从相册选择这张收款码。"))
             } catch {
                 showNotice(CWL("保存失败"), CWL("请稍后重试，或检查相册权限及可用存储空间。"))
             }

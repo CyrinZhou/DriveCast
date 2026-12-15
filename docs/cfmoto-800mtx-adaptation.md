@@ -1,5 +1,7 @@
 # 春风 800MT-X（实验）适配记录
 
+> DriveCast 文档归档说明：本页保留原始平台、版本与实验记录，不代表当前 Android 全部支持或实车验证。使用步骤以[驰映手册](USER-GUIDE.md)为准，资料分类见[文档中心](README.md)。
+
 当前为实验性适配档位（基于 CarWithin iOS 主线），面向 **CFMOTO 800MT-X** 原厂 7 寸竖屏拉力 TFT 仪表（MotoPlay / EasyConn / PXC 协议）。iOS 端已完成首次实车出画抓日志并针对断连与显示比例优化，Android 端本轮未改动。
 
 ## 档案与参数

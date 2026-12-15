@@ -1,5 +1,7 @@
 # Benelli 552X contribution
 
+> DriveCast 文档归档说明：本页保留原始平台、版本与实验记录，不代表当前 Android 全部支持或实车验证。使用步骤以[驰映手册](USER-GUIDE.md)为准，资料分类见[文档中心](README.md)。
+
 This patch adds four independently persisted presets under Benelli: 2024, 2024 Test 2,
 2025 and 2026. Existing output IDs 0–53 are unchanged; the new IDs are 54–57.
 

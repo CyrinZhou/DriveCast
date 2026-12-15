@@ -1,5 +1,7 @@
 # ICCOA CarLink 局域网直连
 
+> DriveCast 文档归档说明：本页保留原始平台、版本与实验记录，不代表当前 Android 全部支持或实车验证。使用步骤以[驰映手册](USER-GUIDE.md)为准，资料分类见[文档中心](README.md)。
+
 CarWithin 在 iPhone 内运行 CarLink 发送端，从本机 CarPlay 输出 H.264 画面并接收触控。第一次配对时，在 CarWithin 输入车机显示的六位配对码。声音走 iPhone 当前音频路由，可选车机蓝牙。
 
 ## 连接步骤

@@ -58,5 +58,7 @@ internal object AppIdentity {
     const val EMAIL = "cyrin.zhou@foxmail.com"
     const val REPOSITORY = "https://github.com/CyrinZhou/DriveCast"
     const val ISSUES = "$REPOSITORY/issues"
+    const val USER_GUIDE = "$REPOSITORY/blob/master/docs/USER-GUIDE.md"
+    const val SUPPORT = "$REPOSITORY/blob/master/docs/SUPPORT.md"
     const val DOUYIN = "https://v.douyin.com/WT3rs7PtbR4"
 }

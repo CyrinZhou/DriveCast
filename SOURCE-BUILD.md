@@ -4,7 +4,7 @@
 
 ## Android
 
-当前版本为 **DriveCast 1.0.1（构建 1，versionCode 2）**，包名及命名空间均为 `com.cyrin.drivecast`。[对应标签](https://github.com/CyrinZhou/DriveCast/tree/android-v1.0.1)包含本版源码。最低安装目标 Android 8.0（API 26），构建使用 JDK 21、Android SDK 37、Build Tools 37.0.0。
+当前版本为 **DriveCast 1.0.2（构建 2，versionCode 3）**，包名及命名空间均为 `com.cyrin.drivecast`。[对应标签](https://github.com/CyrinZhou/DriveCast/tree/android-v1.0.2)包含本版源码。最低安装目标 Android 8.0（API 26），构建使用 JDK 21、Android SDK 37、Build Tools 37.0.0。
 
 ```sh
 git clone https://github.com/CyrinZhou/DriveCast.git
@@ -55,6 +55,6 @@ cd android
 
 ## 继承的 iOS 源码
 
-`App/`、`Sources/` 与 Swift 工具继承自 [CarWithin](https://github.com/xmz28/CarWithin)，本次驰映只发布 Android APK。iOS 现有标识、签名和更新协议仍属于历史实现；不要把 Android Release 当作 iOS 升级包。
+`App/`、`Sources/` 与 Swift 工具继承自 [CarWithin](https://github.com/xmz28/CarWithin)，本次驰映只发布 Android APK。iOS 传输与工程属于继承实现；项目与支持入口已统一到驰映，更新只识别驰映 iOS 清单。当前没有 IPA，不能把 Android Release 当作 iOS 升级包。
 
 macOS 上可用 `python3 Tools/generate_project.py` 生成 Xcode 工程，再以自己的团队及 Bundle ID 构建。真实 CarPlay 联调需要有权使用的 MFi 配件身份，源码不附带该材料。身份文件、设备签名与发布密钥都应保留在本地授权环境。各原始模块的许可与出处见 [Android 第三方声明](android/THIRD_PARTY_NOTICES.md)及仓库原有许可文件。

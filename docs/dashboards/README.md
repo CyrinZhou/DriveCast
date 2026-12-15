@@ -1,5 +1,7 @@
 # 各车型仪表连接步骤与实测说明
 
+> DriveCast 文档归档说明：本页保留原始平台、版本与实验记录，不代表当前 Android 全部支持或实车验证。使用步骤以[驰映手册](../USER-GUIDE.md)为准，资料分类见[文档中心](../README.md)。
+
 [English](README.en.md) · **简体中文** · [返回项目首页](../../README.md)
 
 本文为继承的上游 iOS 历史资料，版本号与实测记录不代表 DriveCast Android 已全面验证。驰映用户请先阅读 [Android 使用说明](../../android/README.md)和[雅迪连接说明](../yadea-projection.md)。

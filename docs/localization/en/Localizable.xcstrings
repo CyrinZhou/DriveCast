@@ -13338,6 +13338,150 @@
           }
         }
       }
+    },
+    "本页仅展示驰映项目获得同意的公开支持名单；上游代码贡献另行署名。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only consenting DriveCast supporters are listed here. Upstream code contributors retain separate credits."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本页仅展示驰映项目获得同意的公开支持名单；上游代码贡献另行署名。"
+          }
+        }
+      }
+    },
+    "驰映支持名单独立维护，昵称仅在获得同意后公开，不展示支付信息。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DriveCast maintains its own opt-in supporter list without payment details."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "驰映支持名单独立维护，昵称仅在获得同意后公开，不展示支付信息。"
+          }
+        }
+      }
+    },
+    "仅展示驰映项目获得同意的公开支持名单。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only consenting supporters of DriveCast are listed."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅展示驰映项目获得同意的公开支持名单。"
+          }
+        }
+      }
+    },
+    "驰映赞赏与支持": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DriveCast support"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "驰映赞赏与支持"
+          }
+        }
+      }
+    },
+    "轻点保存收款码到相册": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to save the code to Photos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻点保存收款码到相册"
+          }
+        }
+      }
+    },
+    "保存支付宝收款码": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save Alipay code"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存支付宝收款码"
+          }
+        }
+      }
+    },
+    "请在系统设置中允许 DriveCast 添加照片，然后重试。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow DriveCast to add photos in system settings, then try again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在系统设置中允许 DriveCast 添加照片，然后重试。"
+          }
+        }
+      }
+    },
+    "可在支付宝「扫一扫」中从相册选择这张收款码。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select this payment code from Photos in Alipay Scan."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可在支付宝「扫一扫」中从相册选择这张收款码。"
+          }
+        }
+      }
+    },
+    "DriveCast 暂未发布 iOS 安装包。项目中的 Android APK 不能安装到 iPhone。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DriveCast has no iOS release yet. Android APKs cannot be installed on an iPhone."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DriveCast 暂未发布 iOS 安装包。项目中的 Android APK 不能安装到 iPhone。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -28,7 +28,7 @@ struct AppRelease: Decodable, Identifiable, Sendable {
     let assets: [Asset]
     var update: IOSUpdateMetadata?
 
-    static let repository = URL(string: "https://github.com/xmz28/CarWithin")!
+    static let repository = URL(string: "https://github.com/CyrinZhou/DriveCast")!
     var version: String { tag_name.hasPrefix("v") ? String(tag_name.dropFirst()) : tag_name }
     var pageURL: URL { Self.repository.appendingPathComponent("releases/tag").appendingPathComponent(tag_name) }
     var isStable: Bool { !draft && !prerelease && ReleaseVersion(version) != nil }
@@ -65,7 +65,7 @@ struct IOSUpdateMetadata: Codable, Sendable {
     func validate(for release: AppRelease) throws {
         var specifiedRelease = release
         specifiedRelease.update = self
-        guard schemaVersion == 1, product == "CarWithin", platform == "ios", build > 0,
+        guard schemaVersion == 1, product == "DriveCast", platform == "ios", build > 0,
               ReleaseVersion(version) != nil, version == release.version, releaseTag == release.tag_name,
               ReleaseVersion(minimumOSVersion) != nil, !notes.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               sha256.count == 64, sha256.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }),
@@ -95,7 +95,7 @@ enum ReleaseError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .missing: return CWL("GitHub 暂无公开版本。")
+        case .missing: return CWL("DriveCast 暂未发布 iOS 安装包。项目中的 Android APK 不能安装到 iPhone。")
         case .missingMetadata: return CWL("当前公开版本尚未提供 ios-update.json，请在 GitHub 查看发布记录。")
         case .invalid: return CWL("版本信息无效，请查看 GitHub 发布记录。")
         case .response(let status) where status == 403 || status == 429:
@@ -146,22 +146,22 @@ struct AppReleaseService {
     func latestTag() async throws -> String { try await publishedLatest().tag_name }
 
     private func publishedLatest() async throws -> AppRelease {
-        let (data, _) = try await read("https://api.github.com/repos/xmz28/CarWithin/releases/latest")
+        let (data, _) = try await read("https://api.github.com/repos/CyrinZhou/DriveCast/releases/latest")
         let release = try Self.decoder().decode(AppRelease.self, from: data)
-        guard release.isStable else { throw ReleaseError.invalid }
+        guard release.isStable, release.ipa != nil else { throw ReleaseError.missing }
         return release
     }
 
     func history(page: Int) async throws -> Page {
-        let (data, response) = try await read("https://api.github.com/repos/xmz28/CarWithin/releases?per_page=30&page=\(page)")
-        let releases = try Self.decoder().decode([AppRelease].self, from: data).filter(\.isStable)
+        let (data, response) = try await read("https://api.github.com/repos/CyrinZhou/DriveCast/releases?per_page=30&page=\(page)")
+        let releases = try Self.decoder().decode([AppRelease].self, from: data).filter { $0.isStable && $0.ipa != nil }
         return Page(releases: releases, hasNext: response.value(forHTTPHeaderField: "Link")?.contains("rel=\"next\"") == true)
     }
 
     private func read(_ address: String) async throws -> (Data, HTTPURLResponse) {
         var request = URLRequest(url: URL(string: address)!, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-        request.setValue("CarWithin-iOS", forHTTPHeaderField: "User-Agent")
+        request.setValue("DriveCast-iOS", forHTTPHeaderField: "User-Agent")
         let (data, response) = try await session.data(for: request)
         try Task.checkCancellation()
         guard let http = response as? HTTPURLResponse else { throw ReleaseError.invalid }

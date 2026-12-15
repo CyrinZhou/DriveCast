@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15",
-  "repositoryBlobBase": "https://github.com/xmz28/CarWithin/blob/main/",
+  "updatedAt": "2026-12-16",
+  "repositoryBlobBase": "https://github.com/CyrinZhou/DriveCast/blob/master/",
   "vehicles": [
     {
       "id": "ninebot-43-5",
@@ -62,11 +62,11 @@
       "connectionEn": "Instrument AP (TCP 8888 control + UDP 8889 JPEG)",
       "defaultIP": "当前仪表 Wi-Fi 网关（常见 192.168.7.1）",
       "defaultIPEn": "Current AP gateway (commonly 192.168.7.1)",
-      "officialApp": "首次选择本车蓝牙和 Wi-Fi，后续尝试自动连接",
-      "officialAppEn": "Select the instrument Bluetooth and Wi-Fi initially; automatic reconnection afterward",
-      "minVersion": "源码新增（未发布）",
-      "notes": "独立尺寸、协商画布；Android 启动时重连已选音频蓝牙并恢复热点，iOS 请求保存热点；实车回连待验收。",
-      "notesEn": "Negotiated canvas; Android restores selected audio Bluetooth then Wi-Fi on launch; iOS requests saved Wi-Fi. Vehicle recovery acceptance pending.",
+      "officialApp": "首页选择本车 AP 并确认，后续点击连接回连",
+      "officialAppEn": "Choose your AP once; tap Home Connect to recover the saved target",
+      "minVersion": "DriveCast Android 1.0.0+",
+      "notes": "用户确认已有仪表连接与回连；首次 AP 选择与保存 SSID/BSSID，其他尺寸和固件分别验证。",
+      "notesEn": "User confirmed connection and recovery on an existing dashboard; first-time AP selection and saved SSID/BSSID, with other sizes/firmware needing verification.",
       "docPath": "docs/yadea-projection.md",
       "docPathEn": "docs/yadea-projection.en.md",
       "docLabel": "投屏与回连",

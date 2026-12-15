@@ -3,6 +3,7 @@ name: Swift checks
 on:
   pull_request:
     branches: [master, main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -26,3 +27,11 @@ jobs:
         run: bash Tools/test.sh
       - name: Verify Yadea control and image protocol
         run: bash Tools/test_yadea.sh
+      - name: Verify current support data and iOS update identity
+        run: |
+          swiftc -parse-as-library App/SupporterDirectory.swift Tools/SupporterDirectorySmoke.swift -o /tmp/drivecast-support-smoke
+          /tmp/drivecast-support-smoke
+          swiftc -parse-as-library Sources/TDSCarKitCore/Localization.swift App/AppReleaseService.swift Tools/UpdateSmoke.swift -o /tmp/drivecast-update-smoke
+          /tmp/drivecast-update-smoke
+      - name: Parse inherited iOS support views
+        run: xcrun swiftc -frontend -parse App/SupportViews.swift App/ReceiverViewController.swift App/AppReleaseViews.swift

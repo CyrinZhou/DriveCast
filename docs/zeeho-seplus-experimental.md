@@ -1,5 +1,7 @@
 # ZEEHO SE+ experimental output
 
+> DriveCast 文档归档说明：本页保留原始平台、版本与实验记录，不代表当前 Android 全部支持或实车验证。使用步骤以[驰映手册](USER-GUIDE.md)为准，资料分类见[文档中心](README.md)。
+
 This adds a separate SE+ 5/5.5-inch output to the existing ZEEHO 6.2-inch mode. Existing output IDs 0–7 remain unchanged; SE+ is appended as ID 8.
 
 ## Behavior

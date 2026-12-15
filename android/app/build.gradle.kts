@@ -11,7 +11,7 @@ val releaseKey = Properties().apply {
     if (releaseKeyFile.isFile) releaseKeyFile.inputStream().use { load(it) }
 }
 // User-visible builds start at zero; Android requires a positive versionCode.
-val buildNumber = 1
+val buildNumber = 2
 
 android {
     namespace = "com.cyrin.drivecast"
@@ -25,7 +25,7 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = buildNumber + 1
-        versionName = "1.0.1"
+        versionName = "1.0.2"
         buildConfigField("int", "BUILD_NUMBER", buildNumber.toString())
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

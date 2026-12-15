@@ -150,15 +150,18 @@ def main() -> int:
     dataset = load_dataset(repo_root)
     dirty: list[str] = []
 
-    for filename, is_en in [("README.md", False), ("README.en.md", True)]:
+    for filename, is_en in [("docs/COMPATIBILITY-REFERENCE.md", False), ("docs/COMPATIBILITY-REFERENCE.en.md", True)]:
         path = repo_root / filename
         text = path.read_text(encoding="utf-8")
-        updated = replace_block(text, BEGIN_MD, END_MD, render_markdown_table(dataset, english=is_en), filename)
+        table = render_markdown_table(dataset, english=is_en)
+        # Dataset paths are relative to the repository, while this index lives in docs/.
+        table = re.sub(r"\]\((?!https?://|#)([^)]+)\)", lambda match: "](../" + match[1] + ")", table)
+        updated = replace_block(text, BEGIN_MD, END_MD, table, filename)
         sync_file(path, updated, args.check, dirty)
 
     pages_dir = args.pages_dir
     if pages_dir is None:
-        candidate = repo_root.parent / "CarWithin-pages-review"
+        candidate = repo_root.parent / "DriveCast-pages-review"
         if (candidate / "index.html").exists():
             pages_dir = candidate
 

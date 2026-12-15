@@ -4,13 +4,13 @@
 
 ## 版本与签名
 
-版本从 `android/app/build.gradle.kts` 读取。独立首版 1.0.0 的构建次数为 0、内部版本号为 1；当前 1.0.1 的构建次数为 1、内部版本号为 2。后续每个公开版本增加 `buildNumber`，`versionCode = buildNumber + 1`。已公开附件不替换，后续发布保持相同包名和专用签名。
+版本从 `android/app/build.gradle.kts` 读取。独立首版 1.0.0 的构建次数为 0、内部版本号为 1；当前 1.0.2 的构建次数为 2、内部版本号为 3。后续每个公开版本增加 `buildNumber`，`versionCode = buildNumber + 1`。已公开附件不替换，后续发布保持相同包名和专用签名。
 
 1.0.0 未启用新仓库检查，需要手动安装 1.0.1。此后客户端按内部版本号比较，较新才自动提示，同版可浏览和保存，较旧不作为升级安装。
 
 ## 检查与历史
 
-客户端读取 `https://api.github.com/repos/CyrinZhou/DriveCast/releases`，排除草稿和预发布，识别 `android-v1.0.1` 这样的数字标签。选择最新正式 Android 版本后读取同一 Release 的 `update.json`。最新版本清单缺失或无效时明确失败，不静默回退旧版。历史记录可显示没有清单但包含标准命名 APK 的版本。
+客户端读取 `https://api.github.com/repos/CyrinZhou/DriveCast/releases`，排除草稿和预发布，识别 `android-v1.0.2` 这样的数字标签。选择最新正式 Android 版本后读取同一 Release 的 `update.json`。最新版本清单缺失或无效时明确失败，不静默回退旧版。历史记录可显示没有清单但包含标准命名 APK 的版本。
 
 前台空闲时自动检查，成功后间隔 24 小时；失败后 15 分钟重试。手动检查可立即执行，投屏期间暂停。支持稍后提醒和按内部版本号忽略；运行时不包含 GitHub 管理 Token。REST 列表请求不可达或限流时，改读 `https://github.com/CyrinZhou/DriveCast/releases/latest/download/update.json`，下载地址仍按清单内的固定版本构造。API 不可用时历史列表提供当前 Latest，历史详情可从对应标签直接读取清单。最新清单本身无效时不回退；其他网络失败显示说明，可稍后重试或从项目发布页下载。
 
@@ -24,12 +24,12 @@
   "product": "DriveCast",
   "platform": "android",
   "applicationId": "com.cyrin.drivecast",
-  "versionName": "1.0.1",
-  "versionCode": 2,
-  "buildNumber": 1,
+  "versionName": "1.0.2",
+  "versionCode": 3,
+  "buildNumber": 2,
   "minSdk": 26,
-  "releaseTag": "android-v1.0.1",
-  "apkName": "DriveCast-Android-1.0.1.apk",
+  "releaseTag": "android-v1.0.2",
+  "apkName": "DriveCast-Android-1.0.2.apk",
   "size": 123456,
   "sha256": "<64 lowercase hexadecimal characters>",
   "certificateSha256": "<64 lowercase hexadecimal characters>",
@@ -47,7 +47,7 @@
 
 ```sh
 python3 Tools/make_android_release.py android/app/build/outputs/apk/release/app-release.apk \
-  --notes docs/releases/android-v1.0.1.md --tag android-v1.0.1 --output-dir build/release
+  --notes docs/releases/android-v1.0.2.md --tag android-v1.0.2 --output-dir build/release
 ```
 
 脚本读取真实包名、版本和最低系统，验证专用签名与非调试构建，然后生成 APK、`update.json`、APK `.sha256` 和 `signing-certificate-sha256.txt`。校验失败不生成可分发的清单。
@@ -58,4 +58,4 @@ python3 Tools/make_android_release.py android/app/build/outputs/apk/release/app-
 
 `.github/workflows/android.yml` 在 PR（master/main）执行检查；`android-v*` 标签通过后使用仓库 Secrets 恢复专用签名并构建。签名 Secrets 列表见[源码构建](SOURCE-BUILD.md#github-actions)。创建草稿 Release、上传全部附件后才公开；同标签已有 Release 时拒绝覆盖。手动运行工作流会执行检查与签名构建，并上传可校验的构建附件，不创建或修改正式 Release，可用于验证后续发布环境。
 
-本次 1.0.1 从本地同签名正式包完成发布；后续标签可沿用自动流程。发布前后检查安装包的签名指纹、实际应用版本、清单 URL 与附件哈希。下载计数仅代表 GitHub 附件请求量，不代表独立用户数。
+1.0.1 已完成本地同签名正式发布，并验证云端签名构建；后续版本沿用标签自动流程。发布前后检查安装包的签名指纹、实际应用版本、清单 URL 与附件哈希。下载计数仅代表 GitHub 附件请求量，不代表独立用户数。

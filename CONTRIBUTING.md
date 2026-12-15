@@ -19,6 +19,8 @@ Android 使用 JDK 21 和 Android SDK 37，在 `android/` 运行：
 
 Windows 使用 `gradlew.bat`。PR 的 Android Checks 会运行相同检查。涉及更新时覆盖清单身份、附件地址、哈希及版本比较场景。正式发布流程见 [UPDATE-PROTOCOL.md](UPDATE-PROTOCOL.md)。
 
+在仓库根目录运行 `python Tools/check_project_docs.py`，校验 Markdown 本地链接、当前支持 / 更新地址、独立支持名单产品身份与车型参考同步。使用步骤集中维护于[完整手册](docs/USER-GUIDE.md)，排查场景进入[常见问题](docs/FAQ.md)，历史资料通过[文档中心](docs/README.md)标明范围。
+
 保留的 Swift 协议实现可在 macOS 上用 `bash Tools/test.sh`、`bash Tools/test_yadea.sh` 和 `python3 Tools/verify_legacy62.py` 验证。Swift 工作流只验证继承模块，不代表已发布 DriveCast iOS 应用。
 
 ## 车型与问题反馈

@@ -2,6 +2,7 @@ import Foundation
 
 /// Shared public format. Payment evidence and transaction identifiers never belong in this file.
 struct SupporterDirectory: Codable {
+    let product: String
     let schemaVersion: Int
     let revision: Int
     let updatedAt: String
@@ -11,7 +12,7 @@ struct SupporterDirectory: Codable {
     let emberSupporterIDs: Set<String>?
 
     enum CodingKeys: String, CodingKey {
-        case schemaVersion = "schema_version", revision, updatedAt = "updated_at", supporters, contributors
+        case product, schemaVersion = "schema_version", revision, updatedAt = "updated_at", supporters, contributors
         case emberSupporterIDs = "ember_supporter_ids"
     }
 
@@ -91,7 +92,7 @@ struct SupporterDirectory: Codable {
     static func decode(_ data: Data) throws -> Self {
         guard data.count <= 1_048_576 else { throw DirectoryError.invalid }
         let directory = try JSONDecoder().decode(Self.self, from: data)
-        guard directory.schemaVersion == 2, directory.revision > 0,
+        guard directory.product == "DriveCast", directory.schemaVersion == 2, directory.revision > 0,
               directory.supporters.count <= 5000, directory.contributors.count <= 1000,
               Set(directory.supporters.map(\.id)).count == directory.supporters.count,
               directory.updatedAt.range(of: #"^\d{4}-\d{2}-\d{2}$"#, options: .regularExpression) != nil,
@@ -105,7 +106,7 @@ struct SupporterDirectory: Codable {
 /// Render bundled/cached content immediately, and replace only after a validated newer download.
 @MainActor final class SupporterDirectoryStore {
     // A missing or invalid public file leaves the bundled/cached directory available.
-    static let publishedURL = URL(string: "https://raw.githubusercontent.com/xmz28/support/main/supporters.json")!
+    static let publishedURL = URL(string: "https://raw.githubusercontent.com/CyrinZhou/DriveCast/master/App/Support/supporters.json")!
     private let remoteURL: URL?
     private let cacheURL: URL
     private(set) var directory: SupporterDirectory?
@@ -113,7 +114,7 @@ struct SupporterDirectory: Codable {
     init(remoteURL: URL? = nil) {
         self.remoteURL = remoteURL ?? Self.publishedURL
         cacheURL = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Supporters", isDirectory: true).appendingPathComponent("directory.json")
+            .appendingPathComponent("DriveCastSupporters", isDirectory: true).appendingPathComponent("directory.json")
         let bundled = Bundle.main.url(forResource: "supporters", withExtension: "json")
             .flatMap { try? Data(contentsOf: $0) }.flatMap { try? SupporterDirectory.decode($0) }
         let cached = (try? Data(contentsOf: cacheURL)).flatMap { try? SupporterDirectory.decode($0) }

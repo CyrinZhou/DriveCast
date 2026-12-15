@@ -1,5 +1,7 @@
 # ZXMOTO 投屏协议（EYLink / EryaNet）— 从官方 Android App 逆向
 
+> DriveCast 文档归档说明：本页保留原始平台、版本与实验记录，不代表当前 Android 全部支持或实车验证。使用步骤以[驰映手册](USER-GUIDE.md)为准，资料分类见[文档中心](README.md)。
+
 来源：官方 ZXMOTO Android 1.4.5（包名 `com.zxjc`，`jadxout/sources/com/eryanet/ite/**`）。这是 500RR / 820R 仪表"手机投屏"的权威协议，手机（Android/iOS 同理）作为客户端连到仪表热点。
 
 ## 0. 网络
@@ -122,7 +124,9 @@ EYLink 等待网络：未能完成操作。（Network.NWError错误50 - Network 
 
 - iPhone 端加入的热点除老车 iteAP 外，官方 iOS App 也会用 ZXMOTO-… 前缀热点（App 内 HotspotStatus/hotspotPassword/pplyHotspotConfiguration 走 NEHotspotConfiguration，CarWithin 无法自动加入，只能手动）。
 - iOS 扩展是**服务端**设计（indServerPortInRange(_:socket:retryCount:)、didAcceptNewSocket、随机 command/data 端口 + UDP 广播端口信息），与 Android v1 的直连 11111 不同，属于 EYMirror v2；v2 多字节字段为大端，且只用于官方 App ↔ 扩展之间，仪表投屏主线仍是本文件描述的 EYLink v1。
-- 心跳/时间同步语义：OK 之后仪表会以 AA BB CC 0F + 8 字节 + u32 LE 长度 + JSON 发 er/ck/	imestamp；12 秒收不到 er 视为链路断开。
+- 心跳/时间同步语义：OK 之后仪表会以 AA BB CC 0F + 8 字节 + u32 LE 长度 + JSON 发
+er/ck/	imestamp；12 秒收不到
+er 视为链路断开。
 
 详见 docs/eymirror-protocol.md（含符号地址与 v2 结构体候选布局）。
 
@@ -190,7 +194,9 @@ v7 在 v5/v6 诊断之上补充：
 
 - 停止 CarPlay（来源：…）：stop() 开头记录 4 帧调用栈（symbol），用于区分用户点停止、锁屏后会话被系统结束、链路失败等路径；
 - CarPlay 会话结束：<message>：sameDevice.onFinished 记录系统/接收端给出的结束原因；若结束时 App 在后台且「锁屏与后台继续运行」开启，回到前台会自动重启 CarPlay；
-- 启动阶段：iewDidLoad 完成、iewDidAppear 开始/完成、自动检查更新开始/结束，用于定位启动崩溃发生在哪个阶段（v6 在 iOS 27.0.1 上有两次启动崩溃：NSInvalidArgumentException -[__NSArrayM insertObject:atIndex:]: object cannot be nil，全 UIKit 帧）；
+- 启动阶段：
+iewDidLoad 完成、
+iewDidAppear 开始/完成、自动检查更新开始/结束，用于定位启动崩溃发生在哪个阶段（v6 在 iOS 27.0.1 上有两次启动崩溃：NSInvalidArgumentException -[__NSArrayM insertObject:atIndex:]: object cannot be nil，全 UIKit 帧）；
 - 崩溃记录：未捕获异常记录**全部**调用栈帧 + 崩溃前 16 KB 日志（CRASH 最近日志），信号崩溃仍走 async-signal-safe 的 open/write/close。
 
 ## 附：2026-11-29 v8 内存修复（820R 实车）

@@ -706,10 +706,7 @@ class MainActivity : ComponentActivity() {
                                     }
                                     Group("连接与输出") {
                                         Setting(Icons.AutoMirrored.Outlined.List, Orange, "使用说明") {
-                                            result = UpdateResult("使用说明",
-                                                "1. 打开手机 Wi-Fi，让仪表进入投屏模式。\n\n" +
-                                                    "2. 在设置中选择仪表和投屏内容；图片、视频只需选择一次。\n\n" +
-                                                    "3. 回到首页点击连接。首次选择仪表热点，之后自动回连。车联桌面自动启动已选车联组件，其他内容直接投屏。")
+                                            open(AppIdentity.USER_GUIDE)
                                         }
                                         Rule()
                                         if (service != null) ModelSelector(service, state)
@@ -869,10 +866,10 @@ class MainActivity : ComponentActivity() {
                                                 page = Page.THANKS
                                             }
                                         }
-                                        Text("Copyright © 2026 xmz28", Modifier.padding(horizontal = 18.dp),
+                                        Text("Copyright © 2026 Cyrin · 驰映 DriveCast", Modifier.padding(horizontal = 18.dp),
                                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                         TextButton(onClick = {
-                                            val text = listOf("CarNine-NOTICE.txt", "KCP-LICENSE.txt", "YadaFlow-LICENSE.txt").joinToString("\n\n") { file ->
+                                            val text = listOf("DriveCast-NOTICE.txt", "CarNine-NOTICE.txt", "KCP-LICENSE.txt", "YadaFlow-LICENSE.txt").joinToString("\n\n") { file ->
                                                 assets.open("licenses/$file").bufferedReader().use { it.readText() }
                                             }
                                             result = UpdateResult("第三方许可", text)
