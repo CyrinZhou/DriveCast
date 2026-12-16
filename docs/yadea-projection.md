@@ -1,6 +1,6 @@
 # 雅迪仪表投屏与自动回连
 
-驰映参考 [YadaFlow](https://github.com/BanananaKK/YadaFlow) 公开源码及 [雅迪屏幕助手](https://github.com/ydl52/yadea-screen-helper) 协议行为接入雅迪仪表。用户已确认 Android 已有仪表可连接并自动回连，其他尺寸与固件仍需单独验证。iOS 为继承的上游实现，本次只发布 Android。
+驰映参考 [YadaFlow](https://github.com/BanananaKK/YadaFlow) 公开源码及 [雅迪屏幕助手](https://github.com/ydl52/yadea-screen-helper) 协议行为接入雅迪仪表。用户已确认 Android 已有仪表可连接并自动回连，其他尺寸与固件仍需单独验证。当前发布平台为 Android。
 
 | 档位 | 默认投屏区域 | 面板或其他固件可能上报的尺寸 |
 | --- | --- | --- |
@@ -9,21 +9,15 @@
 | 6 寸 | 960×384 | 1280×640 |
 | 7 寸星舰 | 1024×448 | 1024×600 |
 
-优先采用仪表 `0x20` 上报宽高；最高 10 FPS，并遵守仪表更低的帧率要求。面板物理分辨率与可投区域可能不同。iOS 4.3 寸使用 960×544 CarPlay 源画面缩小输出，以满足 CarPlay 最低高度。
+优先采用仪表 `0x20` 上报宽高；最高 10 FPS，并遵守仪表更低的帧率要求。面板物理分辨率与可投区域可能不同。
 
-## Android
+## 连接设置
 
 在「设置 → 连接设置 / 当前输出」选择雅迪尺寸，允许精确位置和附近 Wi-Fi 权限，并开启手机 Wi-Fi 与系统定位。回首页点击「连接」会主动扫描和回连；首次显示应用内热点选择框，选择后由 Android 确认加入。无需先进入连接设置点击扫描。成功后保存 SSID、BSSID 和密码，仪表重新广播热点后会尝试回连。
 
 密码仅在当前选择的 Wi-Fi 认证请求中使用，连接成功后保存于应用私有存储，排除备份和设备迁移。后续回连要求 SSID 和完整 BSSID 都匹配，避免连接到不同热点。Android 11+ 同时提交系统自动加入建议，后台行为由系统管理。
 
 「断开仪表」会暂停 Wi-Fi 回连；重新扫描或启动 CarLife 可恢复。停止 CarLife、测试图或收到仪表结束应答后，不自动恢复投屏。系统可能限制扫描频率或后台请求，权限变化时仍需确认系统提示。
-
-## iOS
-
-选择尺寸，保存本车热点名称、密码和信道，启动 CarPlay。应用通过 `NEHotspotConfiguration` 请求连接，首次由系统确认，并保留配置供系统自动加入，无需先打开雅迪智行。网络恢复后重新协商并请求新 CarPlay 关键帧。
-
-iOS 普通应用不能扫描附近 Wi-Fi。设备签名需要 Hotspot Configuration 能力，默认使用 `App/CarWithin.entitlements`；已有 Wi-Fi 名称读取构建使用的 `App/TDSCarKit.entitlements` 也包含该能力。自动加入仍受系统和仪表固件影响。
 
 ## 回连边界与验收
 
@@ -38,4 +32,4 @@ iOS 普通应用不能扫描附近 Wi-Fi。设备签名需要 Hotspot Configurat
 - 校验帧头 `59 44`、方向 `3c/4c`、大端长度、SUM8 和 `4b 4a` 尾标记；支持 TCP 拆包、粘包和已观察到的两种长度口径。
 - 四秒无尺寸应答时按所选档位试发；发送状态不代表仪表实际出画。
 
-Android：`gradlew.bat testDebugUnitTest lintDebug assembleDebug`。macOS Swift 协议测试：`bash Tools/test_yadea.sh`。完整 iOS 构建需要 Xcode。
+本项目 Android 验证命令：`gradlew.bat testDebugUnitTest lintDebug assembleDebug`。实际连接与回连仍需对应仪表验收。

@@ -2,7 +2,7 @@
 
 [中文手册](USER-GUIDE.md) · [FAQ](FAQ.en.md) · [Support](SUPPORT.en.md) · [Documentation index](README.md)
 
-DriveCast currently ships Android APKs only. It projects a same-phone CarLife interface or a selected content source to a compatible dashboard. Configure the model and source in Settings; use Home to connect and stop. Inherited iOS/CarPlay research does not describe the current Android menu.
+DriveCast currently ships Android APKs only. It projects a same-phone CarLife interface or a selected content source to a compatible dashboard. Configure the model and source in Settings; use Home to connect and stop. This guide describes the current project's menus and implementation.
 
 ## Install and update
 
@@ -18,7 +18,7 @@ CarLife mode needs a compatible OPPO Car+, Xiaomi CarWith, vivo Jovi InCar or st
 2. Enable phone Wi-Fi and system location. Grant precise location and the nearby Wi-Fi/Bluetooth permissions requested for your Android version and chosen feature.
 3. In Settings → Current Output, choose the correct brand, size and protocol. For CarLife, select an installed compatible host under the local host setting.
 4. Select default content in Settings → Projection Content. Choose files or grant camera/GPS permission as required.
-5. Tap Connect on Home. First-time discovery presents an in-app dashboard chooser, followed by Android's Wi-Fi approval. It does not require going to system Wi-Fi settings first.
+5. Establish the network using the selected profile's entry in the [multi-brand connection guide](dashboards/README.en.md). Yadea can scan from Home → Connect and show an in-app AP chooser before Android's approval; other profiles use their respective Wi-Fi Direct, AP or Bluetooth flow.
 6. Once the network is ready, DriveCast attempts to start the selected host or source. Check the dashboard itself for successful display. Stop before changing the model or content; affected options can be disabled during a session.
 
 ## Yadea discovery and reconnect
@@ -66,4 +66,4 @@ A new phone, cleared app data or reinstall needs new permissions, dashboard sele
 
 Settings → About → Check for updates uses [DriveCast Releases](https://github.com/CyrinZhou/DriveCast/releases). Automatic checks run while the foreground app is idle: normally daily after success, or after 15 minutes on failure. API/network failures try the public Latest manifest. Downloads check size, SHA-256, package, version and the installed signature before Android installation.
 
-See the [FAQ](FAQ.en.md), [support template](SUPPORT.en.md) and [Chinese permissions detail](PERMISSIONS.md). The [documentation index](README.md) distinguishes current instructions, development material and inherited platform-specific research.
+See the [FAQ](FAQ.en.md), [support template](SUPPORT.en.md) and [Chinese permissions detail](PERMISSIONS.md). The [documentation index](README.md) covers this project's usage, development and releases. The [instrument catalog](COMPATIBILITY-REFERENCE.en.md) lists all current profiles and links to the [multi-brand connection guide](dashboards/README.en.md).

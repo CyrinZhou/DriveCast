@@ -2,7 +2,7 @@
 
 [English](CHANGELOG.en.md) · [项目主页](../README.md) · [正式发布](https://github.com/CyrinZhou/DriveCast/releases)
 
-仅记录 DriveCast 独立应用。构建次数从 0 开始，Android `versionCode = 构建次数 + 1`。每个新公开版本递增，保留同一专用签名；继承的上游版本见[历史记录](history/UPSTREAM-CHANGELOG.md)。
+仅记录 DriveCast 独立应用。构建次数从 0 开始，Android `versionCode = 构建次数 + 1`。每个新公开版本递增，保留同一专用签名。
 
 ## 1.0.2（构建 2）
 

@@ -6,13 +6,17 @@ Navigation, ride data and phone content on your instrument display.
 
 DriveCast is an Android projection app for riding instrument displays. Use a compatible navigation host on your commute, see ride data with M Power, or show images, video, an app or a phone camera while parked. Save the default source in Settings and connect from Home on your next ride.
 
-For Yadea, AP discovery finds the instrument hotspot for selection inside DriveCast. After the first successful connection, Home → Connect scans and attempts to restore the saved target. The default car-connectivity source attempts to launch a compatible host such as Car+.
+Built-in profiles cover multiple electric-scooter and motorcycle brands using Wi-Fi Direct, instrument APs or Bluetooth network setup. Use Home to connect and start saved content; connection configuration stays in Settings. Car-connectivity content attempts to launch a compatible host such as Car+ or CarWith.
 
 **Android 8.0+ · Current version 1.0.2 · Independent application ID `com.cyrin.drivecast`**
 
 ## Instrument feature previews
 
 These are **landscape frames intended for the instrument display**, exported directly from the current Android M Power renderer and message overlay with sample GPS, music, BMS and notification data. **They are not photographs of a physical instrument.** The 800×384 viewport is exported at twice the pixel size; actual output follows instrument negotiation. The running app uses real device readings, not these examples. The preview text uses the current Chinese instrument UI.
+
+### CarLife · Car-connectivity desktop
+
+A compatible Car+, CarWith, Jovi InCar or standalone CarLife+ host provides its navigation, music and desktop interface for projection. No publishable DriveCast CarLife output screenshot is available yet. M Power below is a separate source. See the [host setup guide](docs/USER-GUIDE.en.md).
 
 ### M Power · Commute
 
@@ -55,16 +59,39 @@ See the [user guide](docs/USER-GUIDE.en.md) for source selection, audio and perm
 ## Connect and reconnect
 
 1. **Configure once:** select the instrument and default source in Settings; choose a file for media sources.
-2. **First connection:** tap Connect on Home. For Yadea, select a discovered instrument AP inside DriveCast, then confirm Android's network prompt.
-3. **Next time:** tap Connect to scan, attempt to recover the saved instrument and start the default source. If its hotspot returns during an active connection request, DriveCast attempts recovery within Android's limits.
+2. **First connection:** establish the network using the selected profile's Wi-Fi Direct, Bluetooth or AP entry in Settings. Yadea can scan directly from Home → Connect, offer an in-app AP choice and request Android's confirmation.
+3. **Next time:** tap Connect to restore the saved target and start the default source using that profile's connection flow. Yadea actively scans and recovers its hotspot; other profiles use their respective pairing and network setup.
 
-Stopping explicitly ends the session. Screen sharing, cameras and notifications still require their respective system grants. See the [connection guide](docs/USER-GUIDE.en.md) for full instructions.
+Stopping explicitly ends the session. Screen sharing, cameras and notifications still require their respective system grants. See the [multi-brand connection guide](docs/dashboards/README.en.md) and [Yadea AP/recovery guide](docs/yadea-projection.en.md).
 
 ## Instruments and devices
 
-Yadea **4.3 / 5 / 6 / 7-inch** protocol profiles are implemented, with the negotiated output size taking priority. A user has confirmed connection, projection and reconnection on their instrument; each size, firmware and phone combination still needs separate verification. See the [Yadea protocol guide](docs/yadea-projection.md).
+Android includes **16 brands and 63 instrument profiles**, listed below and synchronized with the app's brand menu. Choose the matching model, year, size and protocol.
 
-The project also retains other instrument profiles and read-only BMS protocols; consult the [compatibility references](docs/COMPATIBILITY-REFERENCE.md) for their scope. Historical iOS and upstream materials are development references. Current releases ship Android APKs.
+<!-- BEGIN ANDROID_BRANDS -->
+| Brand | Included models / display profiles |
+| --- | --- |
+| **Yadea** | 4.3-inch; 5-inch; 6-inch; 7-inch Starship |
+| **Ninebot** | 4.3-inch; 5-inch; 7-inch |
+| **TAILG** | 4.3-inch |
+| **ZEEHO** | 6.2-inch; AE5i Pro 6.2-inch; SE+ 5/5.5-inch; AE2 Pro 5-inch; AE4i Pro+ 6.2-inch; AE6 series 6.2-inch; AE3 / AE3i 5-inch |
+| **CFMOTO** | 5-inch; 6.2-inch; 700MT-ADV; 800MT; 800MT-X (portrait); 675SRR; 500SR |
+| **Honda / Wuyang Honda** | Sundiro Honda NS150LA; NS125LA 5-inch TFT (ABS); NS150GX 2025; NWG150 7-inch; Wuyang Honda NWF150 smart-handlebar edition; Wuyang Honda NWT150 Pro 2025 7-inch |
+| **Cyclone** | RT150E 5-inch; RT250 6.75-inch; RC401 6.75-inch (phone hotspot receiver) |
+| **Benelli** | TRK 502 / 702 / 702X; 552X 2024 |
+| **Voge** | DS800X; SR150C; SR250GT Gen 2 Pro 7-inch |
+| **Zontes** | 150D; 368E; 368G; 703RR |
+| **Haojue** | UFR150 VVL |
+| **QJMOTOR** | SRT550; SRK 450 / SVT 650; SRK 550ES; SRK 600RS 2026 racing edition |
+| **Shouqu** | 4.3-inch JPEG; 5-inch H.264; 5-inch JPEG; 6.2-inch H.264 |
+| **ZXMOTO** | 820R; 500RR 2025; 500RR 2026 |
+| **KOVE** | 625X; 450RR Isle of Man I (EasyConn); 450R 2024 (EasyConn); 450RR Isle of Man II H.264; 450RR High Performance; 450R Isle of Man I (ThinkerRide); 450 Rally; 800X (ThinkerRide); 800X Hard; 800X Travel 2023 |
+| **Moto Morini** | X-Cape 1200 |
+<!-- END ANDROID_BRANDS -->
+
+The [complete catalog](docs/COMPATIBILITY-REFERENCE.en.md) lists default dimensions, frame rates, connection types and experimental labels. The [connection guide](docs/dashboards/README.en.md) describes available flows. **An implemented profile does not mean completed vehicle acceptance:** DriveCast has user feedback confirming projection and recovery on a Yadea instrument, with its exact size and firmware unspecified. Other profiles still need independent DriveCast vehicle testing.
+
+LAN browser reception and [read-only battery data](docs/multibrand-bms.md) from ANT, JK, Yanyang, JBD, Xiaoha, Lanbao, Luxing and DL are also available. Current releases ship Android APKs.
 
 ## Download and update
 
@@ -77,9 +104,9 @@ Settings → About → Check for updates uses this repository's releases and ver
 - [User guide](docs/USER-GUIDE.en.md): installation, first connection, recovery and content sources.
 - [FAQ](docs/FAQ.en.md) · [Support](docs/SUPPORT.en.md) · [Permissions and data](docs/PERMISSIONS.md).
 - [Build/signing](docs/SOURCE-BUILD.md) · [Release protocol](docs/UPDATE-PROTOCOL.md) · [Changelog](docs/CHANGELOG.en.md).
-- [Documentation index](docs/README.md): current instructions, development and historical protocol references.
+- [Documentation index](docs/README.md): current instructions, development and DriveCast release records.
 
-The root README introduces the project and product. Detailed usage and development documents live in `docs/`, with inherited history under `docs/history/`.
+The root README introduces the project and product. Detailed usage, development and DriveCast release records live in `docs/`.
 
 ## Feedback and support
 
