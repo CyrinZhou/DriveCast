@@ -2,7 +2,7 @@
 
 [项目主页](../README.md) · [下载最新版](https://github.com/CyrinZhou/DriveCast/releases/latest) · [问题反馈](https://github.com/CyrinZhou/DriveCast/issues)
 
-当前发布平台为 Android 8.0 及以上，安装包名 `com.cyrin.drivecast`。根目录 README 只介绍项目，本目录是详细说明的唯一维护位置；`android/README` 仅提供源码目录导航。构建、发布、贡献和版本记录也在本目录，历史资料归入 `history/`。先按使用手册完成首次连接，再按现象查询常见问题。本文列出的“历史参考”只说明实现来源，不能据此认定当前 Android 已实车验证。
+当前发布平台为 Android 8.0 及以上，安装包名 `com.cyrin.drivecast`。根目录 README 提供项目与产品介绍、仪表功能预览和快速上手，本目录是详细说明的唯一维护位置；`android/README` 仅提供源码目录导航。构建、发布、贡献和版本记录也在本目录，历史资料归入 `history/`。先按使用手册完成首次连接，再按现象查询常见问题。本文列出的“历史参考”只说明实现来源，不能据此认定当前 Android 已实车验证。
 
 ## 安装与使用
 
