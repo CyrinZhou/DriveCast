@@ -17,4 +17,4 @@
 
 Android 显示名在 `android/app/src/main/res/values/strings.xml`，应用内名称在 `ProjectionContent.kt` 的 `AppIdentity.NAME`，Gradle 项目名为 `DriveCast`。
 
-品牌调整不改变 `com.cyrin.drivecast` 包名、专用签名、已保存的设置、媒体授权及网络记录。已有发行版附件不覆盖，新版本按[发布流程](UPDATE-PROTOCOL.md)递增版本并发布。
+品牌调整不改变 `com.cyrin.drivecast` 包名、专用签名、已保存的设置、媒体授权及网络记录。版本递增与同版本附件替换按[发布流程](UPDATE-PROTOCOL.md)执行。

@@ -7,7 +7,7 @@ Independent DriveCast releases only. Android versionCode equals the zero-based b
 ## 1.0.3 (build count 3)
 
 - Standardized the app and project name as DriveCast and introduced the rounded Drive Arc icon across launcher, app, notifications and documentation.
-- Refined light/dark colors and preserved each feature's own icon colors. Connection options now appear directly in Settings.
+- Refined light/dark colors and preserved each feature's own icon colors. Instrument selection and display-area controls now appear directly in Settings, with margins saved per instrument profile.
 - Moved CarLife host, frame rate, audio and navigation under the CarLife content source, and Battery/BMS configuration under Projection Content.
 - Added M Power layout, selected image, video thumbnail/playback, camera and authorized screen-sharing previews.
 - Saved clockwise 0/90/180/270-degree rotation, horizontal mirroring and vertical flipping independently per non-CarLife source. Preview and projection share the transform; image EXIF orientation is corrected without changing the original file.

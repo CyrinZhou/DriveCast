@@ -759,10 +759,20 @@ class ProjectionService : Service() {
     internal fun displayArea(model: InstrumentModel) =
         requireNotNull(model.profile).let { profile ->
             val saved = settings.getString("output_area_${model.name}", null)
-            if (saved == null && model == InstrumentModel.KOVE_800X_HARD) OutputDisplayArea(bottom = 30)
+            if (saved == null) defaultDisplayArea(model)
             else OutputDisplayArea.decode(saved)
                 .bounded(profile.width(), profile.height())
         }
+
+    internal fun defaultDisplayArea(model: InstrumentModel) =
+        if (model == InstrumentModel.KOVE_800X_HARD) OutputDisplayArea(bottom = 30) else OutputDisplayArea()
+
+    internal fun saveDisplayArea(model: InstrumentModel, area: OutputDisplayArea) {
+        if (output != null || state.value.model != model) return
+        val profile = model.profile ?: return
+        val bounded = area.bounded(profile.width(), profile.height())
+        settings.edit().putString("output_area_${model.name}", bounded.encode()).apply()
+    }
 
     internal fun startCarLife(
         withInstrument: Boolean = false,

@@ -56,6 +56,8 @@ Connection options are directly on the main Settings page. The QR entry is on Ho
 
 Most dashboards receive video while audio uses the phone, a headset or a Bluetooth helmet. The CarLife frame-rate setting is a request to its local host; actual rates are limited by each transport. Yadea JPEG is capped at 10 FPS or a lower rate required by the dashboard. Choose the correct instrument profile and use the source direction controls for non-CarLife content.
 
+Display area: stop instrument projection, then open Settings → Connection → Display area to adjust left/right/top/bottom margins. Apply saves them per instrument profile for the next session; Restore defaults uses that profile's initial margins. Existing saved margins are retained.
+
 For LAN browser output, put the receiver on a mutually reachable network and open the current address shown on Home. It is a local address. Wi-Fi audio additionally needs its output option and Enable Sound on the receiver page. VPNs, isolation and hotspot policies can block access.
 
 ## Notifications and BMS

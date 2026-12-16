@@ -1201,8 +1201,14 @@ class MainActivity : ComponentActivity() {
             }
             return
         }
+        var editingArea by remember(state.model) { mutableStateOf(false) }
+        var area by remember(state.model) { mutableStateOf(service.displayArea(state.model)) }
         Group("连接设置") {
             ModelSelector(service, state)
+            Rule()
+            Setting(ImageVector.vectorResource(R.drawable.ic_feature_receiver), Blue, "显示区域",
+                "左 ${area.left} · 右 ${area.right} · 上 ${area.top} · 下 ${area.bottom}",
+                enabled = !state.outputRunning && !state.connecting, originalIconColors = true) { editingArea = true }
             if (state.model.supportsVehicleBle) {
                 val ble by service.vehicleBle.state.collectAsState()
                 Rule()
@@ -1279,6 +1285,14 @@ class MainActivity : ComponentActivity() {
         }
         if (state.model.usesThinkerRide) ThinkerRideDashboard(service, state)
         if (state.model.usesEasyConnBle) EasyConnBleDashboard(service, state)
+        if (editingArea && !state.outputRunning) {
+            OutputDisplayAreaDialog(state.model, area, service.defaultDisplayArea(state.model),
+                dismiss = { editingArea = false }) {
+                service.saveDisplayArea(state.model, it)
+                area = service.displayArea(state.model)
+                editingArea = false
+            }
+        }
     }
 
     @Composable

@@ -38,7 +38,7 @@ cd android
 
 ## 版本控制
 
-`android/app/build.gradle.kts` 是 Android 版本来源：`versionName` 为展示版本，`buildNumber` 为从 0 开始的构建次数，`versionCode = buildNumber + 1` 满足 Android 正整数要求。日常编译不自动递增；每个新的对外发布需要增加 `buildNumber`，并修改 `versionName`，标签为 `android-v<versionName>`。重试同一未公开发布无需再次增加；已公开版本不覆盖。
+`android/app/build.gradle.kts` 是 Android 版本来源：`versionName` 为展示版本，`buildNumber` 为从 0 开始的构建次数，`versionCode = buildNumber + 1` 满足 Android 正整数要求。日常编译不自动递增；常规新版本需要增加 `buildNumber`，并修改 `versionName`，标签为 `android-v<versionName>`。重试同一未公开发布无需再次增加；同版本替换仅按[发布协议](UPDATE-PROTOCOL.md#版本与签名)中的明确授权流程手动处理。
 
 更新清单必须来自实际 APK，不能把界面构建次数误填进 `versionCode`。包名、专用签名一致且内部版本号更高，才能覆盖更新。
 

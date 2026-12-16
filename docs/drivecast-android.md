@@ -4,7 +4,7 @@
 
 当前应用为 DriveCast，Android 8.0+，包名和命名空间 `com.cyrin.drivecast`。正式签名自独立版 1.0.0 起保持一致；版本、构建次数及内部版本号以 `android/app/build.gradle.kts` 和正式 Release 的实际 APK 为准。
 
-1.0.3 将连接设置直接放在一级设置，CarLife 与电池 / BMS 归入投屏内容，增加非车联内容预览与方向控制，并统一 DriveCast 名称和 Drive Arc 图标。发布记录见[更新说明](releases/android-v1.0.3.md)。
+1.0.3 将仪表选择和显示区域配置直接放在一级设置，CarLife 与电池 / BMS 归入投屏内容，增加非车联内容预览与方向控制，并统一 DriveCast 名称和 Drive Arc 图标。发布记录见[更新说明](releases/android-v1.0.3.md)。
 
 ## 已实现行为
 
