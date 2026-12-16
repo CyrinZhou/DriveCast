@@ -34,4 +34,4 @@ English: [User guide](USER-GUIDE.en.md) · [Instrument catalog](COMPATIBILITY-RE
 
 新增仪表时同时更新 Android 档位和 `data/vehicles.json`，运行 `python Tools/sync_vehicle_docs.py` 同步首页与完整清单，再运行 `python Tools/check_project_docs.py`。菜单内置、编译通过、模拟协议、真实仪表出画与长期回连分别记录；未经本项目验证的车型不填写“已实车验证”。
 
-预览图展示实际仪表输出内容，示例数据明确标注。CarLife 画面需来自本项目实际连接会话，不能使用其他项目的照片代替。原作者署名和许可在第三方声明及源码中保留；当前文档不包含其他项目的测试记录或旧版更新历史。
+仪表功能预览注明来源与处理方式：车联画面按用户要求使用所提供的原图，M Power 与消息提醒使用当前渲染器的示例数据输出。截图不能单独作为全部车型或协议的实车验证依据。原作者署名和许可在第三方声明及源码中保留；当前文档不包含其他项目的测试记录或旧版更新历史。

@@ -12,15 +12,17 @@ Built-in profiles cover multiple electric-scooter and motorcycle brands using Wi
 
 ## Instrument feature previews
 
-These are **landscape frames intended for the instrument display**, exported directly from the current Android M Power renderer and message overlay with sample GPS, music, BMS and notification data. **They are not photographs of a physical instrument.** The 800×384 viewport is exported at twice the pixel size; actual output follows instrument negotiation. The running app uses real device readings, not these examples. The preview text uses the current Chinese instrument UI.
+These are **landscape feature previews for an instrument display**. The car-connectivity view is the original image supplied by the user. M Power and notifications use the current Android renderer with sample data. Actual output dimensions follow instrument negotiation; preview text is in Chinese.
 
 ### CarLife · Car-connectivity desktop
 
-A compatible Car+, CarWith, Jovi InCar or standalone CarLife+ host provides its navigation, music and desktop interface for projection. No publishable DriveCast CarLife output screenshot is available yet. M Power below is a separate source. See the [host setup guide](docs/USER-GUIDE.en.md).
+A compatible Car+, CarWith, Jovi InCar or standalone CarLife+ host provides its navigation, music and desktop interface for projection. The original user-provided image below shows the map alongside music controls. The installed host determines the actual layout. See the [host setup guide](docs/USER-GUIDE.en.md).
+
+![Original user-provided landscape car-connectivity image with map, music controls and shortcuts](docs/images/instrument/carlife-user.jpg)
 
 ### M Power · Commute
 
-Speed, turn instructions, now playing, acceleration timing, trip distance, elapsed time, altitude and average speed. Amap notifications provide text-based turn cues without route-map geometry.
+Speed, turn instructions, now playing, acceleration timing, trip distance, elapsed time, altitude and average speed. Amap notifications provide text-based turn cues without route-map geometry. The M Power and notification frames below use an 800×384 viewport exported at twice the pixel size. Readings are sample values; the running app uses actual device data.
 
 ![Instrument projection: M Power commute with sample speed, turn cues, music and trip data](docs/images/instrument/m-power-commute.png)
 
