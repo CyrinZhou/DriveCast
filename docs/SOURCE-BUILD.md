@@ -55,8 +55,8 @@ cd android
 
 这些值通过 GitHub 加密 Secrets 保存，工作流结束后清理临时签名文件。运行时 APK 不包含仓库管理凭据。
 
-## 继承的 iOS 源码
+## iOS 源码目录
 
-`App/`、`Sources/` 与 Swift 工具继承自 [CarWithin](https://github.com/xmz28/CarWithin)，本次驰映只发布 Android APK。iOS 传输与工程属于继承实现；项目与支持入口已统一到驰映，更新只识别驰映 iOS 清单。当前没有 IPA，不能把 Android Release 当作 iOS 升级包。
+`App/`、`Sources/` 与 Swift 工具保留在仓库中，引用来源及代码位置统一见[第三方声明](../android/THIRD_PARTY_NOTICES.md)。驰映当前只发布 Android APK，没有 IPA；iOS 更新服务只识别驰映 iOS 清单，不能使用 Android Release 升级。
 
 macOS 上可用 `python3 Tools/generate_project.py` 生成 Xcode 工程，再以自己的团队及 Bundle ID 构建。真实 CarPlay 联调需要有权使用的 MFi 配件身份，源码不附带该材料。身份文件、设备签名与发布密钥都应保留在本地授权环境。各原始模块的许可与出处见 [Android 第三方声明](../android/THIRD_PARTY_NOTICES.md)及仓库原有许可文件。

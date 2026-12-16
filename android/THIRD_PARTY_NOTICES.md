@@ -1,6 +1,8 @@
 # DriveCast Android 第三方声明 / Third-party notices
 
-驰映基于 [xmz28/CarWithin](https://github.com/xmz28/CarWithin) 改编。以下上游项目名、作者、提交和链接为原始出处，不是驰映的发布或支持入口；驰映项目为 [CyrinZhou/DriveCast](https://github.com/CyrinZhou/DriveCast)。
+本页按模块列出引用来源、代码位置与许可证。驰映项目为 [CyrinZhou/DriveCast](https://github.com/CyrinZhou/DriveCast)，发布和支持入口以当前项目为准。
+
+- [CarWithin](https://github.com/xmz28/CarWithin)：引用位置包括 Android 界面基础 [MainActivity.kt](app/src/main/java/com/cyrin/drivecast/MainActivity.kt)、投屏会话 [ProjectionService.kt](app/src/main/java/com/cyrin/drivecast/ProjectionService.kt)、仪表输出 [InstrumentOutput.kt](app/src/main/java/com/cyrin/drivecast/InstrumentOutput.kt)、网络连接 [P2pController.java](app/src/main/java/com/cyrin/drivecast/P2pController.java)、传输 [MirrorSession.java](app/src/main/java/com/cyrin/drivecast/MirrorSession.java)，以及保留的 [App/](../App) 和 [Sources/](../Sources) 源码。原作者 Copyright © 2026 xmz28 and its contributors；版权通知见 [DriveCast-NOTICE.txt](app/src/main/assets/licenses/DriveCast-NOTICE.txt)，各模块原有许可继续适用。
 
 - M Power 表盘绘制、组件布局、GPS 加速计时、音乐读取及高德通知转向解析，适配自 [BanananaKK/YadaFlow](https://github.com/BanananaKK/YadaFlow/tree/40f25e90b95e017a4c0708ea1eda8ca73039d09b/android)，AGPL-3.0-only。仅接入 M Power 主题，使用系统字体；本项目提供新的内容采集、连接入口和消息覆盖层。许可收录于 `app/src/main/assets/licenses/YadaFlow-LICENSE.txt`。
 
