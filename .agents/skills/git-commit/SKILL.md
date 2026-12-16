@@ -7,7 +7,7 @@ allowed-tools: Bash
 
 # Git Commit
 
-Read the [contribution guide](../../../CONTRIBUTING.md) before preparing commits. Keep each commit focused on one independently reviewable change and choose the type and scope from the actual diff.
+Read the [contribution guide](../../../docs/CONTRIBUTING.md) before preparing commits. Keep each commit focused on one independently reviewable change and choose the type and scope from the actual diff.
 
 ## Conventional Commit Format
 

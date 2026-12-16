@@ -15,6 +15,10 @@ REPOSITORY = "https://github.com/CyrinZhou/DriveCast"
 
 def main() -> None:
     errors: list[str] = []
+    root_readmes = {"README.md", "README.en.md"}
+    for path in ROOT.glob("*.md"):
+        if path.name not in root_readmes:
+            errors.append(f"Detailed Markdown belongs under docs/: {path.name}")
     excluded = ("Vendor/", "Sources/", "ThirdParty/", ".local/", ".git/", ".openidea/")
     documents = [p for p in ROOT.rglob("*.md")
                  if not p.relative_to(ROOT).as_posix().startswith(excluded)

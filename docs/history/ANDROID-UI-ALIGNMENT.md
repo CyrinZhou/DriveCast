@@ -1,6 +1,6 @@
 # CarWithin Android 界面对齐记录
 
-> 历史实现与测试记录；当前 Android 使用步骤见[驰映使用手册](../docs/USER-GUIDE.md)。
+> 历史实现与测试记录；当前 Android 使用步骤见[驰映使用手册](../USER-GUIDE.md)。
 
 ## 改版前检查点
 

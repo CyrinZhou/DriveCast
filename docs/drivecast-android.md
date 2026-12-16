@@ -1,6 +1,6 @@
 # 驰映实现与验证摘要
 
-[文档中心](README.md) · [使用手册](USER-GUIDE.md) · [源码构建](../SOURCE-BUILD.md) · [发布协议](../UPDATE-PROTOCOL.md)
+[文档中心](README.md) · [使用手册](USER-GUIDE.md) · [源码构建](SOURCE-BUILD.md) · [发布协议](UPDATE-PROTOCOL.md)
 
 当前应用为驰映 · DriveCast，Android 8.0+，包名和命名空间 `com.cyrin.drivecast`。正式签名自独立版 1.0.0 起保持一致；版本、构建次数及内部版本号以 `android/app/build.gradle.kts` 和正式 Release 的实际 APK 为准。
 

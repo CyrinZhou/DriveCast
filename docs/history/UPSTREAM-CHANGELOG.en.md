@@ -1,6 +1,6 @@
 # Inherited changelog
 
-[Current DriveCast changelog](../../CHANGELOG.en.md) · [Documentation](../README.md)
+[Current DriveCast changelog](../CHANGELOG.en.md) · [Documentation](../README.md)
 
 These version numbers describe upstream or old-package history. Current support belongs to DriveCast.
 
@@ -68,7 +68,7 @@ The following inherited version numbers are separate from independent DriveCast 
 - Improved reconnects for Ninebot 5- and 7-inch dashboards, handling of Shouqu connection loss, and auto-start after CFMoto and ZEEHO 6.2-inch recovery timeouts.
 - Live Activities are off by default on new installations. Existing preferences are retained.
 
-See [source builds and MFi identity](../../SOURCE-BUILD.md#ios) for development.
+See [source builds and MFi identity](../SOURCE-BUILD.md#继承的-ios-源码) for development.
 
 ## What’s new in iOS 1.0.10
 

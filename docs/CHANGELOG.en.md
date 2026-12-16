@@ -1,8 +1,8 @@
 # DriveCast changelog
 
-[中文](CHANGELOG.md) · [Project home](README.en.md) · [Releases](https://github.com/CyrinZhou/DriveCast/releases)
+[中文](CHANGELOG.md) · [Project home](../README.en.md) · [Releases](https://github.com/CyrinZhou/DriveCast/releases)
 
-Independent DriveCast releases only. Android versionCode equals the zero-based build count plus one. Keep the dedicated signing key and increase the build count for each public release. [Inherited version history](docs/history/UPSTREAM-CHANGELOG.en.md).
+Independent DriveCast releases only. Android versionCode equals the zero-based build count plus one. Keep the dedicated signing key and increase the build count for each public release. [Inherited version history](history/UPSTREAM-CHANGELOG.en.md).
 
 ## 1.0.2 (build count 2)
 

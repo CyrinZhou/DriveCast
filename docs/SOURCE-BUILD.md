@@ -1,6 +1,8 @@
 # 驰映源码构建与签名
 
-[项目主页](README.md) · [发布与更新协议](UPDATE-PROTOCOL.md)
+[项目主页](../README.md) · [发布与更新协议](UPDATE-PROTOCOL.md)
+
+文中的命令与源码路径均以仓库根目录为起点，标注进入 `android/` 的步骤除外。
 
 ## Android
 
@@ -32,7 +34,7 @@ cd android
 ./gradlew testDebugUnitTest lintDebug assembleRelease
 ```
 
-正式 APK 位于 `app/build/outputs/apk/release/app-release.apk`。请使用[发布脚本](Tools/make_android_release.py)校验最终文件并生成发布附件。
+正式 APK 位于 `app/build/outputs/apk/release/app-release.apk`。请使用[发布脚本](../Tools/make_android_release.py)校验最终文件并生成发布附件。
 
 ## 版本控制
 
@@ -57,4 +59,4 @@ cd android
 
 `App/`、`Sources/` 与 Swift 工具继承自 [CarWithin](https://github.com/xmz28/CarWithin)，本次驰映只发布 Android APK。iOS 传输与工程属于继承实现；项目与支持入口已统一到驰映，更新只识别驰映 iOS 清单。当前没有 IPA，不能把 Android Release 当作 iOS 升级包。
 
-macOS 上可用 `python3 Tools/generate_project.py` 生成 Xcode 工程，再以自己的团队及 Bundle ID 构建。真实 CarPlay 联调需要有权使用的 MFi 配件身份，源码不附带该材料。身份文件、设备签名与发布密钥都应保留在本地授权环境。各原始模块的许可与出处见 [Android 第三方声明](android/THIRD_PARTY_NOTICES.md)及仓库原有许可文件。
+macOS 上可用 `python3 Tools/generate_project.py` 生成 Xcode 工程，再以自己的团队及 Bundle ID 构建。真实 CarPlay 联调需要有权使用的 MFi 配件身份，源码不附带该材料。身份文件、设备签名与发布密钥都应保留在本地授权环境。各原始模块的许可与出处见 [Android 第三方声明](../android/THIRD_PARTY_NOTICES.md)及仓库原有许可文件。

@@ -2,7 +2,7 @@
 
 [项目主页](../README.md) · [下载最新版](https://github.com/CyrinZhou/DriveCast/releases/latest) · [问题反馈](https://github.com/CyrinZhou/DriveCast/issues)
 
-当前发布平台为 Android 8.0 及以上，安装包名 `com.cyrin.drivecast`。先按使用手册完成首次连接，再按现象查询常见问题。本文列出的“历史参考”只说明实现来源，不能据此认定当前 Android 已实车验证。
+当前发布平台为 Android 8.0 及以上，安装包名 `com.cyrin.drivecast`。根目录 README 只介绍项目，本目录是详细说明的唯一维护位置；`android/README` 仅提供源码目录导航。构建、发布、贡献和版本记录也在本目录，历史资料归入 `history/`。先按使用手册完成首次连接，再按现象查询常见问题。本文列出的“历史参考”只说明实现来源，不能据此认定当前 Android 已实车验证。
 
 ## 安装与使用
 
@@ -13,19 +13,18 @@
 | [权限与数据说明](PERMISSIONS.md) | 各权限用途、何时需要、数据保存位置、备份与换机边界 |
 | [支持与关注](SUPPORT.md) | 当前仓库、邮箱、抖音、赞赏码及反馈模板 |
 | [雅迪专项说明](yadea-projection.md) | 4.3 / 5 / 6 / 7 寸、SSID/BSSID、回连与协议边界 |
-| [Android 快速开始](../android/README.md) | 安装前的简明步骤及验证范围 |
 
-English: [User guide](USER-GUIDE.en.md) · [FAQ](FAQ.en.md) · [Support](SUPPORT.en.md) · [Android](../android/README.en.md).
+English: [User guide](USER-GUIDE.en.md) · [FAQ](FAQ.en.md) · [Support](SUPPORT.en.md).
 
 ## 开发、构建与发布
 
 | 文档 | 内容 |
 | --- | --- |
 | [实现与验证摘要](drivecast-android.md) | 当前功能、实车反馈范围和测试证据 |
-| [源码构建与签名](../SOURCE-BUILD.md) | JDK / SDK、构建命令、专用签名、版本号和密钥备份 |
-| [发布与检查更新](../UPDATE-PROTOCOL.md) | update.json、GitHub Actions、校验与发布步骤 |
-| [贡献指南](../CONTRIBUTING.md) | PR、车型信息、复现步骤和回归要求 |
-| [驰映版本记录](../CHANGELOG.md) | 仅记录独立版变更 |
+| [源码构建与签名](SOURCE-BUILD.md) | JDK / SDK、构建命令、专用签名、版本号和密钥备份 |
+| [发布与检查更新](UPDATE-PROTOCOL.md) | update.json、GitHub Actions、校验与发布步骤 |
+| [贡献指南](CONTRIBUTING.md) | PR、车型信息、复现步骤和回归要求 |
+| [驰映版本记录](CHANGELOG.md) | 仅记录独立版变更 |
 | [第三方来源与许可](../android/THIRD_PARTY_NOTICES.md) | 上游版权、协议来源及各模块许可 |
 
 ## 协议与历史参考
@@ -38,7 +37,7 @@ English: [User guide](USER-GUIDE.en.md) · [FAQ](FAQ.en.md) · [Support](SUPPORT
 - 极核：[发现机制](zeeho-instrument-discovery.md)、[SE+](zeeho-seplus-experimental.md)、[AE4i Pro+](zeeho-ae4i-proplus.md)、[AE6 按键](zeeho-ae6-handlebar-keys.md)、[BMS 显示](zeeho-bms-display.md)。
 - 其他车型：[本田 NS125LA](ns125la-adaptation.md)、[春风 800MT-X](cfmoto-800mtx-adaptation.md)、[豪爵 UFR150 VVL](ufr150vvl-adaptation.md)、[贝纳利 552X](benelli-552x.md)、[张雪 EYLink](ZXMOTO-EYLINK-PROTOCOL.md)、[首驱](首驱仪表适配-20261127.md)。
 - 电池：[ANT 显示](ant-bms-display.md)、[ANT 记录](ant-bms-records.md)、[多品牌 BMS](multibrand-bms.md)、[彦阳实验读取](yanyang-bms-experimental.md)、[九号 BMS](ninebot-bms-display.md)。
-- 继承的 iOS 工具与格式：[车型预设规范](vehicle-presets.md)、[CarLink 直连](carlink-direct.md)、[HTTPS 设置](../HTTPS-SETUP.md)、[本地化参考](localization/en/README.md)。不表示 Android 具备相同菜单或导入能力。
+- 继承的 iOS 工具与格式：[车型预设规范](vehicle-presets.md)、[CarLink 直连](carlink-direct.md)、[HTTPS 设置](history/HTTPS-SETUP.md)、[本地化参考](localization/en/README.md)。不表示 Android 具备相同菜单或导入能力。
 - 历史整合：[车型与 BMS 整合](车型适配整合.md)、[协议调研](摩托车协议适配调研-20261126.md)、[扩展试验](车型扩展试验-20261202.md)、[外部贡献整合](contribution-integration-20261127.md)。
 
 ## 维护原则

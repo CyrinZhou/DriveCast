@@ -1,6 +1,6 @@
 # HTTPS 地址与证书
 
-> 历史实现与测试记录；当前 Android 使用步骤见[驰映使用手册](docs/USER-GUIDE.md)。
+> 历史实现与测试记录；当前 Android 使用步骤见[驰映使用手册](../USER-GUIDE.md)。
 
 设置首页提供「HTTPS 设置」。当前输出和 Wi-Fi 预设也在首页。修改 HTTPS 方案、端口或证书后，停止并重新启动 CarPlay。
 
