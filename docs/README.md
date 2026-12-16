@@ -1,4 +1,4 @@
-# 驰映文档中心
+# DriveCast 文档中心
 
 [项目主页](../README.md) · [下载最新版](https://github.com/CyrinZhou/DriveCast/releases/latest) · [问题反馈](https://github.com/CyrinZhou/DriveCast/issues)
 
@@ -27,7 +27,8 @@ English: [User guide](USER-GUIDE.en.md) · [Instrument catalog](COMPATIBILITY-RE
 | [源码构建与签名](SOURCE-BUILD.md) | JDK / SDK、构建命令、专用签名和版本控制 |
 | [发布与检查更新](UPDATE-PROTOCOL.md) | 发布清单、GitHub Actions、下载校验与升级 |
 | [贡献指南](CONTRIBUTING.md) | 代码修改、车型反馈、验证证据与文档同步 |
-| [驰映版本记录](CHANGELOG.md) | 独立版变更；逐版发布说明位于 `releases/` |
+| [名称与图标](BRANDING.md) | DriveCast 名称、Drive Arc 图标、各平台资源与升级身份 |
+| [DriveCast 版本记录](CHANGELOG.md) | 独立版变更；逐版发布说明位于 `releases/` |
 | [第三方来源与许可](../android/THIRD_PARTY_NOTICES.md) | 代码出处、作者与许可 |
 
 ## 维护规则

@@ -1,4 +1,4 @@
-驰映 · DriveCast
+DriveCast
 Copyright © 2026 Cyrin
 Project: https://github.com/CyrinZhou/DriveCast
 Contact: cyrin.zhou@foxmail.com

@@ -20,7 +20,7 @@ class AndroidUpdatesTest {
         .put("notes", "新仓库发布与更新")
 
     private fun release(withManifest: Boolean = true) = JSONObject().apply {
-        put("tag_name", tag).put("name", "驰映 1.0.1").put("draft", false).put("prerelease", false)
+        put("tag_name", tag).put("name", "DriveCast 1.0.1").put("draft", false).put("prerelease", false)
         put("assets", JSONArray().apply {
             if (withManifest) put(JSONObject().put("name", "update.json").put("size", 512)
                 .put("browser_download_url", base + "update.json"))

@@ -96,7 +96,7 @@ internal object AndroidUpdateInstaller {
         fun signers(info: PackageInfo) = (if (Build.VERSION.SDK_INT >= 28) info.signingInfo?.apkContentsSigners
             else info.signatures).orEmpty().toSet()
         val current = signers(installed)
-        check(current.isNotEmpty() && current == signers(archive)) { "APK 签名与当前安装的 驰映 不一致" }
+        check(current.isNotEmpty() && current == signers(archive)) { "APK 签名与当前安装的 DriveCast 不一致" }
     }
 
     fun launch(context: Context, file: File) {

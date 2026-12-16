@@ -832,7 +832,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "驰映"
+        title = "DriveCast"
         navigationItem.largeTitleDisplayMode = .never
         view.backgroundColor = .systemGroupedBackground
         navigationItem.rightBarButtonItem = UIBarButtonItem(image: UIImage(systemName: "gearshape.fill"), style: .plain, target: self, action: #selector(toggleSettings))
@@ -5536,7 +5536,7 @@ extension ReceiverViewController {
             icon.heightAnchor.constraint(equalTo: icon.widthAnchor)
         ])
         let name = UILabel()
-        name.text = "驰映 · DriveCast"
+        name.text = "DriveCast"
         name.font = .preferredFont(forTextStyle: .title2)
         name.adjustsFontForContentSizeCategory = true
         name.accessibilityTraits.insert(.header)

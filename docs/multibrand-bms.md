@@ -1,8 +1,8 @@
-# 驰映电池与 BMS
+# DriveCast 电池与 BMS
 
 [文档中心](README.md) · [使用手册](USER-GUIDE.md#7-电池与-bms) · [权限与数据](PERMISSIONS.md)
 
-本页对应 DriveCast Android 的「设置 → 电池与 BMS」。读取为只读遥测，不提供电池参数写入、校准或 MOS 控制。设备名称相似不保证使用同一协议；字段是否可用取决于模块和固件。
+本页对应 DriveCast Android 的「设置 → 投屏内容 → 电池与 BMS」。读取为只读遥测，不提供电池参数写入、校准或 MOS 控制。设备名称相似不保证使用同一协议；字段是否可用取决于模块和固件。
 
 ## 当前读取范围
 

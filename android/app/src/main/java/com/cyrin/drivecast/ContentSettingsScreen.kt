@@ -11,16 +11,24 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 @Composable
-internal fun ContentSettingsScreen(service: ProjectionService, state: ProjectionState) {
+internal fun ContentSettingsScreen(service: ProjectionService, state: ProjectionState,
+                                   preview: () -> Unit, battery: () -> Unit,
+                                   carLifeSettings: @Composable () -> Unit) {
     val context = LocalContext.current
     var fileError by remember { mutableStateOf<String?>(null) }
     val current = state.contentSettings
     val enabled = !state.carLifeRunning && !state.contentRunning && !state.outputRunning
+    DisposableEffect(service) {
+        onDispose { if (service.state.value.contentPreviewOnly) service.stopSelectedContent("预览已停止") }
+    }
     fun selectFile(uri: Uri?, video: Boolean) {
         if (uri == null) return
         val retained = runCatching {
@@ -36,21 +44,24 @@ internal fun ContentSettingsScreen(service: ProjectionService, state: Projection
             fileError = "所选文件无法保留读取权限，请从本地存储重新选择。"
             return
         }
+        fileError = null
         service.updateContentSettings(if (video) current.copy(videoUri = uri.toString(), videoName = name)
             else current.copy(imageUri = uri.toString(), imageName = name))
     }
     val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { selectFile(it, false) }
     val videoPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { selectFile(it, true) }
     Text("选择连接时自动投送的内容", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-    Text("首页只需点击连接。切换内容请先停止当前投屏，再回到这里选择。",
+    Text("选好内容后，首页连接即可投屏。预览和画面方向在这里调整。",
         color = MaterialTheme.colorScheme.onSurfaceVariant)
     fileError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-    Group("默认内容") {
+    Group("连接时投屏") {
         ProjectionContent.entries.forEachIndexed { index, content ->
             if (index > 0) Rule()
             Row(Modifier.fillMaxWidth().clickable(enabled = enabled) {
                 service.updateContentSettings(current.copy(content = content))
-            }.padding(horizontal = 16.dp, vertical = 12.dp)) {
+            }.padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                FeatureIcon(content.icon, content.accent, enabled, originalColors = true)
                 Column(Modifier.weight(1f)) {
                     Text(content.title, fontWeight = FontWeight.SemiBold)
                     Text(content.detail, style = MaterialTheme.typography.bodySmall,
@@ -62,7 +73,11 @@ internal fun ContentSettingsScreen(service: ProjectionService, state: Projection
             }
         }
     }
+    if (current.content != ProjectionContent.CARLIFE) {
+        ContentSettingsPreview(service, state, preview)
+    }
     when (current.content) {
+        ProjectionContent.CARLIFE -> carLifeSettings()
         ProjectionContent.IMAGE -> Group("图片文件") {
             Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(current.imageName ?: "尚未选择图片")
@@ -113,7 +128,37 @@ internal fun ContentSettingsScreen(service: ProjectionService, state: Projection
             Text("点击首页连接后，在 Android 共享弹窗中选择应用或整个屏幕。每次新建共享会话均需系统确认。",
                 Modifier.padding(18.dp), style = MaterialTheme.typography.bodyMedium)
         }
-        else -> Unit
+    }
+    if (current.content != ProjectionContent.CARLIFE) {
+        val transform = current.transform()
+        Group("画面方向") {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("顺时针旋转", style = MaterialTheme.typography.labelLarge)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ContentRotation.entries.forEach { rotation ->
+                        FilterChip(transform.rotation == rotation, onClick = {
+                            service.updateContentSettings(current.withTransform(transform.copy(rotation = rotation)))
+                        }, enabled = enabled, label = { Text(rotation.label) })
+                    }
+                }
+            }
+            Rule()
+            PreferenceSwitch("左右镜像", transform.mirrorHorizontal, enabled) {
+                service.updateContentSettings(current.withTransform(transform.copy(mirrorHorizontal = it)))
+            }
+            Rule()
+            PreferenceSwitch("上下翻转", transform.flipVertical, enabled) {
+                service.updateContentSettings(current.withTransform(transform.copy(flipVertical = it)))
+            }
+            Text("按内容类型分别保存。预览与实际投屏使用相同方向，切换到其他内容互不影响。",
+                Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+    Group("叠加与数据") {
+        Setting(ImageVector.vectorResource(R.drawable.ic_feature_battery),
+            androidx.compose.ui.graphics.Color(0xFF22B994), "电池与 BMS", "连接、卡片与骑行数据",
+            originalIconColors = true, onClick = battery)
     }
 }
 

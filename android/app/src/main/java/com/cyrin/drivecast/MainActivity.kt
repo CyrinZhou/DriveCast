@@ -50,8 +50,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.runtime.remember
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -82,7 +80,6 @@ import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
-import androidx.compose.material.icons.automirrored.outlined.List
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.DateRange
@@ -111,7 +108,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -167,17 +163,31 @@ class MainActivity : ComponentActivity() {
     private var launchContentAfterWifi by mutableStateOf(false)
     private var selectedScreenCode = Activity.RESULT_CANCELED
     private var selectedScreenData: Intent? = null
+    private var previewRequestedContent: ProjectionContent? = null
     private val contentAuthorization = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
         pendingContentAuthorization = false
-        if (result.values.all { it }) connectFromHome()
+        val previewContent = previewRequestedContent
+        previewRequestedContent = null
+        if (result.values.all { it }) {
+            if (previewContent != null) {
+                if (projection?.state?.value?.contentSettings?.content == previewContent) previewSelectedContent()
+            } else connectFromHome()
+        }
         else android.widget.Toast.makeText(this, "需要所选内容的权限才能启动投屏", android.widget.Toast.LENGTH_LONG).show()
     }
     private val screenAuthorization = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        val previewContent = previewRequestedContent
+        previewRequestedContent = null
         if (result.resultCode == Activity.RESULT_OK && result.data != null) {
-            selectedScreenCode = result.resultCode
-            selectedScreenData = result.data
-            connectHomeAfterAuthorization()
-        } else projection?.record("屏幕共享未授权，连接已取消")
+            if (previewContent != null) {
+                if (projection?.state?.value?.contentSettings?.content == previewContent)
+                    projection?.startSelectedContent(result.resultCode, result.data, previewOnly = true)
+            } else {
+                selectedScreenCode = result.resultCode
+                selectedScreenData = result.data
+                connectHomeAfterAuthorization()
+            }
+        } else projection?.record("屏幕共享未授权，已取消")
     }
 
     override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: Configuration) {
@@ -386,6 +396,30 @@ class MainActivity : ComponentActivity() {
         connectHomeAfterAuthorization()
     }
 
+    private fun previewSelectedContent() {
+        val service = projection ?: return
+        val current = service.state.value
+        if (current.carLifeRunning || current.contentRunning || current.outputRunning || current.connecting) return
+        current.contentSettings.missingMedia()?.let {
+            android.widget.Toast.makeText(this, it, android.widget.Toast.LENGTH_LONG).show()
+            return
+        }
+        if (current.contentSettings.content == ProjectionContent.CAMERA &&
+            checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            previewRequestedContent = ProjectionContent.CAMERA
+            pendingContentAuthorization = true
+            contentAuthorization.launch(arrayOf(Manifest.permission.CAMERA))
+            return
+        }
+        if (current.contentSettings.content == ProjectionContent.APPLICATION) {
+            previewRequestedContent = ProjectionContent.APPLICATION
+            screenAuthorization.launch(getSystemService(android.media.projection.MediaProjectionManager::class.java)
+                .createScreenCaptureIntent())
+            return
+        }
+        service.startSelectedContent(previewOnly = true)
+    }
+
     private fun connectHomeAfterAuthorization() {
         val service = projection ?: return
         homeRequestSerial++
@@ -416,25 +450,21 @@ class MainActivity : ComponentActivity() {
         super.onPause()
     }
 
-    private enum class Page { HOME, SETTINGS, OUTPUT, CONTENT, MESSAGES, VEHICLES, VEHICLE_NAME, BATTERY, BATTERY_DEVICE, BATTERY_SUPPORT, BATTERY_CARD, BATTERY_FIELDS, BATTERY_RECORDS, BATTERY_DETAILS, SOUND, ABOUT, HISTORY, DIAGNOSTICS, COFFEE, THANKS, SUPPORT_INFO, FULLSCREEN }
+    private enum class Page { HOME, SETTINGS, CONTENT, MESSAGES, VEHICLES, VEHICLE_NAME, BATTERY, BATTERY_DEVICE, BATTERY_SUPPORT, BATTERY_CARD, BATTERY_FIELDS, BATTERY_RECORDS, BATTERY_DETAILS, SOUND, ABOUT, HISTORY, DIAGNOSTICS, COFFEE, THANKS, SUPPORT_INFO, FULLSCREEN }
 
     @Composable
     private fun Interface() {
         var page by rememberSaveable { mutableStateOf(Page.HOME) }
-        var outputParent by rememberSaveable { mutableStateOf(Page.HOME) }
         var supportRoot by rememberSaveable { mutableStateOf(Page.COFFEE) }
-        fun showOutput(parent: Page) {
-            outputParent = parent
-            page = Page.OUTPUT
-        }
         fun depth(destination: Page) = when (destination) {
             Page.HOME -> 0
-            Page.OUTPUT -> if (outputParent == Page.SETTINGS) 2 else 1
             Page.SETTINGS, Page.FULLSCREEN -> 1
-            Page.ABOUT, Page.DIAGNOSTICS, Page.CONTENT, Page.MESSAGES, Page.VEHICLES, Page.VEHICLE_NAME, Page.BATTERY, Page.SOUND -> 2
+            Page.ABOUT, Page.DIAGNOSTICS, Page.CONTENT, Page.MESSAGES, Page.VEHICLES -> 2
+            Page.VEHICLE_NAME, Page.BATTERY, Page.SOUND -> 3
             Page.COFFEE, Page.THANKS -> (if (supportRoot == Page.THANKS) 3 else 2) + if (destination == supportRoot) 0 else 1
-            Page.BATTERY_DEVICE, Page.BATTERY_SUPPORT, Page.BATTERY_CARD, Page.BATTERY_RECORDS, Page.BATTERY_DETAILS, Page.HISTORY -> 3
-            Page.BATTERY_FIELDS -> 4
+            Page.BATTERY_DEVICE, Page.BATTERY_SUPPORT, Page.BATTERY_CARD, Page.BATTERY_RECORDS, Page.BATTERY_DETAILS -> 4
+            Page.HISTORY -> 3
+            Page.BATTERY_FIELDS -> 5
             Page.SUPPORT_INFO -> if (supportRoot == Page.COFFEE) 3 else 5
         }
         var checking by remember { mutableStateOf(false) }
@@ -460,7 +490,7 @@ class MainActivity : ComponentActivity() {
         val idle = service != null && !state.carLifeRunning && !state.contentRunning && !state.outputRunning && !state.connecting
         fun check(manual: Boolean) {
             if (!AndroidUpdates.supportsCurrentApplication) {
-                if (manual) result = UpdateResult("更新源不兼容", "当前更新源与应用包名不匹配，请从驰映项目页面获取兼容安装包。")
+                if (manual) result = UpdateResult("更新源不兼容", "当前更新源与应用包名不匹配，请从 DriveCast 项目页面获取兼容安装包。")
                 return
             }
             if (checking || downloadingUpdate != null || loadingRelease != null) return
@@ -518,14 +548,14 @@ class MainActivity : ComponentActivity() {
         }
         fun back() {
             page = when (page) {
-                Page.ABOUT, Page.DIAGNOSTICS, Page.CONTENT, Page.MESSAGES, Page.VEHICLES, Page.VEHICLE_NAME, Page.BATTERY, Page.SOUND -> Page.SETTINGS
+                Page.ABOUT, Page.DIAGNOSTICS, Page.CONTENT, Page.MESSAGES, Page.VEHICLES -> Page.SETTINGS
+                Page.VEHICLE_NAME, Page.BATTERY, Page.SOUND -> Page.CONTENT
                 Page.BATTERY_FIELDS -> Page.BATTERY_CARD
                 Page.BATTERY_DEVICE, Page.BATTERY_SUPPORT, Page.BATTERY_CARD, Page.BATTERY_RECORDS, Page.BATTERY_DETAILS -> Page.BATTERY
                 Page.HISTORY -> Page.ABOUT
                 Page.SUPPORT_INFO -> supportRoot
                 Page.COFFEE, Page.THANKS -> if (page != supportRoot) supportRoot
                     else if (supportRoot == Page.THANKS) Page.ABOUT else Page.SETTINGS
-                Page.OUTPUT -> outputParent
                 else -> Page.HOME
             }
         }
@@ -591,7 +621,6 @@ class MainActivity : ComponentActivity() {
                         val title = when (page) {
                             Page.HOME -> AppIdentity.NAME
                             Page.SETTINGS -> "设置"
-                            Page.OUTPUT -> "连接设置"
                             Page.CONTENT -> "投屏内容"
                             Page.MESSAGES -> "消息通知"
                             Page.VEHICLES -> "车辆配对"
@@ -612,10 +641,13 @@ class MainActivity : ComponentActivity() {
                             Page.SUPPORT_INFO -> "名单说明"
                             Page.FULLSCREEN -> "CarLife"
                         }
-                        Column(Modifier.align(Alignment.CenterStart).padding(start = if (page == Page.HOME || page == Page.SETTINGS) 4.dp else 60.dp)) {
+                        Row(Modifier.align(Alignment.CenterStart)
+                            .padding(start = if (page == Page.HOME || page == Page.SETTINGS) 4.dp else 60.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            if (page == Page.HOME) Image(painterResource(R.drawable.drivecast_logo), null,
+                                Modifier.size(38.dp))
                             Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                            if (page == Page.HOME) Text(AppIdentity.ENGLISH_NAME.uppercase(),
-                                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                         }
                         if (page != Page.HOME && page != Page.SETTINGS) {
                             NavigationButton(Icons.AutoMirrored.Outlined.ArrowBack, "返回",
@@ -660,67 +692,8 @@ class MainActivity : ComponentActivity() {
                                     if (service == null) Text("正在启动投屏服务…")
                                     else Home(service, state, { page = Page.SETTINGS }, { page = Page.FULLSCREEN }, visiblePage == page)
                                 }
-                                Page.OUTPUT -> if (service != null) Output(service, state)
-                                Page.CONTENT -> if (service != null) ContentSettingsScreen(service, state)
-                                Page.MESSAGES -> MessageSettingsScreen()
-                                Page.VEHICLES -> if (service != null) VehiclePairing(service, state)
-                                Page.VEHICLE_NAME -> if (service != null) VehicleName(service, state)
-                                Page.BATTERY -> if (service != null) BatteryOverview(service,
-                                    toggle = { enabled ->
-                                        service.setBatteryReading(enabled)
-                                        if (enabled && service.rememberedBattery.value != null) requestBatteryScan(restore = true)
-                                    }, device = { page = Page.BATTERY_DEVICE }, support = { page = Page.BATTERY_SUPPORT },
-                                    card = { page = Page.BATTERY_CARD }, records = { page = Page.BATTERY_RECORDS },
-                                    details = { page = Page.BATTERY_DETAILS })
-                                Page.BATTERY_DEVICE -> if (service != null) BatteryConnectionSettings(service) {
-                                    if (service.bms.state.value.scanning) service.stopBatteryDiscovery()
-                                    else {
-                                        service.setBatteryReading(true)
-                                        requestBatteryScan()
-                                    }
-                                }
-                                Page.BATTERY_SUPPORT -> if (service != null) BatterySupportSettings(service)
-                                Page.BATTERY_CARD -> if (service != null) {
-                                    val frame by service.batteryCard.frame.collectAsState()
-                                    BatteryCardSettings(frame.config, frame.reading, state.model.profile,
-                                        onFields = { page = Page.BATTERY_FIELDS }, update = service.batteryCard::update)
-                                }
-                                Page.BATTERY_FIELDS -> if (service != null) {
-                                    val config by service.batteryCard.config.collectAsState()
-                                    BatteryFieldSettings(config, service.batteryCard::update)
-                                }
-                                Page.BATTERY_RECORDS -> if (service != null) {
-                                    val remembered by service.rememberedBattery.collectAsState()
-                                    Group("骑行记录") {
-                                        BatteryRideSettings(service.batteryHistory,
-                                            remembered?.id, remembered?.name, state.vehicleLabel)
-                                    }
-                                }
-                                Page.BATTERY_DETAILS -> if (service != null) BatteryDetailSettings(service)
-                                Page.SOUND -> if (service != null) SoundSettings(service, state)
-                                Page.SETTINGS -> {
-                                    Group("投屏体验") {
-                                        Setting(Icons.Outlined.PlayArrow, Blue, "投屏内容", state.contentSettings.content.title) { page = Page.CONTENT }
-                                        Rule()
-                                        Setting(Icons.Outlined.Info, Green, "消息通知", if (MessageSettings.load(this@MainActivity).enabled) "已开启" else "已关闭") { page = Page.MESSAGES }
-                                    }
-                                    Group("连接与输出") {
-                                        Setting(Icons.AutoMirrored.Outlined.List, Orange, "使用说明") {
-                                            open(AppIdentity.USER_GUIDE)
-                                        }
-                                        Rule()
-                                        if (service != null) ModelSelector(service, state)
-                                        else Setting(Icons.Outlined.Share, Indigo, "当前输出", state.model.title, enabled = false)
-                                        if (service != null && state.model.supportsVehicleBle) {
-                                            val ble by service.vehicleBle.state.collectAsState()
-                                            Rule()
-                                            Setting(Icons.Outlined.Share, Blue, "车辆配对", ble.saved?.name ?: "未选车辆") {
-                                                page = Page.VEHICLES
-                                            }
-                                        }
-                                        Rule()
-                                        Setting(Icons.Outlined.Build, Gray, "连接设置") { showOutput(Page.SETTINGS) }
-                                    }
+                                Page.CONTENT -> if (service != null) ContentSettingsScreen(service, state,
+                                    preview = ::previewSelectedContent, battery = { page = Page.BATTERY }) {
                                     Group("CarLife") {
                                         Box {
                                             var hostsExpanded by remember { mutableStateOf(false) }
@@ -816,22 +789,78 @@ class MainActivity : ComponentActivity() {
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                                         }
                                     }
-                                    Group("电池") {
-                                        Setting(Icons.Outlined.CheckCircle, Green, "电池与 BMS") { page = Page.BATTERY }
+                                }
+                                Page.MESSAGES -> MessageSettingsScreen()
+                                Page.VEHICLES -> if (service != null) VehiclePairing(service, state)
+                                Page.VEHICLE_NAME -> if (service != null) VehicleName(service, state)
+                                Page.BATTERY -> if (service != null) BatteryOverview(service,
+                                    toggle = { enabled ->
+                                        service.setBatteryReading(enabled)
+                                        if (enabled && service.rememberedBattery.value != null) requestBatteryScan(restore = true)
+                                    }, device = { page = Page.BATTERY_DEVICE }, support = { page = Page.BATTERY_SUPPORT },
+                                    card = { page = Page.BATTERY_CARD }, records = { page = Page.BATTERY_RECORDS },
+                                    details = { page = Page.BATTERY_DETAILS })
+                                Page.BATTERY_DEVICE -> if (service != null) BatteryConnectionSettings(service) {
+                                    if (service.bms.state.value.scanning) service.stopBatteryDiscovery()
+                                    else {
+                                        service.setBatteryReading(true)
+                                        requestBatteryScan()
+                                    }
+                                }
+                                Page.BATTERY_SUPPORT -> if (service != null) BatterySupportSettings(service)
+                                Page.BATTERY_CARD -> if (service != null) {
+                                    val frame by service.batteryCard.frame.collectAsState()
+                                    BatteryCardSettings(frame.config, frame.reading, state.model.profile,
+                                        onFields = { page = Page.BATTERY_FIELDS }, update = service.batteryCard::update)
+                                }
+                                Page.BATTERY_FIELDS -> if (service != null) {
+                                    val config by service.batteryCard.config.collectAsState()
+                                    BatteryFieldSettings(config, service.batteryCard::update)
+                                }
+                                Page.BATTERY_RECORDS -> if (service != null) {
+                                    val remembered by service.rememberedBattery.collectAsState()
+                                    Group("骑行记录") {
+                                        BatteryRideSettings(service.batteryHistory,
+                                            remembered?.id, remembered?.name, state.vehicleLabel)
+                                    }
+                                }
+                                Page.BATTERY_DETAILS -> if (service != null) BatteryDetailSettings(service)
+                                Page.SOUND -> if (service != null) SoundSettings(service, state)
+                                Page.SETTINGS -> {
+                                    Group("投屏体验") {
+                                        Setting(state.contentSettings.content.icon, state.contentSettings.content.accent,
+                                            "投屏内容", state.contentSettings.content.title, originalIconColors = true) { page = Page.CONTENT }
+                                        Rule()
+                                        Setting(ImageVector.vectorResource(R.drawable.ic_feature_notifications), Orange, "消息通知",
+                                            if (MessageSettings.load(this@MainActivity).enabled) "已开启" else "已关闭",
+                                            originalIconColors = true) { page = Page.MESSAGES }
+                                    }
+                                    if (service != null) ConnectionSettings(service, state) {
+                                        page = Page.VEHICLES
+                                    }
+                                    Group("使用帮助") {
+                                        Setting(ImageVector.vectorResource(R.drawable.ic_feature_guide), Orange, "使用说明",
+                                            external = true, originalIconColors = true) {
+                                            open(AppIdentity.USER_GUIDE)
+                                        }
                                     }
                                     Group("支持") {
-                                        Setting(Icons.Outlined.FavoriteBorder, Green, "联系与支持", AppIdentity.EMAIL) {
+                                        Setting(ImageVector.vectorResource(R.drawable.ic_feature_support), Red,
+                                            "联系与支持", AppIdentity.EMAIL, originalIconColors = true) {
                                             supportRoot = Page.COFFEE
                                             page = Page.COFFEE
                                         }
                                         Rule()
-                                        Setting(Icons.Outlined.Build, Indigo, "诊断与实验") { page = Page.DIAGNOSTICS }
+                                        Setting(ImageVector.vectorResource(R.drawable.ic_feature_diagnostics), Purple,
+                                            "诊断与实验", originalIconColors = true) { page = Page.DIAGNOSTICS }
                                         Rule()
-                                        Setting(Icons.Outlined.Share, Indigo, "反馈与建议", "GitHub Issues", external = true) {
+                                        Setting(ImageVector.vectorResource(R.drawable.ic_feature_feedback), Indigo,
+                                            "反馈与建议", "GitHub Issues", external = true, originalIconColors = true) {
                                             open(AppIdentity.ISSUES)
                                         }
                                         Rule()
-                                        Setting(Icons.Outlined.Info, Blue, "关于", BuildConfig.VERSION_NAME) { page = Page.ABOUT }
+                                        Setting(ImageVector.vectorResource(R.drawable.ic_feature_about), Blue,
+                                            "关于", BuildConfig.VERSION_NAME, originalIconColors = true) { page = Page.ABOUT }
                                     }
                                 }
                                 Page.ABOUT -> {
@@ -842,8 +871,6 @@ class MainActivity : ComponentActivity() {
                                             Image(painterResource(R.drawable.drivecast_logo), null,
                                                 Modifier.size(76.dp).clip(RoundedCornerShape(16.dp)))
                                             Text(AppIdentity.NAME, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                                            Text(AppIdentity.ENGLISH_NAME, color = MaterialTheme.colorScheme.primary,
-                                                style = MaterialTheme.typography.labelLarge)
                                             Text("版本 ${BuildConfig.VERSION_NAME}（构建 ${BuildConfig.BUILD_NUMBER}）",
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                                             Text("让车联桌面、骑行表盘与手机内容，一键抵达你的仪表。",
@@ -866,7 +893,7 @@ class MainActivity : ComponentActivity() {
                                                 page = Page.THANKS
                                             }
                                         }
-                                        Text("Copyright © 2026 Cyrin · 驰映 DriveCast", Modifier.padding(horizontal = 18.dp),
+                                        Text("Copyright © 2026 Cyrin · DriveCast", Modifier.padding(horizontal = 18.dp),
                                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                         TextButton(onClick = {
                                             val text = listOf("DriveCast-NOTICE.txt", "CarNine-NOTICE.txt", "KCP-LICENSE.txt", "YadaFlow-LICENSE.txt").joinToString("\n\n") { file ->
@@ -1066,8 +1093,11 @@ class MainActivity : ComponentActivity() {
     private fun Home(
         service: ProjectionService, state: ProjectionState, showOutput: () -> Unit, fullScreen: () -> Unit, showLiveSurface: Boolean,
     ) {
+        var readingQr by remember { mutableStateOf(false) }
+        if (readingQr) InstrumentQrDialog { readingQr = false }
         DriveHome(service, state, selectedHost?.title ?: "自动识别", launchContentAfterWifi,
-            connect = ::connectFromHome, stop = { stopHomeConnection(service) }, settings = showOutput) {
+            connect = ::connectFromHome, stop = { stopHomeConnection(service) }, settings = showOutput,
+            readQr = { readingQr = true }) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (showLiveSurface && state.pictureReady) {
                     Box(Modifier.fillMaxWidth().aspectRatio(state.width.toFloat() / state.height.coerceAtLeast(1))
@@ -1101,7 +1131,8 @@ class MainActivity : ComponentActivity() {
             brand = null
         }
         Box {
-            Setting(Icons.Outlined.Share, Indigo, "当前输出", state.model.title, enabled = enabled, selector = true) {
+            Setting(ImageVector.vectorResource(R.drawable.ic_feature_receiver), Indigo, "仪表与接收设备", state.model.title,
+                enabled = enabled, selector = true, originalIconColors = true) {
                 expanded = true
             }
             DropdownMenu(expanded && enabled, ::dismiss, modifier = Modifier.widthIn(min = 216.dp)) {
@@ -1156,12 +1187,12 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun Output(service: ProjectionService, state: ProjectionState) {
+    private fun ConnectionSettings(service: ProjectionService, state: ProjectionState, vehiclePairing: () -> Unit) {
         if (!state.model.isInstrument) {
-            Group("输出设置") { ModelSelector(service, state) }
+            Group("连接设置") { ModelSelector(service, state) }
             if (state.model == InstrumentModel.BROWSER) {
                 Group("接收设备") {
-                                    Text("启动投屏内容后，首页会显示浏览器地址。", Modifier.padding(16.dp))
+                    Text("启动投屏内容后，首页会显示浏览器地址。", Modifier.padding(16.dp))
                     state.browserScreens.forEach { size ->
                         Rule()
                         Setting(Icons.Outlined.CheckCircle, Blue, "接收页尺寸", size)
@@ -1170,17 +1201,13 @@ class MainActivity : ComponentActivity() {
             }
             return
         }
-        var editingArea by remember(state.model) { mutableStateOf(false) }
-        var readingInstrumentQr by remember(state.model) { mutableStateOf(false) }
-        if (readingInstrumentQr) InstrumentQrDialog { readingInstrumentQr = false }
-        Group("输出设置") {
+        Group("连接设置") {
             ModelSelector(service, state)
-            Rule()
-            Setting(Icons.Outlined.Build, Gray, "显示区域", enabled = !state.outputRunning) { editingArea = true }
-            Rule()
-            Setting(Icons.Outlined.CheckCircle, Blue, state.connection)
-            Rule()
-            Setting(Icons.Outlined.Share, Indigo, "仪表二维码") { readingInstrumentQr = true }
+            if (state.model.supportsVehicleBle) {
+                val ble by service.vehicleBle.state.collectAsState()
+                Rule()
+                Setting(Icons.Outlined.Share, Blue, "车辆配对", ble.saved?.name ?: "未选车辆", onClick = vehiclePairing)
+            }
             if (!state.model.isYadea && !state.connected && state.model == InstrumentModel.ZONGSHEN_RC401) {
                 var address by remember { mutableStateOf("") }
                 Text("在手机上开启个人热点，让仪表加入。若仪表未激活，请先用原厂应用激活并退出投屏。",
@@ -1205,7 +1232,7 @@ class MainActivity : ComponentActivity() {
                 Setting(Icons.Outlined.Share, Indigo, "使用当前 Wi-Fi 热点（AP）", enabled = gateway.isNotBlank()) {
                     service.connectInstrumentAp(gateway)
                 }
-            } else if (!state.connected && !state.connecting && !state.model.usesEasyConnBle && !state.model.is500rr) {
+            } else if (!state.model.isYadea && !state.connected && !state.connecting && !state.model.usesEasyConnBle && !state.model.is500rr) {
                 Rule()
                 Setting(Icons.Outlined.Search, Blue, "扫描仪表", onClick = ::scan)
                 if (!state.model.isYadea) {
@@ -1252,25 +1279,6 @@ class MainActivity : ComponentActivity() {
         }
         if (state.model.usesThinkerRide) ThinkerRideDashboard(service, state)
         if (state.model.usesEasyConnBle) EasyConnBleDashboard(service, state)
-        Group("投屏") {
-            Text(state.output, Modifier.padding(16.dp), style = MaterialTheme.typography.bodyMedium)
-            Rule()
-            if (state.outputRunning) {
-                Setting(ImageVector.vectorResource(R.drawable.ic_stop_screen), Red, "停止仪表投屏") { service.pauseOutput() }
-            } else {
-                Setting(Icons.Outlined.PlayArrow, Blue, "投送 CarLife", enabled = state.connected && state.carLifeRunning) {
-                    service.startOutput(false)
-                }
-                Rule()
-                Setting(ImageVector.vectorResource(R.drawable.ic_test_grid), Orange, "动态测试图", enabled = state.connected) { service.startOutput(true) }
-            }
-        }
-        if (editingArea) {
-            OutputDisplayAreaDialog(state.model, service.displayArea(state.model), dismiss = { editingArea = false }) {
-                service.saveDisplayArea(state.model, it)
-                editingArea = false
-            }
-        }
     }
 
     @Composable
@@ -1360,7 +1368,7 @@ class MainActivity : ComponentActivity() {
             AlertDialog(onDismissRequest = { editingVehicle = false }, title = { Text("车辆名称") },
                 text = {
                     androidx.compose.material3.OutlinedTextField(vehicleName, { vehicleName = it.take(40) },
-                        singleLine = true, label = { Text("驰映内的显示名称") })
+                        singleLine = true, label = { Text("DriveCast 内的显示名称") })
                 },
                 confirmButton = {
                     TextButton(onClick = { service.setVehicleLabel(vehicleName); editingVehicle = false }) { Text("保存") }
@@ -1515,14 +1523,14 @@ class MainActivity : ComponentActivity() {
 }
 
 
-private val Blue = UiColor(0xFF176456)
-private val Indigo = UiColor(0xFF31575D)
+private val Blue = UiColor(0xFF3885F4)
+private val Indigo = UiColor(0xFF757BF2)
 private val CAR_DISPLAYS = setOf("Mirage_car_display", "com.miui.carlink")
-private val Orange = UiColor(0xFF987343)
-private val Red = UiColor(0xFFB75451)
-private val Purple = UiColor(0xFF667B8C)
-private val Green = UiColor(0xFF49856D)
-private val Gray = UiColor(0xFF627578)
+private val Orange = UiColor(0xFFFF963D)
+private val Red = UiColor(0xFFF16B8B)
+private val Purple = UiColor(0xFF9D7CF5)
+private val Green = UiColor(0xFF22B994)
+private val Gray = UiColor(0xFF8193AE)
 
 @Composable
 private fun NavigationButton(
@@ -1559,7 +1567,8 @@ internal fun Rule() = HorizontalDivider(Modifier.padding(horizontal = 16.dp),
 internal fun Setting(
     icon: ImageVector, accent: UiColor, label: String, detail: String? = null,
     enabled: Boolean = true, external: Boolean = false, trailing: (@Composable () -> Unit)? = null,
-    selector: Boolean = false, chevron: Boolean = true, subtitle: String? = null, onClick: (() -> Unit)? = null,
+    selector: Boolean = false, chevron: Boolean = true, subtitle: String? = null,
+    originalIconColors: Boolean = false, onClick: (() -> Unit)? = null,
 ) {
     val action = if (onClick == null) Modifier else Modifier.clickable(enabled = enabled, onClick = onClick)
     val colors = MaterialTheme.colorScheme
@@ -1569,11 +1578,7 @@ internal fun Setting(
         val inlineDetail = !detailBelow && maxWidth >= 255.dp
         val detailWidth = maxWidth * 0.42f
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(34.dp).background(colors.surfaceVariant, RoundedCornerShape(10.dp)),
-                contentAlignment = Alignment.Center) {
-                Icon(icon, contentDescription = null, tint = if (enabled) colors.primary else colors.onSurfaceVariant,
-                    modifier = Modifier.size(20.dp))
-            }
+            FeatureIcon(icon, accent, enabled, originalColors = originalIconColors)
             Column(Modifier.weight(1f)) {
                 Text(label, style = MaterialTheme.typography.bodyLarge,
                     color = if (enabled) colors.onSurface else colors.onSurfaceVariant)

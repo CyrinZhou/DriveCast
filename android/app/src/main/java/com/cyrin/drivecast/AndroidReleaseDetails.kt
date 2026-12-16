@@ -137,7 +137,7 @@ internal fun AndroidReleaseDetailsScreen(
                                 Text(if (detail.preview) "$status · 界面预览" else status,
                                     color = colors.primary, style = MaterialTheme.typography.labelLarge)
                             }
-                            Text(update?.let { "驰映 ${it.version}" } ?: release.name,
+                            Text(update?.let { "DriveCast ${it.version}" } ?: release.name,
                                 style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                             Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
                                 update?.let { ReleaseMetadata("发布构建 ${it.build - 1}") }
@@ -186,7 +186,7 @@ internal fun AndroidReleaseDetailsScreen(
                                         style = MaterialTheme.typography.titleSmall)
                                 }
                                 when {
-                                    !sourceMatches -> ReleaseMetadata("请从驰映项目页获取与当前包名匹配的版本。")
+                                    !sourceMatches -> ReleaseMetadata("请从 DriveCast 项目页获取与当前包名匹配的版本。")
                                     incompatible -> ReleaseMetadata("当前系统无法安装，可保存或分享 APK。")
                                     canInstall -> ReleaseMetadata("下载并校验后，由 Android 确认安装。")
                                     !release.hasManifest -> ReleaseMetadata("此版本的安装包由 GitHub 提供。")

@@ -1,0 +1,6 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:name="drivecast_receiver"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#757BF2" android:pathData="M1,3h22v15H1zM10,18h4v3h5v2H5v-2h5z" />
+    <path android:fillColor="#C7F4FF" android:pathData="M3,5h18v11H3z" />
+    <path android:fillColor="#22B8D4" android:pathData="M5,13l4,-4l3,3l4,-5l3,6z" />
+</vector>

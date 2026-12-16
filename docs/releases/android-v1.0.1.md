@@ -1,4 +1,4 @@
-驰映 DriveCast 1.0.1 将项目、反馈、发布和应用内更新统一到 [CyrinZhou/DriveCast](https://github.com/CyrinZhou/DriveCast)，新增 Cyrin 的抖音关注入口与原图抖音码。
+DriveCast 1.0.1 将项目、反馈、发布和应用内更新统一到 [CyrinZhou/DriveCast](https://github.com/CyrinZhou/DriveCast)，新增 Cyrin 的抖音关注入口与原图抖音码。
 
 - 恢复应用内自动更新、手动检查和版本记录；更新清单校验产品、包名、版本、附件大小和 SHA-256，安装前继续核对 APK 签名。
 - GitHub API 限流时，自动使用正式 Latest 附件中的更新清单。

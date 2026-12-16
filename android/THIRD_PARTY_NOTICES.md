@@ -1,6 +1,6 @@
 # DriveCast Android 第三方声明 / Third-party notices
 
-本页按模块列出引用来源、代码位置与许可证。驰映项目为 [CyrinZhou/DriveCast](https://github.com/CyrinZhou/DriveCast)，发布和支持入口以当前项目为准。
+本页按模块列出引用来源、代码位置与许可证。DriveCast 项目为 [CyrinZhou/DriveCast](https://github.com/CyrinZhou/DriveCast)，发布和支持入口以当前项目为准。
 
 - [CarWithin](https://github.com/xmz28/CarWithin)：引用位置包括 Android 界面基础 [MainActivity.kt](app/src/main/java/com/cyrin/drivecast/MainActivity.kt)、投屏会话 [ProjectionService.kt](app/src/main/java/com/cyrin/drivecast/ProjectionService.kt)、仪表输出 [InstrumentOutput.kt](app/src/main/java/com/cyrin/drivecast/InstrumentOutput.kt)、网络连接 [P2pController.java](app/src/main/java/com/cyrin/drivecast/P2pController.java)、传输 [MirrorSession.java](app/src/main/java/com/cyrin/drivecast/MirrorSession.java)，以及保留的 [App/](../App) 和 [Sources/](../Sources) 源码。原作者 Copyright © 2026 xmz28 and its contributors；版权通知见 [DriveCast-NOTICE.txt](app/src/main/assets/licenses/DriveCast-NOTICE.txt)，各模块原有许可继续适用。
 

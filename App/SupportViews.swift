@@ -209,7 +209,7 @@ final class ContributionsViewController: UITableViewController {
         }
     }
     override func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
-        if section == 2 { return CWL("本页仅展示驰映项目获得同意的公开支持名单；上游代码贡献另行署名。") }
+        if section == 2 { return CWL("本页仅展示 DriveCast 项目获得同意的公开支持名单；上游代码贡献另行署名。") }
         if section == 3 {
             return CWL("名单更新于 {1}。昵称有误、漏登或需要匿名、移除，可通过邮箱联系作者。", [directory?.updatedAt ?? "—"])
         }
@@ -373,7 +373,7 @@ final class SupportInformationViewController: UITableViewController {
         content.directionalLayoutMargins.top = 16; content.directionalLayoutMargins.bottom = 16
         if indexPath.section == 0 {
             content.text = CWL("每一份支持，都值得感谢")
-            content.secondaryText = CWL("驰映支持名单独立维护，昵称仅在获得同意后公开，不展示支付信息。")
+            content.secondaryText = CWL("DriveCast 支持名单独立维护，昵称仅在获得同意后公开，不展示支付信息。")
             content.image = SettingsIcon.image("heart.fill", .systemOrange)
         } else {
             let rule = rules[indexPath.row]
@@ -393,7 +393,7 @@ final class DeveloperSupportViewController: UITableViewController {
 
     init() {
         super.init(style: .insetGrouped)
-        title = CWL("驰映赞赏与支持")
+        title = CWL("DriveCast 赞赏与支持")
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
     deinit { refreshTask?.cancel() }
@@ -418,7 +418,7 @@ final class DeveloperSupportViewController: UITableViewController {
         section == 2 ? CWL("感谢赞赏支持") : nil
     }
     override func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
-        section == 2 ? CWL("仅展示驰映项目获得同意的公开支持名单。") : nil
+        section == 2 ? CWL("仅展示 DriveCast 项目获得同意的公开支持名单。") : nil
     }
     override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
         super.traitCollectionDidChange(previousTraitCollection)

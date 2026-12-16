@@ -1,4 +1,6 @@
-# DriveCast · 驰映
+# DriveCast
+
+<img src="docs/images/brand/drivecast.png" alt="DriveCast" width="88">
 
 Navigation, ride data and phone content on your instrument display.
 
@@ -8,7 +10,7 @@ DriveCast is an Android projection app for riding instrument displays. Use a com
 
 Built-in profiles cover multiple electric-scooter and motorcycle brands using Wi-Fi Direct, instrument APs or Bluetooth network setup. Use Home to connect and start saved content; connection configuration stays in Settings. Car-connectivity content attempts to launch a compatible host such as Car+ or CarWith.
 
-**Android 8.0+ · Current version 1.0.2 · Independent application ID `com.cyrin.drivecast`**
+**Android 8.0+ · Current version 1.0.3 · Independent application ID `com.cyrin.drivecast`**
 
 ## Instrument feature previews
 

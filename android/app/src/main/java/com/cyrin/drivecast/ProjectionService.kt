@@ -130,6 +130,7 @@ internal data class ProjectionState(
     val easyConnBleDevice: EasyConnBleLink.Device? = null,
     val contentSettings: ContentSettings = ContentSettings(),
     val contentRunning: Boolean = false,
+    val contentPreviewOnly: Boolean = false,
     val contentStatus: String = "",
     val yadeaCandidates: List<YadeaWifi.AccessPoint> = emptyList(),
     val choosingYadea: Boolean = false,
@@ -431,7 +432,8 @@ class ProjectionService : Service() {
 
     internal fun contentBitmap(): Bitmap? = preview.snapshot()
 
-    internal fun startSelectedContent(screenCode: Int = android.app.Activity.RESULT_CANCELED, screenData: Intent? = null) {
+    internal fun startSelectedContent(screenCode: Int = android.app.Activity.RESULT_CANCELED, screenData: Intent? = null,
+                                     previewOnly: Boolean = false) {
         val selected = state.value.contentSettings
         if (selected.content == ProjectionContent.CARLIFE || contentCapture != null || source != null) return
         selected.missingMedia()?.let { mutableState.update { s -> s.copy(contentStatus = it) }; return }
@@ -446,12 +448,12 @@ class ProjectionService : Service() {
             record("投屏内容无法启动：${failure.message}")
             return
         }
-        autoOutput = state.value.model.isInstrument
+        autoOutput = !previewOnly && state.value.model.isInstrument
         val profile = state.value.model.profile
         val w = profile?.width() ?: 960
         val h = profile?.height() ?: 540
         lateinit var capture: ContentCapture
-        capture = ContentCapture(this, selected, w, h,
+        capture = ContentCapture(this, if (previewOnly) selected.copy(videoSound = false) else selected, w, h,
             update = { bitmap ->
                 if (contentSourceToken === token) {
                     preview.update(bitmap)
@@ -460,12 +462,16 @@ class ProjectionService : Service() {
             status = { message -> main.post { if (contentCapture === capture) mutableState.update { it.copy(contentStatus = message) } } },
             failure = { message -> main.post { if (contentCapture === capture) { record(message); stopSelectedContent(message) } } })
         contentCapture = capture
-        mutableState.update { it.copy(contentRunning = true, contentStatus = "正在启动${selected.content.title}", width = w, height = h) }
+        preview.clear()
+        mutableState.update { it.copy(contentRunning = true, contentPreviewOnly = previewOnly,
+            contentStatus = "正在启动${selected.content.title}", width = w, height = h) }
         capture.start(queuedScreenCode, queuedScreenData)
         queuedScreenData = null
-        if (state.value.model == InstrumentModel.BROWSER) startBrowser()
-        reconnectInstrument()
-        if (route != null) startOutput(false)
+        if (!previewOnly) {
+            if (state.value.model == InstrumentModel.BROWSER) startBrowser()
+            reconnectInstrument()
+            if (route != null) startOutput(false)
+        }
     }
 
     internal fun stopSelectedContent(message: String = "投屏已停止") {
@@ -477,7 +483,7 @@ class ProjectionService : Service() {
         stopBrowser()
         stopOutput(message)
         preview.clear()
-        mutableState.update { it.copy(contentRunning = false, contentStatus = message) }
+        mutableState.update { it.copy(contentRunning = false, contentPreviewOnly = false, contentStatus = message) }
         releaseForegroundIfIdle()
     }
 
@@ -758,13 +764,6 @@ class ProjectionService : Service() {
                 .bounded(profile.width(), profile.height())
         }
 
-    internal fun saveDisplayArea(model: InstrumentModel, area: OutputDisplayArea) {
-        if (output != null || state.value.model != model) return
-        val profile = model.profile ?: return
-        val bounded = area.bounded(profile.width(), profile.height())
-        settings.edit().putString("output_area_${model.name}", bounded.encode()).apply()
-    }
-
     internal fun startCarLife(
         withInstrument: Boolean = false,
         canReconnect: Boolean = false,
@@ -867,8 +866,8 @@ class ProjectionService : Service() {
             val canBleReconnect = canReconnect && EasyConnBleLink.hasPermissions(this, scan = false)
             val message = when {
                 state.value.connecting -> "正在通过蓝牙与仪表建网…"
-                saved == null -> "请先在输出设置中扫描并连接亿连仪表蓝牙"
-                !canBleReconnect -> "请在输出设置中授权蓝牙与 Wi-Fi 权限后连接仪表"
+                saved == null -> "请先在连接设置中扫描并连接亿连仪表蓝牙"
+                !canBleReconnect -> "请在连接设置中授权蓝牙与 Wi-Fi 权限后连接仪表"
                 else -> "正在自动通过蓝牙重连 ${saved.name}…"
             }
             mutableState.update { it.copy(output = message) }
@@ -1221,7 +1220,7 @@ class ProjectionService : Service() {
         val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         val stop = PendingIntent.getService(this, 0, Intent(this, ProjectionService::class.java).setAction(STOP), PendingIntent.FLAG_IMMUTABLE)
         val notification = Notification.Builder(this, CHANNEL)
-            .setSmallIcon(android.R.drawable.ic_menu_slideshow)
+            .setSmallIcon(R.drawable.ic_drivecast_notification)
             .setContentTitle(AppIdentity.NAME)
             .setContentText("车联会话运行中")
             .setContentIntent(open)

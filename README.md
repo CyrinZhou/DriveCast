@@ -1,14 +1,31 @@
-# 驰映 · DriveCast
+# DriveCast
+
+<img src="docs/images/brand/drivecast.png" alt="DriveCast" width="88">
 
 让导航、骑行数据与手机内容，一键抵达你的仪表。
 
 [English](README.en.md) · [下载 APK](https://github.com/CyrinZhou/DriveCast/releases/latest) · [文档中心](docs/README.md) · [反馈问题](https://github.com/CyrinZhou/DriveCast/issues)
 
-驰映是一款面向骑行仪表的 Android 投屏应用。日常通勤时使用车联导航，查看 M Power 骑行数据；停车后也可以投放图片、视频、应用画面或手机摄像头。投屏来源在设置中保存，下次从首页连接即可沿用。
+DriveCast 是一款面向骑行仪表的 Android 投屏应用。日常通勤时使用车联导航，查看 M Power 骑行数据；停车后也可以投放图片、视频、应用画面或手机摄像头。投屏来源在设置中保存，下次从首页连接即可沿用。
 
-驰映内置电动车与摩托车多品牌仪表档位，按仪表方案使用 Wi-Fi Direct、AP 热点或蓝牙配网。首页负责连接与启动默认内容，连接设置集中在设置中；车联桌面会尝试启动兼容的 Car+、CarWith 等组件。
+DriveCast 内置电动车与摩托车多品牌仪表档位，按仪表方案使用 Wi-Fi Direct、AP 热点或蓝牙配网。首页负责连接与启动默认内容，连接设置集中在设置中；车联桌面会尝试启动兼容的 Car+、CarWith 等组件。
 
-**Android 8.0+ · 当前版本 1.0.2 · 独立包名 `com.cyrin.drivecast`**
+**Android 8.0+ · 当前版本 1.0.3 · 独立包名 `com.cyrin.drivecast`**
+
+## 可以投什么
+
+
+| 功能            | 仪表上的体验                               | 使用条件                                                                                    |
+| --------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| 车联桌面        | 使用兼容组件提供的导航、音乐与车联界面     | 同手机兼容的 OPPO Car+、小米 CarWith、vivo Jovi InCar 或独立 CarLife+；启动与确认依组件而异 |
+| M Power         | 通勤、性能、BMS 三种布局，集中显示骑行信息 | 速度等依赖 GPS；电池字段需 BMS，媒体和转向通知需通知访问                                    |
+| 图片            | 显示选定的本地图片                         | 在设置中选择文件并保留读取授权                                                              |
+| 视频            | 循环播放选定的本地视频，可选择是否播放声音 | 声音由手机当前音频设备输出                                                                  |
+| 应用 / 手机屏幕 | 显示单个应用或手机屏幕的采集画面           | 每次会话需 Android 屏幕共享授权，单应用共享依系统版本                                       |
+| 手机摄像头      | 显示前置或后置摄像头画面                   | 需要摄像头权限                                                                              |
+| 消息通知        | 在当前投屏画面上叠加提醒                   | 需要通知访问，可关闭正文                                                                    |
+
+详细设置、声音与权限说明见[使用手册](docs/USER-GUIDE.md#4-选择投屏内容)。
 
 ## 仪表功能预览
 
@@ -43,20 +60,6 @@
 新消息在当前投屏画面上方短暂显示，支持微信、QQ、企业微信和短信；可选择应用、隐藏正文和设置提醒时长。
 
 ![仪表投屏预览：微信示例消息叠加在 M Power 表盘上方](docs/images/instrument/message-overlay.png)
-
-## 可以投什么
-
-| 功能 | 仪表上的体验 | 使用条件 |
-| --- | --- | --- |
-| 车联桌面 | 使用兼容组件提供的导航、音乐与车联界面 | 同手机兼容的 OPPO Car+、小米 CarWith、vivo Jovi InCar 或独立 CarLife+；启动与确认依组件而异 |
-| M Power | 通勤、性能、BMS 三种布局，集中显示骑行信息 | 速度等依赖 GPS；电池字段需 BMS，媒体和转向通知需通知访问 |
-| 图片 | 显示选定的本地图片 | 在设置中选择文件并保留读取授权 |
-| 视频 | 循环播放选定的本地视频，可选择是否播放声音 | 声音由手机当前音频设备输出 |
-| 应用 / 手机屏幕 | 显示单个应用或手机屏幕的采集画面 | 每次会话需 Android 屏幕共享授权，单应用共享依系统版本 |
-| 手机摄像头 | 显示前置或后置摄像头画面 | 需要摄像头权限 |
-| 消息通知 | 在当前投屏画面上叠加提醒 | 需要通知访问，可关闭正文 |
-
-详细设置、声音与权限说明见[使用手册](docs/USER-GUIDE.md#4-选择投屏内容)。
 
 ## 连接与回连
 
@@ -97,7 +100,7 @@
 
 ## 下载与升级
 
-从 [GitHub Releases](https://github.com/CyrinZhou/DriveCast/releases/latest) 下载正式 APK。驰映使用独立包名和专用签名；后续正式版保持签名一致，可覆盖升级并保留设置。
+从 [GitHub Releases](https://github.com/CyrinZhou/DriveCast/releases/latest) 下载正式 APK。DriveCast 使用独立包名和专用签名；后续正式版保持签名一致，可覆盖升级并保留设置。
 
 「设置 → 关于 → 检查更新」使用本仓库的发布信息，下载后核对安装包完整性、包名、版本和签名，再交给 Android 确认安装。独立版 1.0.0 需先手动安装新版本，之后可使用应用内更新。版本变化见[更新记录](docs/CHANGELOG.md)。
 
@@ -107,9 +110,11 @@
 - [常见问题](docs/FAQ.md)：扫描、黑屏、断连、通知和更新排查。
 - [权限与数据](docs/PERMISSIONS.md) · [支持与关注](docs/SUPPORT.md)。
 - [构建与签名](docs/SOURCE-BUILD.md) · [发布协议](docs/UPDATE-PROTOCOL.md) · [版本记录](docs/CHANGELOG.md)。
-- [全部文档](docs/README.md)：当前使用说明、开发资料和驰映发布记录。
+- [全部文档](docs/README.md)：当前使用说明、开发资料和 DriveCast 发布记录。
 
-根目录 README 是项目与产品介绍，详细操作、开发资料和驰映版本记录统一维护在 `docs/`。
+根目录 README 是项目与产品介绍，详细操作、开发资料和 DriveCast 版本记录统一维护在 `docs/`。
+
+名称、图标和各平台资源约定见[品牌说明](docs/BRANDING.md)。
 
 ## 反馈与支持
 
@@ -117,4 +122,13 @@
 
 反馈请附手机系统、仪表型号与固件、投屏来源及复现步骤。[支持与关注](docs/SUPPORT.md)提供完整反馈模板、赞赏码与抖音码。
 
-代码采用 [AGPL-3.0-only](LICENSE)。感谢协议与功能参考项目 [yadea-screen-helper](https://github.com/ydl52/yadea-screen-helper)、[YadaFlow](https://github.com/BanananaKK/YadaFlow) 及原始代码贡献者；原作者和模块许可见[第三方声明](android/THIRD_PARTY_NOTICES.md)。
+代码采用 [AGPL-3.0-only](LICENSE)。感谢协议与功能参考项目及原始代码贡献者；原作者和模块许可见[第三方声明](android/THIRD_PARTY_NOTICES.md)。
+## Star History
+
+<a href="https://www.star-history.com/?repos=cyrinzhou%2Fdrivecast&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=cyrinzhou/drivecast&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=cyrinzhou/drivecast&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=cyrinzhou/drivecast&type=date&legend=top-left" />
+ </picture>
+</a>

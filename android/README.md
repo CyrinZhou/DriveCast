@@ -1,4 +1,4 @@
-# 驰映 Android 源码
+# DriveCast Android 源码
 
 本目录为 Android 工程，详细文档统一维护在 `docs/`。
 

@@ -1,8 +1,10 @@
-# 驰映实现与验证摘要
+# DriveCast 实现与验证摘要
 
 [文档中心](README.md) · [使用手册](USER-GUIDE.md) · [源码构建](SOURCE-BUILD.md) · [发布协议](UPDATE-PROTOCOL.md)
 
-当前应用为驰映 · DriveCast，Android 8.0+，包名和命名空间 `com.cyrin.drivecast`。正式签名自独立版 1.0.0 起保持一致；版本、构建次数及内部版本号以 `android/app/build.gradle.kts` 和正式 Release 的实际 APK 为准。
+当前应用为 DriveCast，Android 8.0+，包名和命名空间 `com.cyrin.drivecast`。正式签名自独立版 1.0.0 起保持一致；版本、构建次数及内部版本号以 `android/app/build.gradle.kts` 和正式 Release 的实际 APK 为准。
+
+1.0.3 将连接设置直接放在一级设置，CarLife 与电池 / BMS 归入投屏内容，增加非车联内容预览与方向控制，并统一 DriveCast 名称和 Drive Arc 图标。发布记录见[更新说明](releases/android-v1.0.3.md)。
 
 ## 已实现行为
 
@@ -23,6 +25,7 @@
 - 独立版 1.0.0：168 项 JVM、7 项 Android 运行测试，正式包新旧共存，支付图片保存与原图逐字节一致。
 - 1.0.1：176 项 JVM；7 项内容采集运行验证；1 项公开 Release 发现、下载、哈希、包名和签名验收；Lint 无错误。云端检查与专用签名构建通过。
 - 1.0.2：集中清理旧 Sponsor、邮箱、问卷、远程支持名单和保留平台收款资源；补全当前使用手册、权限、排查和支持文档。原作者版权进入第三方说明，协议内容与回连逻辑保持原实现。
+- 1.0.3：清理 1 项无效模板测试后，175 项有效 JVM 单元测试与 8 项 Android 内容采集运行测试通过，Lint 无错误；签名 Release 构建通过并与既有正式签名一致。预览与方向控制、名称图标及设置入口在模拟器检查，不增加新的车型实车验收结论。
 
 内容采集运行测试覆盖 M Power 布局、图片多次启动、循环视频、前后摄像头及释放、通知覆盖层清除和雅迪 JPEG 模拟传输；不等价于所有车型实车测试。
 

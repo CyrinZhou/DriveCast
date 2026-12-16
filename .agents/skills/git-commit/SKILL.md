@@ -1,6 +1,6 @@
 ---
 name: git-commit
-description: Prepare and create Conventional Commits for CarWithin. Use when a contributor asks to commit changes, split a diff into commits, or invokes /commit.
+description: Prepare and create Conventional Commits for DriveCast. Use when a contributor asks to commit changes, split a diff into commits, or invokes /commit.
 license: MIT
 allowed-tools: Bash
 ---

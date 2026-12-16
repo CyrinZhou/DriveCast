@@ -104,19 +104,14 @@ internal class ContentCapture(
     }
 
     private fun publish(bitmap: Bitmap) {
-        if (!closed) update(bitmap)
+        if (closed) return
+        val frame = transformContentFrame(bitmap, settings.transform())
+        try { update(frame) } finally { if (frame !== bitmap) frame.recycle() }
     }
 
     private fun startImage() {
         val uri = Uri.parse(checkNotNull(settings.imageUri) { "请先选择图片" })
-        val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        context.contentResolver.openInputStream(uri).use { BitmapFactory.decodeStream(it, null, options) }
-        check(options.outWidth > 0 && options.outHeight > 0) { "无法读取所选图片" }
-        var sample = 1
-        while (maxOf(options.outWidth, options.outHeight) / sample > 2048) sample *= 2
-        val image = context.contentResolver.openInputStream(uri).use {
-            BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample })
-        } ?: error("无法解码所选图片")
+        val image = readContentImage(context, uri)
         publish(image)
         image.recycle()
         status("图片已就绪")

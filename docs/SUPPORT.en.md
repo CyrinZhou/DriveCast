@@ -12,7 +12,7 @@ DriveCast is maintained by Cyrin. Current project/contact links are:
 
 ## Reporting problems
 
-Include app version/build, phone and Android version, vehicle/year, dashboard size/firmware, selected output profile, CarLife host/version, content source, exact steps and expected/actual result. State whether the moving test pattern displays, whether it is a first connection or reconnect, and whether lock-screen/power cycling is involved. Unknown information can be marked unknown.
+Include app version/build, phone and Android version, vehicle/year, dashboard size/firmware, selected output profile, CarLife host/version, content source, exact steps and expected/actual result. State whether settings preview and local-image projection display correctly, whether it is a first connection or reconnect, and whether lock-screen/power cycling is involved. Unknown information can be marked unknown.
 
 You can provide a relevant SSID, but remove passwords, pairing keys, signing material, management tokens, chat bodies and payment/identity information from logs or screenshots. Use email for private material rather than posting it publicly.
 

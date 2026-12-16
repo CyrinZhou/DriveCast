@@ -2,7 +2,7 @@
 
 [Documentation](../README.md) · [All brands and profiles](../COMPATIBILITY-REFERENCE.en.md) · [User guide](../USER-GUIDE.en.md) · [中文](README.md)
 
-This guide describes connection entries in the current DriveCast Android app. Select the exact brand/profile under Settings → Connection / Current Output, then save the default content. Different instruments from the same brand can use different protocols.
+This guide describes connection entries in the current DriveCast Android app. Select the exact brand/profile under Settings → Connection → Instrument & receiver, then save the default content. Different instruments from the same brand can use different protocols.
 
 There are **16 brands and 63 instrument profiles**. The [catalog](../COMPATIBILITY-REFERENCE.en.md) lists every Android menu profile, default output and experimental status. Vehicle feedback describes DriveCast sessions only.
 
@@ -52,6 +52,6 @@ LAN Browser is an additional output option. Connect the receiver and phone to a 
 
 ## Display, audio and troubleshooting
 
-Default profile dimensions are initial protocol settings; negotiated dimensions take priority when supported. Select the right profile before adjusting display margins. CarLife's requested frame rate cannot override transport limits. Sound normally uses the phone, headset or helmet.
+Default profile dimensions are initial protocol settings; negotiated dimensions take priority when supported. Select the right profile and adjust rotation or mirroring under Projection Content for non-CarLife sources. CarLife's requested frame rate cannot override transport limits. Sound normally uses the phone, headset or helmet.
 
 Use the [FAQ](../FAQ.en.md) to identify the failing stage: discovery, network join, handshake or first video frame. Reports should include DriveCast version, phone/Android, instrument model/year/firmware and profile. See the [support template](../SUPPORT.en.md).

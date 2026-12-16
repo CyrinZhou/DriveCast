@@ -120,7 +120,7 @@ jobs:
             exit 1
           fi
           gh release create "$RELEASE_TAG" build/release/* --draft \
-            --title "驰映 DriveCast ${RELEASE_TAG#android-v}" \
+            --title "DriveCast ${RELEASE_TAG#android-v}" \
             --notes-file "docs/releases/${RELEASE_TAG}.md"
           gh release edit "$RELEASE_TAG" --draft=false --latest
       - name: Remove temporary signing files

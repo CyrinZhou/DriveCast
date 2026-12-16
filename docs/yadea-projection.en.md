@@ -17,7 +17,7 @@ Select the Yadea size in Settings, grant precise location and nearby Wi-Fi permi
 
 The credential is saved only in private app storage, excluded from backups and device migration. Reconnect requires both the saved SSID and full BSSID. Android 11+ also receives an auto-join suggestion, subject to system-managed background behavior.
 
-Disconnect Instrument pauses Wi-Fi recovery. Scanning again or starting CarLife resumes it. Stopping CarLife, the test pattern or an explicit instrument end response does not restart projection. Android may limit scans or background requests, and permission changes may require system confirmation.
+Disconnect Instrument pauses Wi-Fi recovery. Scanning again or starting CarLife resumes it. Stopping projection or an explicit instrument end response does not restart projection. Android may limit scans or background requests, and permission changes may require system confirmation.
 
 ## Reconnect limits and acceptance
 

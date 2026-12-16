@@ -1,16 +1,16 @@
-# 驰映 Android APK 发布与检查更新
+# DriveCast Android APK 发布与检查更新
 
 正式项目为 [CyrinZhou/DriveCast](https://github.com/CyrinZhou/DriveCast)。Android 产品 `DriveCast`，包名 `com.cyrin.drivecast`。本协议描述当前 Android 发布流程；仓库的 iOS 更新服务为上游历史代码，本次不发布 IPA。
 
 ## 版本与签名
 
-版本从 `android/app/build.gradle.kts` 读取。独立首版 1.0.0 的构建次数为 0、内部版本号为 1；当前 1.0.2 的构建次数为 2、内部版本号为 3。后续每个公开版本增加 `buildNumber`，`versionCode = buildNumber + 1`。已公开附件不替换，后续发布保持相同包名和专用签名。
+版本从 `android/app/build.gradle.kts` 读取。独立首版 1.0.0 的构建次数为 0、内部版本号为 1；当前 1.0.3 的构建次数为 3、内部版本号为 4。后续每个公开版本增加 `buildNumber`，`versionCode = buildNumber + 1`。已公开附件不替换，后续发布保持相同包名和专用签名。
 
 1.0.0 未启用新仓库检查，需要手动安装 1.0.1。此后客户端按内部版本号比较，较新才自动提示，同版可浏览和保存，较旧不作为升级安装。
 
 ## 检查与历史
 
-客户端读取 `https://api.github.com/repos/CyrinZhou/DriveCast/releases`，排除草稿和预发布，识别 `android-v1.0.2` 这样的数字标签。选择最新正式 Android 版本后读取同一 Release 的 `update.json`。最新版本清单缺失或无效时明确失败，不静默回退旧版。历史记录可显示没有清单但包含标准命名 APK 的版本。
+客户端读取 `https://api.github.com/repos/CyrinZhou/DriveCast/releases`，排除草稿和预发布，识别 `android-v1.0.3` 这样的数字标签。选择最新正式 Android 版本后读取同一 Release 的 `update.json`。最新版本清单缺失或无效时明确失败，不静默回退旧版。历史记录可显示没有清单但包含标准命名 APK 的版本。
 
 前台空闲时自动检查，成功后间隔 24 小时；失败后 15 分钟重试。手动检查可立即执行，投屏期间暂停。支持稍后提醒和按内部版本号忽略；运行时不包含 GitHub 管理 Token。REST 列表请求不可达或限流时，改读 `https://github.com/CyrinZhou/DriveCast/releases/latest/download/update.json`，下载地址仍按清单内的固定版本构造。API 不可用时历史列表提供当前 Latest，历史详情可从对应标签直接读取清单。最新清单本身无效时不回退；其他网络失败显示说明，可稍后重试或从项目发布页下载。
 
@@ -24,12 +24,12 @@
   "product": "DriveCast",
   "platform": "android",
   "applicationId": "com.cyrin.drivecast",
-  "versionName": "1.0.2",
-  "versionCode": 3,
-  "buildNumber": 2,
+  "versionName": "1.0.3",
+  "versionCode": 4,
+  "buildNumber": 3,
   "minSdk": 26,
-  "releaseTag": "android-v1.0.2",
-  "apkName": "DriveCast-Android-1.0.2.apk",
+  "releaseTag": "android-v1.0.3",
+  "apkName": "DriveCast-Android-1.0.3.apk",
   "size": 123456,
   "sha256": "<64 lowercase hexadecimal characters>",
   "certificateSha256": "<64 lowercase hexadecimal characters>",
@@ -47,7 +47,7 @@
 
 ```sh
 python3 Tools/make_android_release.py android/app/build/outputs/apk/release/app-release.apk \
-  --notes docs/releases/android-v1.0.2.md --tag android-v1.0.2 --output-dir build/release
+  --notes docs/releases/android-v1.0.3.md --tag android-v1.0.3 --output-dir build/release
 ```
 
 脚本读取真实包名、版本和最低系统，验证专用签名与非调试构建，然后生成 APK、`update.json`、APK `.sha256` 和 `signing-certificate-sha256.txt`。校验失败不生成可分发的清单。

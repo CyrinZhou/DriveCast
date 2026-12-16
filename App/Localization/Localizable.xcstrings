@@ -26795,7 +26795,7 @@
         }
       }
     },
-    "本页仅展示驰映项目获得同意的公开支持名单；上游代码贡献另行署名。": {
+    "本页仅展示 DriveCast 项目获得同意的公开支持名单；上游代码贡献另行署名。": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -26806,12 +26806,12 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "本页仅展示驰映项目获得同意的公开支持名单；上游代码贡献另行署名。"
+            "value": "本页仅展示 DriveCast 项目获得同意的公开支持名单；上游代码贡献另行署名。"
           }
         }
       }
     },
-    "驰映支持名单独立维护，昵称仅在获得同意后公开，不展示支付信息。": {
+    "DriveCast 支持名单独立维护，昵称仅在获得同意后公开，不展示支付信息。": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -26822,12 +26822,12 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "驰映支持名单独立维护，昵称仅在获得同意后公开，不展示支付信息。"
+            "value": "DriveCast 支持名单独立维护，昵称仅在获得同意后公开，不展示支付信息。"
           }
         }
       }
     },
-    "仅展示驰映项目获得同意的公开支持名单。": {
+    "仅展示 DriveCast 项目获得同意的公开支持名单。": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -26838,12 +26838,12 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "仅展示驰映项目获得同意的公开支持名单。"
+            "value": "仅展示 DriveCast 项目获得同意的公开支持名单。"
           }
         }
       }
     },
-    "驰映赞赏与支持": {
+    "DriveCast 赞赏与支持": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -26854,7 +26854,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "驰映赞赏与支持"
+            "value": "DriveCast 赞赏与支持"
           }
         }
       }

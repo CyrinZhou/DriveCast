@@ -49,6 +49,56 @@ class ProjectionContentCaptureTest {
         } finally { file.delete() }
     }
 
+    @Test fun imageDirectionsReachTheCapturedFrameAndKeepTheSourceFileUnchanged() {
+        val file = File(context.cacheDir, "drivecast-direction-test.png")
+        val image = Bitmap.createBitmap(120, 80, Bitmap.Config.ARGB_8888)
+        Canvas(image).apply {
+            val paint = Paint()
+            paint.color = Color.RED; drawRect(0f, 0f, 60f, 40f, paint)
+            paint.color = Color.GREEN; drawRect(60f, 0f, 120f, 40f, paint)
+            paint.color = Color.BLUE; drawRect(0f, 40f, 60f, 80f, paint)
+            paint.color = Color.YELLOW; drawRect(60f, 40f, 120f, 80f, paint)
+        }
+        file.outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        image.recycle()
+        val original = file.readBytes()
+        val selected = ContentSettings(content = ProjectionContent.IMAGE, imageUri = Uri.fromFile(file).toString())
+        try {
+            capture(selected.withTransform(ContentTransform(mirrorHorizontal = true))) {
+                assertEquals(120, it.width); assertEquals(80, it.height)
+                assertEquals(Color.GREEN, it.getPixel(10, 10)); assertEquals(Color.BLUE, it.getPixel(110, 70))
+            }
+            capture(selected.withTransform(ContentTransform(flipVertical = true))) {
+                assertEquals(Color.BLUE, it.getPixel(10, 10)); assertEquals(Color.GREEN, it.getPixel(110, 70))
+            }
+            capture(selected.withTransform(ContentTransform(rotation = ContentRotation.RIGHT))) {
+                assertEquals(80, it.width); assertEquals(120, it.height)
+                assertEquals(Color.BLUE, it.getPixel(10, 10)); assertEquals(Color.GREEN, it.getPixel(70, 110))
+            }
+            capture(selected.withTransform(ContentTransform(rotation = ContentRotation.RIGHT, mirrorHorizontal = true))) {
+                assertEquals(Color.RED, it.getPixel(10, 10)); assertEquals(Color.YELLOW, it.getPixel(70, 110))
+            }
+            assertArrayEquals(original, file.readBytes())
+        } finally { file.delete() }
+    }
+
+    @Test fun contentDirectionsPersistSeparatelyAndOldPreferencesKeepOriginalOrientation() {
+        val prefs = context.getSharedPreferences("content-direction-test", android.content.Context.MODE_PRIVATE)
+        prefs.edit().clear().commit()
+        try {
+            assertEquals(ContentTransform(), ContentSettings.load(prefs).transform())
+            ContentSettings(content = ProjectionContent.IMAGE)
+                .withTransform(ContentTransform(ContentRotation.LEFT, mirrorHorizontal = true))
+                .copy(content = ProjectionContent.APPLICATION)
+                .withTransform(ContentTransform(ContentRotation.HALF, flipVertical = true)).save(prefs)
+            val saved = ContentSettings.load(prefs)
+            assertEquals(ContentTransform(ContentRotation.HALF, flipVertical = true), saved.transform())
+            assertEquals(ContentTransform(ContentRotation.LEFT, mirrorHorizontal = true),
+                saved.copy(content = ProjectionContent.IMAGE).transform())
+            assertEquals(ContentTransform(), saved.copy(content = ProjectionContent.VIDEO).transform())
+        } finally { prefs.edit().clear().commit() }
+    }
+
     @Test fun mPowerRendersLiveFramesForEveryWidgetLayout() {
         for (layout in listOf(RideLayout.COMMUTE, RideLayout.SPORT, RideLayout.BMS)) {
             capture(ContentSettings(content = ProjectionContent.M_POWER, dashboardLayout = layout), frames = 3) {

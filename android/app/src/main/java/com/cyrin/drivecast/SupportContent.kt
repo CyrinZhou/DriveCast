@@ -82,7 +82,7 @@ internal fun SupportInfo() {
     }
     Group("一起把体验做好") {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("${AppIdentity.NAME} · ${AppIdentity.ENGLISH_NAME}", fontWeight = FontWeight.Bold,
+            Text(AppIdentity.NAME, fontWeight = FontWeight.Bold,
                 style = MaterialTheme.typography.titleLarge)
             Text("连接、投屏或车型适配遇到问题，欢迎通过邮件反馈。请写明手机型号、Android 版本、仪表型号和复现步骤。",
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -108,7 +108,7 @@ internal fun SupportInfo() {
     Group("关注作者") {
         Column(Modifier.fillMaxWidth().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("在抖音关注 Cyrin，了解驰映的适配进展与使用演示。",
+            Text("在抖音关注 Cyrin，了解 DriveCast 的适配进展与使用演示。",
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
             Image(painterResource(SupportCode.DOUYIN.image), "Cyrin 的抖音码",
                 Modifier.widthIn(max = 280.dp).fillMaxWidth().aspectRatio(1f)
@@ -126,7 +126,7 @@ internal fun SupportInfo() {
     }
     Group("赞赏") {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-            Text("感谢支持 Cyrin。赞赏自愿，反馈同样能帮助驰映持续改进。",
+            Text("感谢支持 Cyrin。赞赏自愿，反馈同样能帮助 DriveCast 持续改进。",
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
             SupportCode.entries.filter { it != SupportCode.DOUYIN }.forEachIndexed { index, code ->
                 if (index > 0) HorizontalDivider()

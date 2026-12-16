@@ -13,6 +13,17 @@ internal enum class ProjectionContent(val title: String, val detail: String) {
     CAMERA("手机摄像头", "投送前置或后置摄像头的实时画面");
 }
 
+internal enum class ContentRotation(val degrees: Int, val label: String) {
+    NONE(0, "原始"), RIGHT(90, "90°"), HALF(180, "180°"), LEFT(270, "270°");
+}
+
+/** Applied after source orientation, so mirrors always refer to the displayed axes. */
+internal data class ContentTransform(
+    val rotation: ContentRotation = ContentRotation.NONE,
+    val mirrorHorizontal: Boolean = false,
+    val flipVertical: Boolean = false,
+)
+
 internal data class ContentSettings(
     val content: ProjectionContent = ProjectionContent.CARLIFE,
     val imageUri: String? = null,
@@ -23,7 +34,12 @@ internal data class ContentSettings(
     val videoSound: Boolean = true,
     val dashboardLayout: RideLayout = RideLayout.COMMUTE,
     val dashboardAppearance: RideAppearance = RideAppearance.DARK,
+    val transforms: Map<ProjectionContent, ContentTransform> = emptyMap(),
 ) {
+    fun transform(): ContentTransform = transforms[content] ?: ContentTransform()
+
+    fun withTransform(value: ContentTransform): ContentSettings = copy(transforms = transforms + (content to value))
+
     fun missingMedia(): String? = when (content) {
         ProjectionContent.IMAGE -> if (imageUri.isNullOrBlank()) "请先在设置中选择图片" else null
         ProjectionContent.VIDEO -> if (videoUri.isNullOrBlank()) "请先在设置中选择视频" else null
@@ -31,12 +47,19 @@ internal data class ContentSettings(
     }
 
     fun save(prefs: SharedPreferences) {
-        prefs.edit().putString("source", content.name)
+        val edit = prefs.edit().putString("source", content.name)
             .putString("image_uri", imageUri).putString("image_name", imageName)
             .putString("video_uri", videoUri).putString("video_name", videoName)
             .putBoolean("front_camera", frontCamera).putBoolean("video_sound", videoSound)
             .putString("dashboard_layout", dashboardLayout.name)
-            .putString("dashboard_appearance", dashboardAppearance.name).apply()
+            .putString("dashboard_appearance", dashboardAppearance.name)
+        ProjectionContent.entries.filter { it != ProjectionContent.CARLIFE }.forEach { source ->
+            val value = transforms[source] ?: ContentTransform()
+            edit.putString("rotation_${source.name}", value.rotation.name)
+                .putBoolean("mirror_${source.name}", value.mirrorHorizontal)
+                .putBoolean("flip_${source.name}", value.flipVertical)
+        }
+        edit.apply()
     }
 
     companion object {
@@ -48,13 +71,16 @@ internal data class ContentSettings(
             frontCamera = prefs.getBoolean("front_camera", false), videoSound = prefs.getBoolean("video_sound", true),
             dashboardLayout = prefs.rideEnum("dashboard_layout", RideLayout.COMMUTE),
             dashboardAppearance = prefs.rideEnum("dashboard_appearance", RideAppearance.DARK),
+            transforms = ProjectionContent.entries.filter { it != ProjectionContent.CARLIFE }.associateWith { source ->
+                ContentTransform(prefs.rideEnum("rotation_${source.name}", ContentRotation.NONE),
+                    prefs.getBoolean("mirror_${source.name}", false), prefs.getBoolean("flip_${source.name}", false))
+            },
         )
     }
 }
 
 internal object AppIdentity {
-    const val NAME = "驰映"
-    const val ENGLISH_NAME = "DriveCast"
+    const val NAME = "DriveCast"
     const val EMAIL = "cyrin.zhou@foxmail.com"
     const val REPOSITORY = "https://github.com/CyrinZhou/DriveCast"
     const val ISSUES = "$REPOSITORY/issues"

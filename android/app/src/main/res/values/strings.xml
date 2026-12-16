@@ -1,4 +1,4 @@
 <resources>
-    <string name="app_name">驰映</string>
-    <string name="notification_access_label">驰映 · 仪表消息与音乐</string>
+    <string name="app_name">DriveCast</string>
+    <string name="notification_access_label">DriveCast · 仪表消息与音乐</string>
 </resources>

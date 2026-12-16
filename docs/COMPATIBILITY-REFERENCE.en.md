@@ -2,7 +2,7 @@
 
 [Documentation](README.md) · [Connection guide](dashboards/README.en.md) · [User guide](USER-GUIDE.en.md) · [中文](COMPATIBILITY-REFERENCE.md)
 
-Every entry below matches Current Output in the Android app: **16 brands and 63 instrument profiles**. Models, experimental labels and defaults come from this repository's production source. Test results from other projects are not used as DriveCast acceptance evidence.
+Every entry below matches Instrument & receiver in the Android app: **16 brands and 63 instrument profiles**. Models, experimental labels and defaults come from this repository's production source. Test results from other projects are not used as DriveCast acceptance evidence.
 
 - **Built-in / Experimental** describes menu and protocol implementation status, not completed DriveCast vehicle testing. Experimental labels match the app.
 - **DriveCast feedback:** a user confirmed connection, projection and recovery on an existing Yadea instrument. Its full vehicle, size and firmware are unknown; the result cannot be generalized to all four profiles. Other profiles have no independent DriveCast vehicle acceptance record yet.
