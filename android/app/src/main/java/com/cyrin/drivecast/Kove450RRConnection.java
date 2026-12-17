@@ -1,7 +1,7 @@
 package com.cyrin.drivecast;
 
 // SPDX-License-Identifier: AGPL-3.0-only
-// Based on CarWithin iOS v1.0.8 Kove450RRConnection and Kove450RRProtocol.
+// Based on the upstream iOS v1.0.8 Kove450RRConnection and Kove450RRProtocol; see android/THIRD_PARTY_NOTICES.md.
 import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
 import java.io.IOException;

@@ -69,7 +69,7 @@ public class ThinkerRideProtocolTest {
         assertEquals(290, handshake.length);
         assertArrayEquals(new byte[]{1, 1, 0, 0, 0, 0, 1, 23, 0, 0, 0, 4, 0, 0, 0, 2, 1, 18, 0, 0, 1, 0},
             Arrays.copyOf(handshake, 22));
-        assertArrayEquals(utf8("CarWithin"), Arrays.copyOfRange(handshake, 22, 31));
+        assertArrayEquals(utf8("DriveCast"), Arrays.copyOfRange(handshake, 22, 31));
         assertArrayEquals(new byte[247], Arrays.copyOfRange(handshake, 31, 278));
         assertArrayEquals(new byte[]{1, 14, 0, 0, 0, 0, 1, 17, 0, 0, 0, 0}, Arrays.copyOfRange(handshake, 278, 290));
 

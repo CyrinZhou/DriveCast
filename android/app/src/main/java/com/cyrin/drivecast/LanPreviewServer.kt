@@ -323,7 +323,7 @@ internal class LanPreviewServer(
             }
             refreshBattery();
             let id=Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
-            try {id=localStorage.getItem('carwithin-screen')||id;localStorage.setItem('carwithin-screen',id);} catch(e){}
+            try {id=localStorage.getItem('drivecast-screen')||id;localStorage.setItem('drivecast-screen',id);} catch(e){}
             const fullscreen=document.querySelector('#fullscreen');
             fullscreen.hidden=!document.documentElement.requestFullscreen;
             fullscreen.onclick=()=>{const change=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(change)change.catch(()=>{});};

@@ -149,7 +149,7 @@ func tailingMediaSmoke() throws {
         } catch { failure.set(error) }
     }
     let output = TailingOutputSession(localAddress: "127.0.0.1", targetAddress: "127.0.0.1",
-        phone: TailingPhoneInfo(package: "test.carwithin", versionCode: 12, model: "iPhone", systemVersion: "16.0",
+        phone: TailingPhoneInfo(package: "test.drivecast", versionCode: 12, model: "iPhone", systemVersion: "16.0",
             width: 1320, height: 2868, rotation: 0), log: { print($0) }, ports: ports, identityProvider: { identity })
     defer { output.close() }
     output.start()
@@ -253,11 +253,11 @@ func tailingSevenMediaSmoke() throws {
     _ = try control.readExactly(16, timeout: 2) // 6-byte version query, 10-byte device type
     let nickname = try control.readExactly(262, timeout: 2)
     try require(nickname[0] == 1 && nickname[1] == 0x0c && nickname.be32(2) == 256 &&
-                nickname[6..<15] == Data("CarWithin".utf8), "昵称请求")
+                nickname[6..<15] == Data("DriveCast".utf8), "昵称请求")
     try control.write(Data([1, 1, 0, 0, 0, 0]))
     let version = try control.readExactly(518, timeout: 2)
     try require(version[0] == 1 && version[1] == 2 && version.be32(2) == 512 &&
-                version[6..<15] == Data("CarWithin".utf8), "版本请求应答")
+                version[6..<15] == Data("DriveCast".utf8), "版本请求应答")
     try control.write(Data([1, 0x0e, 0, 0, 0, 0]))
     let screen = try control.readExactly(10, timeout: 2)
     try require(screen == Data([1, 0x0f, 0, 0, 0, 4, 0, 0, 0, 7]), "屏幕形状应答")

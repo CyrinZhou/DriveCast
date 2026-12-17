@@ -23,7 +23,7 @@ enum BMSAccessStore {
     }
     static func remove(_ id: UUID) { SecItemDelete(base(id) as CFDictionary) }
     private static func base(_ id: UUID) -> [CFString: Any] {
-        [kSecClass:kSecClassGenericPassword,kSecAttrService:"local.carwithin.bms.module-access",kSecAttrAccount:id.uuidString]
+        [kSecClass:kSecClassGenericPassword,kSecAttrService:"local.drivecast.bms.module-access",kSecAttrAccount:id.uuidString]
     }
     enum Failure: LocalizedError {
         case keychain(OSStatus)

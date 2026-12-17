@@ -48,7 +48,7 @@ class AndroidUpdatesTest {
     }
 
     @Test fun rejectsForeignApplicationOrProduct() {
-        for ((key, value) in listOf("applicationId" to "com.xmz28.carwithin", "product" to "CarWithin",
+        for ((key, value) in listOf("applicationId" to "com.example.otherapp", "product" to "OtherApp",
             "platform" to "ios", "apkName" to "Other.apk", "certificateSha256" to "invalid")) {
             assertThrows(IllegalStateException::class.java) { inspect(manifest().put(key, value)) }
         }
@@ -99,7 +99,7 @@ class AndroidUpdatesTest {
     }
 
     @Test fun directManifestRejectsForeignProductsAndUnsafeTags() {
-        for ((key, value) in listOf("product" to "CarWithin", "releaseTag" to "../other")) {
+        for ((key, value) in listOf("product" to "OtherApp", "releaseTag" to "../other")) {
             assertThrows(IllegalStateException::class.java) {
                 AndroidUpdates.inspectLatestWith { _, _ -> manifest().put(key, value).toString() }
             }

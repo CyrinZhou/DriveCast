@@ -36,6 +36,6 @@ export CARGO_TARGET_DIR="$work/target"
 cargo build --locked --release --manifest-path "$manifest" --target aarch64-apple-ios
 cat > "$work/output.xcconfig.tmp" <<'EOF'
 CARLINK_DIRECT_SWIFT_FLAGS[sdk=iphoneos*] = CARLINK_DIRECT
-CARLINK_DIRECT_LINK_FLAGS[sdk=iphoneos*] = "$(SRCROOT)/.local/carlink-direct/target/aarch64-apple-ios/release/libcarwithin_carlink.a" -lresolv -liconv -framework Security -framework SystemConfiguration
+CARLINK_DIRECT_LINK_FLAGS[sdk=iphoneos*] = "$(SRCROOT)/.local/carlink-direct/target/aarch64-apple-ios/release/libdrivecast_carlink.a" -lresolv -liconv -framework Security -framework SystemConfiguration
 EOF
 mv "$work/output.xcconfig.tmp" "$work/output.xcconfig"

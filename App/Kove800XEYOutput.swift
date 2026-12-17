@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Adapted from xxjtong/carwithin-kove v1.0.7.3 (e4c86510ca153a6c58661fb8ad434fca511242ac).
+// Adapted from xxjtong's Kove implementation v1.0.7.3; source and revision in THIRD_PARTY_NOTICES.txt.
 import Foundation
 import Network
 #if SWIFT_PACKAGE
@@ -7,7 +7,7 @@ import TDSCarKitCore
 #endif
 
 final class Kove800XEYOutput {
-    private let queue = DispatchQueue(label: "CarWithin.kove800xEY", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "DriveCast.kove800xEY", qos: .userInitiated)
     private var control: NWConnection?
     private var video: NWConnection?
     private var controlBuffer = Data()

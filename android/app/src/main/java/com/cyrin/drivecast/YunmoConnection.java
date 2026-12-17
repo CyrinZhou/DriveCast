@@ -1,7 +1,7 @@
 package com.cyrin.drivecast;
 
 // SPDX-License-Identifier: AGPL-3.0-only
-// Android port of CarWithin iOS v1.0.8 YunmoConnection / YunmoProtocol.
+// Android port of the upstream iOS v1.0.8 YunmoConnection / YunmoProtocol; see android/THIRD_PARTY_NOTICES.md.
 // Upstream: MOTO-HUB, Copyright (C) 2026 Vincenzo Buonomano and contributors.
 import android.os.SystemClock;
 import java.io.*;
@@ -27,7 +27,7 @@ final class YunmoConnection implements AutoCloseable {
         socket.setTcpNoDelay(true);
         input = new DataInputStream(new BufferedInputStream(socket.getInputStream()));
         output = socket.getOutputStream();
-        new Thread(this::read, "CarWithin Yunmo receiver").start();
+        new Thread(this::read, "DriveCast Yunmo receiver").start();
         output.write(simple(0xb0, 1, 0, 1));
         for (int attempt = 0; attempt < 3; attempt++) {
             output.write(simple(0xa0, 6));

@@ -1207,7 +1207,7 @@ class ProjectionService : Service() {
     private fun appendLogFile(line: String) {
         synchronized(logFileLock) {
             runCatching {
-                val file = java.io.File(filesDir, "carwithin.log")
+                val file = java.io.File(filesDir, "drivecast.log")
                 if (file.exists() && file.length() > 512 * 1024) {
                     val tail = file.readLines().takeLast(500).joinToString("\n") + "\n"
                     file.writeText(tail)

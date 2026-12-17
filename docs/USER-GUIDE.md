@@ -10,7 +10,7 @@ DriveCast 把手机上的车联桌面或指定内容投到兼容仪表。连接�
 - 从 [DriveCast Releases](https://github.com/CyrinZhou/DriveCast/releases/latest) 下载 `DriveCast-Android-<版本>.apk`，按 Android 提示安装。文件需要时可用同页 `.sha256` 核对完整性。
 - 首次通过浏览器、文件管理器安装时，Android 可能要求允许该来源安装应用。应用内更新则给 DriveCast 相应安装来源权限，最后仍由系统确认。
 - DriveCast 包名为 `com.cyrin.drivecast`。同包名、相同专用签名的新版本可覆盖安装并保留当前设置；不要先卸载旧版。
-- 独立版 1.0.0 没有启用新仓库更新，请先手动升级到 1.0.1 或更高。旧 CarWithin 使用另一包名，可以与 DriveCast 共存，设置不会自动迁移。
+- 独立版 1.0.0 没有启用新仓库更新，请先手动升级到 1.0.1 或更高。其他包名的旧应用可以与 DriveCast 共存，设置不会自动迁移。
 
 ## 2. 首次配置
 

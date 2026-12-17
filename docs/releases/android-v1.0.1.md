@@ -6,7 +6,7 @@ DriveCast 1.0.1 将项目、反馈、发布和应用内更新统一到 [CyrinZho
 - 更新中英文主页、Android 使用说明、构建与签名说明，以及后续 GitHub Actions 发布流程。
 - 沿用雅迪热点扫描、自动回连、Car+、M Power、多种内容投屏及消息通知。
 
-Android 8.0 及以上；包名 `com.cyrin.drivecast`；构建次数 `1`，Android 内部版本号 `2`。使用与独立版 1.0.0 相同的专用签名，可直接覆盖安装并保留其设置。旧 CarWithin 包名应用可继续共存。
+Android 8.0 及以上；包名 `com.cyrin.drivecast`；构建次数 `1`，Android 内部版本号 `2`。使用与独立版 1.0.0 相同的专用签名，可直接覆盖安装并保留其设置。其他包名的旧应用可继续共存。
 
 独立版 1.0.0 尚未接入新更新源，请先手动安装本版；后续发布可在应用内检查。下载 `DriveCast-Android-1.0.1.apk`，按 Android 提示确认安装。SHA-256 和签名证书指纹随附件提供。
 

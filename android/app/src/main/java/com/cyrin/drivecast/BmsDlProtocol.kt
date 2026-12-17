@@ -1,7 +1,7 @@
 package com.cyrin.drivecast
 
 // Read-only DL wire layout adapted from NinebotEnhance 2eb54bb (Apache-2.0)
-// and the CarWithin iOS BMSDLSession.
+// and the upstream iOS BMSDLSession; see android/THIRD_PARTY_NOTICES.md.
 import org.bouncycastle.asn1.sec.SECNamedCurves
 import org.bouncycastle.crypto.agreement.ECDHBasicAgreement
 import org.bouncycastle.crypto.generators.ECKeyPairGenerator

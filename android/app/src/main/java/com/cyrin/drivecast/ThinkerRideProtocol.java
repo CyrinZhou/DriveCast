@@ -75,7 +75,7 @@ final class ThinkerRideProtocol {
         ByteBuffer packet = ByteBuffer.allocate(290);
         packet.put(new byte[]{1, 1, 0, 0, 0, 0, 1, 0x17, 0, 0, 0, 4, 0, 0, 0, 2, 1, 0x12, 0, 0, 1, 0});
         int nameEnd = packet.position() + 256;
-        packet.put("CarWithin".getBytes(StandardCharsets.US_ASCII));
+        packet.put("DriveCast".getBytes(StandardCharsets.US_ASCII));
         packet.position(nameEnd);
         packet.put(new byte[]{1, 0x0e, 0, 0, 0, 0, 1, 0x11, 0, 0, 0, 0});
         return packet.array();

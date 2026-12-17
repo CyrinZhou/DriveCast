@@ -14,7 +14,7 @@ struct ZxMotoProfile: Equatable {
 final class ZxMotoOutput {
     var onLog: ((String) -> Void)?
     var onState: ((String) -> Void)?
-    private let queue = DispatchQueue(label: "CarWithin.zxmoto", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "DriveCast.zxmoto", qos: .userInitiated)
     private var session: Session?
     private var configuration: Configuration?
     private var retryWork: DispatchWorkItem?
@@ -766,7 +766,7 @@ final class ZxMotoConnection: @unchecked Sendable {
                 }
             }
         }
-        thread.name = "CarWithin.zxmoto.message"
+        thread.name = "DriveCast.zxmoto.message"
         thread.start()
     }
 
@@ -865,7 +865,7 @@ final class ZxMotoConnection: @unchecked Sendable {
                 }
             }
         }
-        thread.name = "CarWithin.zxmoto.receive"
+        thread.name = "DriveCast.zxmoto.receive"
         thread.start()
     }
 

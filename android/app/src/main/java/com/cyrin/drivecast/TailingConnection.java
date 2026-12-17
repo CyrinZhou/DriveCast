@@ -505,9 +505,9 @@ final class TailingConnection implements AutoCloseable {
                         .put("versionCode",easyRideLike?100:BuildConfig.VERSION_CODE).put("token",0)
                         .put("pubkey",Base64.encodeToString(keys.getPublic().getEncoded(),Base64.NO_WRAP))
                         .put("encryptedHUID",Base64.encodeToString(signed,Base64.NO_WRAP))
-                        .put("bluetoothName","CarWithin").put("supportH264IFrame",true)
+                        .put("bluetoothName","DriveCast").put("supportH264IFrame",true)
                         .put("supportFunction",profile.usesMtxHandshake()?128:(easyRideLike?info.optInt("supportFunction"):0))
-                        .put("appVersionFingerPrint",easyRideLike?"1.0.0":"carwithin");
+                        .put("appVersionFingerPrint",easyRideLike?"1.0.0":"drivecast");
                     if (profile.easyConnBle()) replyObj.put("supportFunctionEx",0);
                     if (profile.usesMtxHandshake()) replyObj.put("supportSyncCorrectTime",false);
                     response=replyObj.toString();

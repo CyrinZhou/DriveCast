@@ -8,13 +8,32 @@ import re
 root = Path(__file__).resolve().parents[1]
 originals = root / 'Legacy62Original'
 manifest = json.loads((originals / 'manifest.json').read_text(encoding='utf-8'))
+notice = (originals / manifest['upstream_notice']).read_text(encoding='utf-8')
+original_source = re.search(r'(?m)^\[original-app-source\]: https://github\.com/[^/]+/([^/\s]+)\s*$', notice)
+assert original_source, 'missing original source reference'
+upstream_product = original_source[1]
+branding = json.loads((originals / 'branding-adapter.json').read_text(encoding='utf-8'))
+for changes in branding.values():
+    for change in changes:
+        change['original'] = change['original'].replace('{upstream_product}', upstream_product)
+
+def original_text(name):
+    value = (originals / name).read_text(encoding='utf-8')
+    # Only a queue's diagnostic label is renamed in the local comparison copy.
+    # Restore it in memory so original Git blob and SHA-256 checks remain exact.
+    if name == 'ZeehoOutput.swift':
+        for change in branding.get('output', []):
+            assert value.count(change['adapted']) == 1, (name, 'missing comparison-copy queue label')
+            value = value.replace(change['adapted'], change['original'])
+    return value
+
 for name, expected in manifest['original_files'].items():
-    data = (originals / name).read_bytes().replace(b'\r\n', b'\n')
+    data = original_text(name).encode('utf-8')
     assert sha256(data).hexdigest() == expected['sha256'], name
     assert sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest() == expected['git_blob'], name
 
 def original_body(name):
-    return '\n'.join(line for line in (originals / name).read_text(encoding='utf-8').splitlines()
+    return '\n'.join(line for line in original_text(name).splitlines()
                      if not line.startswith('import ')).strip() + '\n'
 
 text = (root / 'App/Zeeho62Legacy.swift').read_text(encoding='utf-8')
@@ -27,6 +46,8 @@ reconnect = json.loads((originals / 'reconnect-adapter.json').read_text(encoding
 for name, changes in reconnect.items():
     adapters.setdefault(name, []).extend(changes)
 presentation = json.loads((originals / 'presentation-adapter.json').read_text(encoding='utf-8'))
+for name, changes in branding.items():
+    adapters.setdefault(name, []).extend(changes)
 for name in ['errors']:
     adapters.setdefault(name, []).extend(presentation.get(name, []))
 for name, expected in manifest['embedded_blocks'].items():
@@ -78,7 +99,7 @@ cases = re.search(r'private enum HeadUnitOutput: Int \{.*?\bcase ([^\n]+)', sett
 assert [name.strip() for name in cases.split(',')][:12] == [
     'browser', 'carLife', 'airPlay', 'tailing', 'ninebot', 'zeeho', 'ninebotSeven', 'ninebot43', 'zeehoSEPlus', 'zeehoAE2', 'cfmoto5', 'cfmoto62'
 ], 'persisted output IDs changed'
-print('PASS: 6.2 baseline verified after reversing approved AE6 dimension, BMS overlay and reconnect adapters; original negotiation restored with IP-discovery-only changes; raw snapshots and shared socket/identity verified (allowing presentation localization)')
+print('PASS: 6.2 baseline verified after reversing approved AE6 dimension, BMS overlay, reconnect and branding adapters; original negotiation restored with IP-discovery-only changes; raw snapshots and shared socket/identity verified (allowing presentation localization)')
 print('PASS: original output IDs 0–11 preserved; new motorcycle profiles appended')
 
 assert [name.strip() for name in cases.split(',')][:27] == [

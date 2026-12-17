@@ -117,7 +117,7 @@ final class EylinkOutput {
     private var session: Session?
 
     init(name: String = "eylink") {
-        queue = DispatchQueue(label: "CarWithin.\(name)", qos: .userInitiated)
+        queue = DispatchQueue(label: "DriveCast.\(name)", qos: .userInitiated)
     }
 
     deinit { stop() }
@@ -160,11 +160,11 @@ final class EylinkOutput {
         let requestKeyframe: () -> Void
 
         /// 镜像通道的收发线程（BSD socket 阻塞读）。
-        private let networkQueue = DispatchQueue(label: "CarWithin.eylink.network", qos: .userInitiated)
+        private let networkQueue = DispatchQueue(label: "DriveCast.eylink.network", qos: .userInitiated)
         /// 控制通道独立线程，避免被镜像读循环阻塞。
-        private let controlQueue = DispatchQueue(label: "CarWithin.eylink.control", qos: .utility)
+        private let controlQueue = DispatchQueue(label: "DriveCast.eylink.control", qos: .utility)
         /// 所有 socket 写操作串行化（视频帧 / MIRROR_START / WIDTH_HEIGHT）。
-        private let writeQueue = DispatchQueue(label: "CarWithin.eylink.write", qos: .userInitiated)
+        private let writeQueue = DispatchQueue(label: "DriveCast.eylink.write", qos: .userInitiated)
         private let lock = NSLock()
         private var cancelled = false
         private var acceptingFrames = true
@@ -479,7 +479,7 @@ final class EylinkOutput {
         private func noteLocalNetworkBlocked() {
             guard !reportedLocalNetworkHint else { return }
             reportedLocalNetworkHint = true
-            onLog("本地网络可能被系统拦截（errno \(EPERM)/\(ENETUNREACH)/\(ENETDOWN)）：请到 设置 → 隐私与安全性 → 本地网络 确认 CarWithin 已允许；iOS 18/26 有“已授权仍报错”的已知问题，可重启 iPhone 后再试。")
+            onLog("本地网络可能被系统拦截（errno \(EPERM)/\(ENETUNREACH)/\(ENETDOWN)）：请到 设置 → 隐私与安全性 → 本地网络 确认 DriveCast 已允许；iOS 18/26 有“已授权仍报错”的已知问题，可重启 iPhone 后再试。")
         }
 
         private func handleOK(_ bytes: [UInt8]) {

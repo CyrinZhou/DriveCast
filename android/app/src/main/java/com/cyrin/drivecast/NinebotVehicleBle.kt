@@ -551,9 +551,9 @@ internal class NinebotVehicleBle(
     }
 }
 
-private class VehicleStore(context: Context) {
+internal class VehicleStore(context: Context) {
     private val prefs = context.getSharedPreferences("ninebot_vehicle", Context.MODE_PRIVATE)
-    private val alias = "carwithin.ninebot.vehicle.v1"
+    private val alias = "drivecast.ninebot.vehicle.v1"
 
     private fun records(): JSONObject {
         prefs.getString("garage", null)?.let { return JSONObject(it) }
@@ -630,6 +630,12 @@ private class VehicleStore(context: Context) {
     private fun secret(create: Boolean): SecretKey {
         val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
         (store.getKey(alias, null) as? SecretKey)?.let { return it }
+        // Earlier independent releases used another prefix. Reuse their per-app key
+        // when credentials already exist so an upgrade preserves vehicle pairing.
+        if (records().length() > 0) {
+            val previous = store.aliases().asSequence().filter { it.endsWith(".ninebot.vehicle.v1") }.toList()
+            if (previous.size == 1) (store.getKey(previous.single(), null) as? SecretKey)?.let { return it }
+        }
         check(create)
         val spec = KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
             .setBlockModes(KeyProperties.BLOCK_MODE_GCM).setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)

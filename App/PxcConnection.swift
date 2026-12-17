@@ -321,7 +321,7 @@ final class PxcConnection: @unchecked Sendable {
                 lastError = error
                 log("\(dashboard) 探测仪表\(targetIP):\(Port.probe) 第 \(attempt) 次失败：\(error.localizedDescription)")
                 if let tailing = error as? TailingError, case .system(_, let code) = tailing, code == EPERM {
-                    log("系统拒绝访问局域网（EPERM）。请到 iPhone「设置 → 隐私与安全性 → 本地网络」把 CarWithin 打开后重试。")
+                    log("系统拒绝访问局域网（EPERM）。请到 iPhone「设置 → 隐私与安全性 → 本地网络」把 DriveCast 打开后重试。")
                 }
                 if attempt < 4 { Thread.sleep(forTimeInterval: 1.2) }
             }
@@ -669,10 +669,10 @@ final class PxcConnection: @unchecked Sendable {
             "token": 0,
             "pubkey": try identity.publicKey().base64EncodedString(),
             "encryptedHUID": signature.base64EncodedString(),
-            "bluetoothName": "CarWithin",
+            "bluetoothName": "DriveCast",
             "supportH264IFrame": true,
             "supportFunction": variant == .cfmoto800MTX ? 128 : (variant == .ns125la ? supportFunction : 0),
-            "appVersionFingerPrint": variant == .ns125la ? "1.0.0" : "carwithin"
+            "appVersionFingerPrint": variant == .ns125la ? "1.0.0" : "drivecast"
         ]
         if variant == .cfmoto800MTX { replyObject["supportSyncCorrectTime"] = false }
         if variant.packageName != nil { replyObject["supportFunctionEx"] = 0 }
@@ -980,7 +980,7 @@ final class PxcConnection: @unchecked Sendable {
     private func startControlHeartbeat(_ socket: TailingSocket, label: String) {
         let interval = max(0.05, heartbeatInterval)
         let key = ObjectIdentifier(socket)
-        let timer = DispatchSource.makeTimerSource(queue: DispatchQueue(label: "CarWithin.pxc.heartbeat.\(label)"))
+        let timer = DispatchSource.makeTimerSource(queue: DispatchQueue(label: "DriveCast.pxc.heartbeat.\(label)"))
         timer.schedule(deadline: .now() + interval, repeating: interval)
         var beats = 0
         timer.setEventHandler { [weak self, weak socket] in

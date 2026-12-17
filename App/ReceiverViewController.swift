@@ -37,13 +37,13 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     private let openNetworkSwitch = UISwitch()
     private enum SoundOutput: Int, CaseIterable {
         // Retain the persisted values so the existing Wi-Fi preference survives this change.
-        case carWithin = 0, phone = 1, browser = 2
+        case driveCast = 0, phone = 1, browser = 2
 
         var title: String { [CWL("在接收设备上播放"), CWL("由 iPhone 输出"), CWL("随画面传输（Wi-Fi）")][rawValue] }
 
         var explanation: String {
             switch self {
-            case .carWithin: return CWL("声音由当前接收设备播放，例如 iPad 的扬声器。")
+            case .driveCast: return CWL("声音由当前接收设备播放，例如 iPad 的扬声器。")
             case .phone: return CWL("用 iPhone 当前的声音输出。想让车机出声，请先配对并选中车机蓝牙。")
             case .browser: return CWL("由接收画面的设备播放。画面自动播放后，若网页提示「开启声音」，点一下即可。")
             }
@@ -53,9 +53,9 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         let defaults = UserDefaults.standard
         let receivesOnPad = UIDevice.current.userInterfaceIdiom == .pad
         let legacy: SoundOutput = receivesOnPad && (defaults.object(forKey: "speakerAudio") as? Bool ?? true)
-            ? .carWithin : .phone
+            ? .driveCast : .phone
         let saved = (defaults.object(forKey: "soundOutput") as? Int).flatMap(SoundOutput.init(rawValue:)) ?? legacy
-        if saved == .carWithin && !receivesOnPad {
+        if saved == .driveCast && !receivesOnPad {
             defaults.set(SoundOutput.phone.rawValue, forKey: "soundOutput")
             return .phone
         }
@@ -64,7 +64,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     private var receivesAudioFromAnotherDevice: Bool { modeControl.selectedSegmentIndex == 0 }
     private var soundOutput: SoundOutput {
         if outputMode == .carLife || outputMode == .carLinkDirect || outputMode == .airPlay || outputMode.usesInstrumentWiFi { return .phone }
-        if selectedSoundOutput == .carWithin && !receivesAudioFromAnotherDevice { return .phone }
+        if selectedSoundOutput == .driveCast && !receivesAudioFromAnotherDevice { return .phone }
         if selectedSoundOutput == .browser && !videoOutputSwitch.isOn { return .phone }
         return selectedSoundOutput
     }
@@ -258,7 +258,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         eylinkCardStatus.text = message
     }
     private let ninebotCard = UIStackView()
-    private static let ninebotVehicleInstructions = CWL("让 iPhone 加入仪表 Wi-Fi。配对并选择车辆后，CarWithin 会在启动投屏时自动开启仪表导航。")
+    private static let ninebotVehicleInstructions = CWL("让 iPhone 加入仪表 Wi-Fi。配对并选择车辆后，DriveCast 会在启动投屏时自动开启仪表导航。")
     private var ninebotInstructions: String {
         return outputMode == .ninebot
             ? CWL("连接仪表 Wi-Fi，先启动本机 CarPlay。没有画面时，再到九号出行开启投屏导航。")
@@ -665,7 +665,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     }
 
     func handleProjectionURL(_ url: URL) {
-        guard url.scheme?.lowercased() == "carwithin",
+        guard url.scheme?.lowercased() == "drivecast",
               url.path.isEmpty, url.query == nil, url.fragment == nil,
               url.user == nil, url.password == nil, url.port == nil else { return }
         switch url.host?.lowercased() {
@@ -761,7 +761,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
                 projectionActivity = try Activity.request(attributes: attributes, content: content)
                 projectionLastPhase = phase
             } catch {
-                log("CarWithin Live Activity: " + error.localizedDescription)
+                log("DriveCast Live Activity: " + error.localizedDescription)
                 projectionLastPhase = phase
             }
         }
@@ -848,7 +848,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         let savedName = UserDefaults.standard.string(forKey: "receiverName")
         // Earlier default names follow the rename; a name the user typed is kept.
         let legacyDefaults: Set<String> = ["TDS Car Kit", "CarPlays"]
-        nameField.text = savedName.map { legacyDefaults.contains($0) ? "CarWithin" : $0 } ?? "CarWithin"
+        nameField.text = savedName.map { legacyDefaults.contains($0) ? "DriveCast" : $0 } ?? "DriveCast"
         ipField.text = ReceiverConfiguration.localIPv4Addresses().first
         let selectedPreset = WiFiPresetStore.selected()
         ssidField.text = selectedPreset?.ssid ?? UserDefaults.standard.string(forKey: "wifiSSID")
@@ -986,7 +986,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         stack.addArrangedSubview(carLinkCard)
 
         configureConnectionCard(zeehoCard, title: "极核仪表连接", symbol: "scooter", color: .systemBlue,
-            instructions: CWL("先在 CarWithin 点“启动本机 CarPlay”。若仪表没出画，保持 CarWithin 运行，再去极核 APP 打开仪表投屏导航。仪表出画后立刻切回或划掉极核 APP。"), status: zeehoCardStatus)
+            instructions: CWL("先在 DriveCast 点“启动本机 CarPlay”。若仪表没出画，保持 DriveCast 运行，再去极核 APP 打开仪表投屏导航。仪表出画后立刻切回或划掉极核 APP。"), status: zeehoCardStatus)
         let zeehoSettings = UIButton(type: .system)
         zeehoSettings.configuration = .tinted()
         zeehoSettings.configuration?.title = CWL("连接设置")
@@ -1298,7 +1298,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         receiver.onBrowserStruggling = { [weak self] peer, reason in self?.browserStruggling(peer: peer, reason: reason) }
         receiver.onCarUIRequested = { [weak self] in
             guard let self else { return }
-            self.log(CWL("在 CarPlay 中点按了 CarWithin 车辆按钮"))
+            self.log(CWL("在 CarPlay 中点按了 DriveCast 车辆按钮"))
             self.hideFullscreen(); self.revealSettings()
         }
         receiver.onAirPlayReady = { [weak self] id in
@@ -1398,7 +1398,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
                 self?.recoverYadeaNetwork()
             }
         }
-        wifiPathMonitor.start(queue: DispatchQueue(label: "CarWithin.wifiPath"))
+        wifiPathMonitor.start(queue: DispatchQueue(label: "DriveCast.wifiPath"))
         loadIdentity()
         loadWiFiPassword()
         modeChanged()
@@ -1862,7 +1862,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         config.showTouches = showTouchesSwitch.isOn
         if carButtonSwitch.isOn {
             config.oemIconPNG = customVehicleIcon ?? Self.carButtonIcon
-            config.oemIconLabel = String((nameField.text ?? "").prefix(12)).isEmpty ? "CarWithin" : String((nameField.text ?? "").prefix(12))
+            config.oemIconLabel = String((nameField.text ?? "").prefix(12)).isEmpty ? "DriveCast" : String((nameField.text ?? "").prefix(12))
         }
         let source = outputMode != .browser ? headUnitOutput.selectedTitle
             : followsCarScreen ? (screen.map { CWL("车机屏幕 {1}", [String(describing: $0.title)]) } ?? CWL("尚无车机屏幕，用固定分辨率")) : CWL("固定尺寸")
@@ -1911,7 +1911,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             case .landscapeRight: rotation = 3
             default: rotation = 0
             }
-            config.tailingPhoneInfo = TailingPhoneInfo(package: Bundle.main.bundleIdentifier ?? "CarWithin",
+            config.tailingPhoneInfo = TailingPhoneInfo(package: Bundle.main.bundleIdentifier ?? "DriveCast",
                 versionCode: Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "0") ?? 0,
                 model: UIDevice.current.model, systemVersion: UIDevice.current.systemVersion,
                 width: Int(screen.bounds.width * screen.scale), height: Int(screen.bounds.height * screen.scale), rotation: rotation)
@@ -2180,7 +2180,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         transportProbeButton.isEnabled = false
         transportProbe.stop()
         do {
-            let identifier = "CarWithin-Transport-Probe-\(UUID().uuidString)"
+            let identifier = "DriveCast-Transport-Probe-\(UUID().uuidString)"
             try transportProbe.start(withIdentifier: identifier, transportType: 2)
             statusLabel.text = CWL("本机传输能力可用")
             log(CWL("CoreAccessories 已创建并发布 protocol-4 iAP2 endpoint"))
@@ -2243,7 +2243,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         case .landscapeRight: rotation = 3
         default: rotation = 0
         }
-        return TailingPhoneInfo(package: Bundle.main.bundleIdentifier ?? "CarWithin",
+        return TailingPhoneInfo(package: Bundle.main.bundleIdentifier ?? "DriveCast",
             versionCode: Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "0") ?? 0,
             model: UIDevice.current.model, systemVersion: UIDevice.current.systemVersion,
             width: Int(screen.bounds.width * screen.scale), height: Int(screen.bounds.height * screen.scale), rotation: rotation)
@@ -2393,7 +2393,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
                 waitForLocalNetwork(waitingForVehicle: waitingForVehicle)
                 return
             }
-            var config = ReceiverConfiguration(name: nameField.text ?? "CarWithin", address: address,
+            var config = ReceiverConfiguration(name: nameField.text ?? "DriveCast", address: address,
                 ssid: ssidField.text ?? "", password: password, wifiChannel: channel, audioEnabled: soundOutput != .phone || audioRequiredForInstrument,
                 videoOutputPort: outputPort, secureVideoOutputPort: httpsPort,
                 deviceID: ReceiverConfiguration.persistentDeviceID())
@@ -2466,7 +2466,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         guard let identity else { return }
         let addresses = ReceiverConfiguration.localIPv4Addresses()
         if !addresses.contains(ipField.text ?? "") { ipField.text = browserAddress ?? addresses.first }
-        var config = ReceiverConfiguration(name: nameField.text ?? "CarWithin", address: ipField.text ?? "",
+        var config = ReceiverConfiguration(name: nameField.text ?? "DriveCast", address: ipField.text ?? "",
             ssid: ssidField.text ?? "", password: password, wifiChannel: channel, audioEnabled: soundOutput != .phone || audioRequiredForInstrument,
             videoOutputPort: outputPort, secureVideoOutputPort: httpsPort,
             deviceID: ReceiverConfiguration.persistentDeviceID())
@@ -2900,7 +2900,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             : local ? CWL("无需外接盒子，直接在这台 iPhone 上启动并显示 CarPlay。") : CWL("接收另一台 iPhone 的导航、音乐和触控画面。")
         connectionHelp.text = remote
             ? CWL("让 iPhone 和 iPad 连接同一个 Wi-Fi。")
-            : local ? CWL("先在系统设置连接 Wi-Fi，再在 CarWithin 选择对应预设。")
+            : local ? CWL("先在系统设置连接 Wi-Fi，再在 DriveCast 选择对应预设。")
             : CWL("先启动此接收屏，再从另一台 iPhone 发起连接。")
         refreshNetworkSummary()
         refreshVideoOutputSummary()
@@ -3059,7 +3059,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         guard autoRestarts < 2 else { log(CWL("本次连接已自动重启 2 次，不再重启：{1}", [String(describing: reason)])); return }
         // Restarting off screen would drop the background keep-alive; wait until the app is back.
         guard UIApplication.shared.applicationState == .active else {
-            pendingRestartReason = reason; log(CWL("回到 CarWithin 后重启：{1}", [String(describing: reason)])); return
+            pendingRestartReason = reason; log(CWL("回到 DriveCast 后重启：{1}", [String(describing: reason)])); return
         }
         restartCarPlay(reason: reason, forPerformance: true)
     }
@@ -3193,7 +3193,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             if !logView.text.isEmpty { logView.scrollRangeToVisible(NSRange(location: logView.text.utf16.count - 1, length: 1)) }
         }
         LocalDiagnosticLog.append("\(timestamp)  \(message)", completion: completion)
-        NSLog("[CarWithin] %@", message)
+        NSLog("[DriveCast] %@", message)
     }
 }
 
@@ -3490,13 +3490,13 @@ extension ReceiverViewController {
             guard let self, let presenter, self.offersInstrumentQRImport, self.outputMode == output,
                   presenter.viewIfLoaded?.window != nil, presenter.presentedViewController == nil else { return }
             guard granted, DataScannerViewController.isAvailable else {
-                self.alert(CWL("相机不可用"), CWL("可在系统设置允许 CarWithin 使用相机，或粘贴二维码原文。"))
+                self.alert(CWL("相机不可用"), CWL("可在系统设置允许 DriveCast 使用相机，或粘贴二维码原文。"))
                 return
             }
             let scanner = InstrumentQRScannerViewController(onRead: { [weak self] qr in
                 self?.applyInstrumentQR(qr, for: output)
             }, onUnavailable: { [weak self] in
-                self?.alert(CWL("相机不可用"), CWL("可在系统设置允许 CarWithin 使用相机，或粘贴二维码原文。"))
+                self?.alert(CWL("相机不可用"), CWL("可在系统设置允许 DriveCast 使用相机，或粘贴二维码原文。"))
             })
             let navigation = UINavigationController(rootViewController: scanner)
             navigation.modalPresentationStyle = .fullScreen
@@ -3633,7 +3633,7 @@ extension ReceiverViewController {
     }
     @objc private func receiverNameChanged() {
         guard !running else { return }
-        UserDefaults.standard.set(nameField.text ?? "CarWithin", forKey: "receiverName")
+        UserDefaults.standard.set(nameField.text ?? "DriveCast", forKey: "receiverName")
     }
 
     /// Shows settings and, when needed, takes the user to the relevant connection settings.
@@ -3663,7 +3663,7 @@ extension ReceiverViewController {
 
     fileprivate func settingsDismissed() {
         view.endEditing(true)
-        UserDefaults.standard.set(nameField.text ?? "CarWithin", forKey: "receiverName")
+        UserDefaults.standard.set(nameField.text ?? "DriveCast", forKey: "receiverName")
         saveHeadUnitOutput()
         refreshNetworkSummary(); refreshVideoOutputSummary(); updateVideoAspect()
         updatePictureInPicturePolicy()
@@ -3760,9 +3760,9 @@ extension ReceiverViewController {
             [
                 SettingsSection(CWL("1. 先连 Wi-Fi"), [
                     .guide(CWL("让 iPhone 加入 Wi-Fi"), icon: ("wifi", .systemBlue),
-                           CWL("路由器、车机 Wi-Fi 或另一台手机的热点都可以。有网、没网都能投屏。运行 CarWithin 的 iPhone 需要实际加入 Wi-Fi，自己开热点不能代替这一步。")),
+                           CWL("路由器、车机 Wi-Fi 或另一台手机的热点都可以。有网、没网都能投屏。运行 DriveCast 的 iPhone 需要实际加入 Wi-Fi，自己开热点不能代替这一步。")),
                     .guide(CWL("选择同名预设"), icon: ("list.bullet", .systemBlue),
-                           CWL("回到 CarWithin，在「Wi-Fi 预设」选择刚连的网络。第一次用，在「Wi-Fi 与网络」添加。"))
+                           CWL("回到 DriveCast，在「Wi-Fi 预设」选择刚连的网络。第一次用，在「Wi-Fi 与网络」添加。"))
                 ]),
                 SettingsSection(CWL("2. 选一种输出"), [
                     .guide(CWL("浏览器"), icon: ("globe", .systemTeal),
@@ -3911,7 +3911,7 @@ extension ReceiverViewController {
                     .control(CWL("CarPlay 外观"), icon: ("circle.lefthalf.filled", .systemBlue), appearanceControl),
                     .page(CWL("声音"), icon: ("speaker.wave.2.fill", .systemOrange), detail: { [unowned self] in
                         switch self.soundOutput {
-                        case .carWithin: return CWL("接收设备播放")
+                        case .driveCast: return CWL("接收设备播放")
                         case .phone: return CWL("iPhone 输出")
                         case .browser: return CWL("Wi-Fi 伴音")
                         }
@@ -3923,7 +3923,7 @@ extension ReceiverViewController {
                 SettingsSection("电池", [
                     .page("电池与 BMS", icon: ("battery.100", .systemGreen)) { [unowned self] in self.antBMS.settingsPage() }
                 ]),
-                SettingsSection(CWL("后台与画中画"), footer: CWL("锁屏前，请在 iPhone「设置 › 通用 › CarPlay › CarWithin」中打开「锁定时允许 CarPlay」。后台运行会增加耗电。画中画仅显示实时画面。离开 App 时自动开启需打开 iPhone「设置 › 通用 › 画中画」中的自动选项。"), [
+                SettingsSection(CWL("后台与画中画"), footer: CWL("锁屏前，请在 iPhone「设置 › 通用 › CarPlay › DriveCast」中打开「锁定时允许 CarPlay」。后台运行会增加耗电。画中画仅显示实时画面。离开 App 时自动开启需打开 iPhone「设置 › 通用 › 画中画」中的自动选项。"), [
                     .control(CWL("锁屏与后台继续运行"), icon: ("lock.fill", .systemPurple), keepAliveSwitch),
                     .control(CWL("画中画开启时机"), icon: ("pip.fill", .systemIndigo), pictureInPictureTiming)
                 ]),
@@ -4021,7 +4021,7 @@ extension ReceiverViewController {
             let plan = planDisplay(for: targetScreen)
             return [
                 SettingsSection(footer: (followsCarScreen
-                    ? CWL("启动时先用勾选的屏幕或最近一次设置。第一个网页接管后，窗口尺寸变化会在 CarWithin 回到前台时应用。更大的窗口按最高分辨率等比缩小。")
+                    ? CWL("启动时先用勾选的屏幕或最近一次设置。第一个网页接管后，窗口尺寸变化会在 DriveCast 回到前台时应用。更大的窗口按最高分辨率等比缩小。")
                     : CWL("选择比例后按分辨率档位计算尺寸，短边至少 320 像素，实际值见下方。2K/4K 会增加发热和带宽。"))
                     + (!followsCarScreen && outputMode != .browser ? CWL("\n此输出受 1920×1080 限制，较长的竖屏比例以实际尺寸为准。") : "")
                     + CWL("\n下次启动：{1}×{2} · {3} FPS · {4}", [String(describing: plan.width), String(describing: plan.height), String(describing: plan.fps), String(describing: plan.codec.displayName)]), size),
@@ -4170,7 +4170,7 @@ extension ReceiverViewController {
             }
             let choices = SoundOutput.allCases.filter { output in
                 switch output {
-                case .carWithin: return receivesAudioFromAnotherDevice
+                case .driveCast: return receivesAudioFromAnotherDevice
                 case .phone: return true
                 case .browser: return videoOutputSwitch.isOn
                 }
@@ -4356,7 +4356,7 @@ extension ReceiverViewController {
             var sections: [SettingsSection] = []
             if modeControl.selectedSegmentIndex != 2 {
                 sections.append(SettingsSection(footer: CWL("车辆名称显示在 iPhone 的 CarPlay 车辆列表中。"), [
-                    .field(CWL("车辆名称"), nameField, placeholder: "CarWithin")
+                    .field(CWL("车辆名称"), nameField, placeholder: "DriveCast")
                 ]))
             }
             var button: [SettingsRow] = [.control(CWL("显示车辆按钮"), icon: ("car.side.fill", .systemTeal), carButtonSwitch)]
@@ -4581,7 +4581,7 @@ extension ReceiverViewController {
                 .control(CWL("自动更新车型预设"), automaticVehiclePresetUpdate),
                 .action(CWL("从文件导入"), icon: ("folder", .systemBlue)) { [weak self] in
                     guard let self else { return }
-                    let type = UTType(exportedAs: "com.xmz28.carwithin.vehicle-preset", conformingTo: .json)
+                    let type = UTType(exportedAs: "com.cyrin.drivecast.vehicle-preset", conformingTo: .json)
                     let picker = UIDocumentPickerViewController(forOpeningContentTypes: [type], asCopy: true)
                     picker.delegate = self
                     self.vehiclePresetPicker = picker
@@ -4887,7 +4887,7 @@ extension ReceiverViewController {
             if outputMode == .qjSaisai450 {
                 return [SettingsSection(name, footer: CWL("先打开仪表互联页面，让 iPhone 加入仪表 Wi-Fi，再启动 CarPlay。"), rows)]
             }
-            return [SettingsSection(name, footer: CWL("先在 CarWithin 点“启动本机 CarPlay”。若仪表没出画，保持 CarWithin 运行，再去极核 APP 打开仪表投屏导航。仪表出画后立刻切回或划掉极核 APP。声音由 iPhone 或蓝牙输出。"), rows)]
+            return [SettingsSection(name, footer: CWL("先在 DriveCast 点“启动本机 CarPlay”。若仪表没出画，保持 DriveCast 运行，再去极核 APP 打开仪表投屏导航。仪表出画后立刻切回或划掉极核 APP。声音由 iPhone 或蓝牙输出。"), rows)]
         case .cfmoto5, .cfmoto62:
             return [SettingsSection(headUnitOutput.selectedTitle, footer: "iPhone 加入春风仪表 Wi-Fi 并开启仪表投屏，TCP 10920/10921/10922，探测 10930。留空 IP 时尝试同网段 .1，失败请填写实际仪表 IP。", [
                 .field(CWL("仪表 IP 地址"), cfmotoAddressField, placeholder: "留空尝试 .1"),
@@ -4897,7 +4897,7 @@ extension ReceiverViewController {
             let fiveInch = outputMode == .ninebot
             let startup = ninebotInstructions
             let keepOfficialApp = fiveInch
-                ? CWL("没有画面时，保持 CarWithin 运行，再到九号出行开启投屏导航。仪表出画后，可尝试从多任务界面划掉九号出行；若仪表随之退出投屏，则该型号需要保留官方会话。")
+                ? CWL("没有画面时，保持 DriveCast 运行，再到九号出行开启投屏导航。仪表出画后，可尝试从多任务界面划掉九号出行；若仪表随之退出投屏，则该型号需要保留官方会话。")
                 : CWL("九号出行必须保留在后台，不能从多任务界面划掉。切换 App 前请打开「锁屏与后台继续运行」。")
             var instructions: [SettingsRow] = []
             if UIDevice.current.userInterfaceIdiom == .phone {
@@ -4919,7 +4919,7 @@ extension ReceiverViewController {
             }
             if fiveInch {
                 instructions.append(.guide(CWL("端口被占用"), icon: ("exclamationmark.triangle", .systemOrange),
-                    CWL("若提示 UDP 5012 被占用，先停止 CarWithin，退出九号出行投屏导航及其他投屏 App，再按上面的顺序重试。")))
+                    CWL("若提示 UDP 5012 被占用，先停止 DriveCast，退出九号出行投屏导航及其他投屏 App，再按上面的顺序重试。")))
             }
             if outputMode == .ninebot43, let report = NinebotOutput.lastProjectionReport {
                 instructions.append(.guide(CWL("最近一次 4.3 寸投屏记录"), icon: ("doc.text", .systemGray), report))
@@ -4957,9 +4957,9 @@ extension ReceiverViewController {
                 .guide(CWL("选择车辆蓝牙"), icon: ("antenna.radiowaves.left.and.right", .systemBlue),
                        CWL("在「快捷指令」的「自动化」中轻点 +，选择「蓝牙」，再选择自己的车辆和连接时触发。")),
                 .guide(CWL("添加打开 App 的操作"), icon: ("app", .systemIndigo),
-                       CWL("在 iOS 17 或更高版本上选择「立即运行」。添加「打开 CarWithin」操作并保存。在 iOS 16 上，连接后轻点通知确认运行。")),
+                       CWL("在 iOS 17 或更高版本上选择「立即运行」。添加「打开 DriveCast」操作并保存。在 iOS 16 上，连接后轻点通知确认运行。")),
                 .guide(CWL("找不到车辆蓝牙时"), icon: ("wifi", .systemBlue),
-                       CWL("可将触发条件改为「无线局域网」，选定车辆 Wi-Fi，再添加 CarWithin 的「启动本机 CarPlay」。动作会沿用 App 当前选中的输出档位。")),
+                       CWL("可将触发条件改为「无线局域网」，选定车辆 Wi-Fi，再添加 DriveCast 的「启动本机 CarPlay」。动作会沿用 App 当前选中的输出档位。")),
                 .externalLink(CWL("打开快捷指令"), icon: ("arrow.up.forward.app", .systemIndigo)) { [weak self] in
                     self?.openShortcutsForBikeLaunch()
                 }
@@ -5515,7 +5515,7 @@ extension ReceiverViewController {
         page(CWL("关于")) { [unowned self] in
             [
                 SettingsSection([.view(self.aboutIdentityCard())]),
-                SettingsSection(footer: "DriveCast © 2026 Cyrin · 上游 CarWithin © 2026 xmz28", self.aboutLinks())
+                SettingsSection(footer: "DriveCast © 2026 Cyrin", self.aboutLinks())
             ]
         }
     }

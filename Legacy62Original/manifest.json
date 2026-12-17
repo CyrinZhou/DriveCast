@@ -1,5 +1,6 @@
 {
-  "upstream": "xmz28/CarWithin v1.0.3",
+  "upstream_notice": "../android/THIRD_PARTY_NOTICES.md",
+  "upstream_version": "1.0.3",
   "original_files": {
     "ZeehoOutput.swift": {
       "sha256": "83373dbd335b1928385cc06ad6d481348a943d700d73e524428048aaf1bd612f",

@@ -22,10 +22,10 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>com.carwithin.app</string>
+			<string>com.cyrin.drivecast</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>carwithin</string>
+				<string>drivecast</string>
 			</array>
 		</dict>
 	</array>
@@ -102,9 +102,9 @@
 				<string>public.json</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>CarWithin Vehicle Preset</string>
+			<string>DriveCast Vehicle Preset</string>
 			<key>UTTypeIdentifier</key>
-			<string>com.xmz28.carwithin.vehicle-preset</string>
+			<string>com.cyrin.drivecast.vehicle-preset</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>

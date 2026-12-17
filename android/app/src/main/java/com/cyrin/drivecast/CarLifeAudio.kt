@@ -57,7 +57,7 @@ internal class CarLifeAudio(
         }
         if (sampleRate !in rates || count == 0 || sampleFormat !in listOf(16, AudioFormat.ENCODING_PCM_16BIT)) {
             reset()
-            Log.w("CarWithinAudio", "不支持的音频参数: ${sampleRate}/${channelConfig}/${sampleFormat}")
+            Log.w("DriveCastAudio", "不支持的音频参数: ${sampleRate}/${channelConfig}/${sampleFormat}")
             return
         }
         if (rate == sampleRate && channels == count && track?.isClosed == false) {
@@ -68,7 +68,7 @@ internal class CarLifeAudio(
         channels = count
         rate = sampleRate
         reportedFailure = false
-        Log.i("CarWithinAudio", "CarLife ${if (navigation) "导航" else "媒体"}音频已协商: ${rate} Hz / ${channels} 声道")
+        Log.i("DriveCastAudio", "CarLife ${if (navigation) "导航" else "媒体"}音频已协商: ${rate} Hz / ${channels} 声道")
     }
 
     @Synchronized
@@ -78,7 +78,7 @@ internal class CarLifeAudio(
             if (aac) decode(bytes) else play(bytes)
         } catch (failure: Exception) {
             if (!reportedFailure) {
-                Log.w("CarWithinAudio", "CarLife 音频播放失败", failure)
+                Log.w("DriveCastAudio", "CarLife 音频播放失败", failure)
                 reportedFailure = true
             }
         }
@@ -177,7 +177,7 @@ internal class CarLifeAudio(
         }
         runCatching { physicalOutput?.invoke() }.getOrNull()?.let { device ->
             val accepted = output.setPreferredDevice(device)
-            Log.i("CarWithinAudio", "本机音频输出偏好类型 ${device.type}，系统接受：$accepted")
+            Log.i("DriveCastAudio", "本机音频输出偏好类型 ${device.type}，系统接受：$accepted")
         }
         return PhoneAudioOutput(output, bytesPerSecond, minOf(targetBuffer, output.bufferSizeInFrames * channels * 2))
     }
@@ -235,7 +235,7 @@ private class PhoneAudioOutput(
     @Volatile private var closed = false
     @Volatile private var finishing = false
     val isClosed: Boolean get() = closed || finishing
-    private val worker = Thread(::play, "CarWithin phone audio").apply { start() }
+    private val worker = Thread(::play, "DriveCast phone audio").apply { start() }
 
     fun finish() {
         if (!isClosed) {
@@ -297,7 +297,7 @@ private class PhoneAudioOutput(
                 while (!closed && written < frame.size) {
                     val count = track.write(frame, written, frame.size - written, AudioTrack.WRITE_BLOCKING)
                     if (count <= 0) {
-                        if (!closed) Log.w("CarWithinAudio", "手机 AudioTrack 写入失败: $count")
+                        if (!closed) Log.w("DriveCastAudio", "手机 AudioTrack 写入失败: $count")
                         return
                     }
                     written += count
@@ -313,13 +313,13 @@ private class PhoneAudioOutput(
                 val route = track.routedDevice?.type ?: -1
                 if (route != lastRoute) {
                     lastRoute = route
-                    Log.i("CarWithinAudio", "手机音频路由类型 $route，写入 $written / ${frame.size} 字节")
+                    Log.i("DriveCastAudio", "手机音频路由类型 $route，写入 $written / ${frame.size} 字节")
                 }
             }
         } catch (_: InterruptedException) {
             Thread.currentThread().interrupt()
         } catch (failure: IllegalStateException) {
-            if (!closed) Log.w("CarWithinAudio", "手机音频输出异常", failure)
+            if (!closed) Log.w("DriveCastAudio", "手机音频输出异常", failure)
         } finally {
             closed = true
             track.release()

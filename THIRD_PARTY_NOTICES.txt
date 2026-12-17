@@ -1,15 +1,42 @@
+DriveCast source references
+---------------------------
+Source repository and module attributions: android/THIRD_PARTY_NOTICES.md.
+Original copyright: Copyright © 2026 xmz28 and its contributors.
+The inherited App/, Sources/ and Android implementation retain the original
+authors and applicable module licenses.
+
+Source references consolidated from code comments:
+- App/EasyConnDiscovery.swift: xiaoA0v0's EasyConn QR formats, upstream issue #92.
+- App/HandlebarBluetoothControl.swift: XiAn-JackMa's volume-channel mapping,
+  upstream issue #103.
+- App/TailingSevenOutput.swift: upstream issue #16 and moonheart/tailg-cast.
+- App/Kove800XEYOutput.swift: xxjtong's adaptation v1.0.7.3, revision
+  e4c86510ca153a6c58661fb8ad434fca511242ac, AGPL-3.0-only:
+  Source link: android/THIRD_PARTY_NOTICES.md, KOVE 800X EY adaptation.
+- App/YunmoProtocol.swift: the upstream contributors' Swift adaptation of
+  MOTO-HUB, retaining Vincenzo Buonomano and contributors' copyright and license.
+- Sources/TDSCarKitCore/BMSDL.swift: the upstream Swift validation, session and
+  telemetry adaptation; full modification notice in App/DL-BMS-LICENSE.txt.
+- Android BMS adapters, BrowserMp4, Kove450RRConnection, ShouquConnection and
+  YunmoConnection: ports of the upstream iOS implementation; see
+  android/THIRD_PARTY_NOTICES.md for versions, source links and module licenses.
+- Android vendor/carlife/CarLifeLink.java and vendor/media/H264Decoder.java:
+  CarNine by xiaolu5hao, with subsequent upstream modifications; original
+  Apache-2.0 license and notices are bundled with the application.
+- zzw757026112-oss: reference for the iOS 16 startup timing fix.
+- Legacy62Original/: original v1.0.3 baseline at commit
+  dfb6c25a239eb52e7fab39c1299cb4120a0780f0. Verification details are documented
+  in Legacy62Original/README.txt.
+
 MFiSAP.swift and Pairing.swift adapt the accessory authentication message layout and cryptographic
 construction from PlayPort's MfiSapAuthSetup.kt, PairVerify.kt and ControlCipher.kt, originating in DiPlay/xcertplay:
 https://github.com/youcci/playport
 https://github.com/shihabal3amri/DiPlay
 https://github.com/shilapi/xcertplay
-Those projects are licensed GPL-3.0. LICENSE is preserved here; this native
-implementation is distributed under GPL-3.0-or-later.
+Those projects are licensed GPL-3.0; applicable notices are retained.
 
-No JVM server, browser viewer or Android code is part of this native app target.
-
-Yadea projection (experimental)
--------------------------------
+Yadea projection
+---------------
 The Yadea control/JPEG wire format adapts BanananaKK/YadaFlow's public protocol
 implementation (AGPL-3.0-only), which credits the YuRong protocol research.
 https://github.com/BanananaKK/YadaFlow
@@ -18,14 +45,7 @@ against ydl52/yadea-screen-helper. The Android credential formatter is an
 independent implementation of the observed SSID/BSSID convention. No source,
 APK or native library from that project is redistributed.
 https://github.com/ydl52/yadea-screen-helper
-CarWithin adds validated framing, negotiated dimensions, JPEG output on its
-existing decoder, AP scanning, password derivation, saved Wi-Fi connection
-requests and network recovery.
 The combined work remains AGPL-3.0-only; see LICENSE.
-
-Locally imported accessory credentials are not covered by this source license.
-They are kept in .local, excluded from source control, and included only in local
-builds. No claim of Apple certification or credential redistribution rights is made.
 
 BigInt v5.4.0, commit 88071df9f27361b52d92f9acea85e8b658af8183
 https://github.com/attaswift/BigInt
@@ -43,10 +63,8 @@ App/CarLifeOutput.swift is a Swift port of OpenXPlay-Stream kotlin/carlife
 (CarlifeFraming, Proto, CarlifeCrypto, CarlifeInput, CarlifeSession, CarlifeOutput, ReceiverProfile),
 Copyright 2026 OpenXPlay.org, licensed AGPL-3.0-only:
 https://github.com/OpenXPlay/OpenXPlay-Stream
-That file stays under AGPL-3.0-only. GPLv3 section 13 permits combining it with this
-GPL-3.0-or-later code, but an app that includes it must meet AGPL-3.0 as a whole, including
-offering the Corresponding Source to users who interact with it over a network (for example
-the browser receiver page). Building without CarLifeOutput.swift removes that requirement.
+The combined distribution is AGPL-3.0-only; original GPL components retain their
+notices and corresponding source remains available from the DriveCast repository.
 
 CarLink relay output interoperates with OpenXPlay-Stream's OXP-Wire v0 protocol.
 The separate oxp-clink executable is from OpenXPlay-Stream, copyright 2026 OpenXPlay.org,
@@ -62,7 +80,6 @@ App/TailingProtocol.swift, TailingSocket.swift, TailingIdentity.swift,
 TailingConnection.swift and TailingH264Decoder.swift adapt xmz28's Ninebot Pro iOS
 implementation (NinebotPro/Networking/Tailing*.swift and Media/H264Decoder.swift).
 The protocol and media smoke tests adapt that project's tests/TailingTests.swift.
-CarWithin generates its own persistent RSA identity; no Ninebot Pro identity is copied.
 TailingOutput's bounded JPEG encoding and delivery diagnostics adapt Ninebot Pro's
 Media/FrameCompositor.swift and Networking/MirrorSession.swift.
 
@@ -78,30 +95,10 @@ Networking/TailingConnection.swift, TailingProtocol.swift and Media/H264Encoder.
 Ninebot vehicle discovery, BLE authentication, Keychain records and navigation
 session handling are adapted from NineCast Link for iOS at c0696d3d1aad2de2d7657a238b5c7fb915f01658.
 https://github.com/Margele/NineCast-iOS
-MIT License
+MIT license. KCP's separate copyright and full MIT license are retained in App/KCP-LICENSE.txt.
 
-Copyright (c) 2017 Lin Wei (skywind3000 at gmail.com)
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-MOTO-HUB motorcycle transports (new, unverified profiles)
--------------------------------------------------------
+MOTO-HUB motorcycle transports
+-----------------------------
 Source: https://github.com/vincenzobpt/MOTO-HUB
 Pinned revision: 16b14b80065ef0a5d58af5c77cd4aa4965267df6
 Copyright (C) 2026 Vincenzo Buonomano and the MOTO-HUB contributors.
@@ -114,31 +111,18 @@ Swift adaptations: App/YunmoProtocol.swift, App/YunmoConnection.swift,
 These adapted components are AGPL-3.0-only, not relicensed as GPL-only.
 The complete upstream license is preserved in App/MOTO-HUB-LICENSE.txt and
 bundled in the app. Copyright and source notices must remain with distributions.
-Existing GPL components retain their notices. A distribution combining these
-AGPL components with the GPL application must comply with the applicable
-combined-work source and license obligations; this development integration
-has not been published as a new release.
-TFTnavi (https://github.com/dusan2hajek-cze/TFTnavi) was examined as a fork;
-no independent confirmation of vehicle compatibility is inferred from it.
 
-彦阳 / 洋洋 YY-BCU14 实验读取：参考 issue #67 的 yanyang-bms-carwithin-pack
-https://github.com/xmz28/CarWithin/issues/67
-参考实现采用 MIT，许可见 App/YANYANG-BMS-LICENSE.txt。客户端和状态机已独立重写。
-原附件日志未纳入代码库、应用资源或分发产物。
+彦阳 / 洋洋 YY-BCU14 协议参考：上游 issue #67
+来源仓库见 android/THIRD_PARTY_NOTICES.md 的原始实现引用。
+参考实现采用 MIT，许可与原作者版权见 App/YANYANG-BMS-LICENSE.txt。
 
 Shouqu 480x208 instrument integration
 -----------------------------------
-Wire facts and sample packet layouts were supplied by the user in the
-"Shouqu projection - source and protocol package" on 2026-11-27.
-Evidence hashes: docs/shouqu-source-evidence.json.
-App/ShouquProtocol.swift and ShouquConnection.swift are a CarWithin
-implementation using this project's existing socket/framing/RSA components.
-The input package declares no standalone source license; it is retained as
-local evidence, not copied wholesale or represented as MIT/AGPL upstream code.
-No original application image/font/icon, captured HUID, phone UUID, RSA
-public-key/proof pair or navigation destination is bundled by this adaptation.
-The local RSA identity is generated by CarWithin and bound to the actual peer.
-Acceptance of this independent identity still requires device verification.
+Wire facts and sample packet layouts were supplied in the
+"Shouqu projection - source and protocol package". The input package declares
+no standalone source license and is retained locally as reference material.
+App/ShouquProtocol.swift and ShouquConnection.swift use this project's existing
+socket/framing/RSA components; the source package is not redistributed.
 
 Sundiro Honda NS125LA (2025/2026, ABS 5-inch TFT) instrument profile
 -------------------------------------------------------------------
@@ -149,19 +133,16 @@ notes of zs1211/ns125la-carwith (doc/01-protocol-overview.md,
 doc/04-ns125la-ios-adaptation-guide.md, doc/06-ble-preconnect-and-p2p-architecture.md).
 That repository declares no LICENSE file; no source code was copied into this
 project. App/PxcConnection.swift and App/CfmotoOutput.swift implement the wire
-format independently on CarWithin's existing EasyConn/PXC components
+format independently on DriveCast's existing EasyConn/PXC components
 (PxcProfileOptions flags: clientPackage, phoneOS, fingerprint,
 appendsVideoTimestamp, conditionalExtensionFlag, repliesClientInfoAck).
-No captured HUID, package credential, RSA key pair or screen recording is
-bundled. The local RSA identity is generated by CarWithin on first use.
-Vehicle acceptance still requires an NS125LA with the 5-inch TFT cluster.
 
 DL protocol framing and field layouts adapt NinebotEnhance contributors' DL BMS
 implementation, commit 2eb54bbd47f8edd89c9b7d7423487d520b01b04f, Apache-2.0.
 https://github.com/wx9614-cell/NinebotEnhance
 Modified Swift session validates request correlation, frame bounds and read-only
 commands. Applicable notice, full license and modification description are in
-App/DL-BMS-LICENSE.txt, bundled in the app. No Android runtime is included.
+App/DL-BMS-LICENSE.txt and the Android copy under assets/licenses/.
 
 micro-ecc v1.1 (24c60e243580c7868f4334a1ba3123481fe1aa48), Kenneth MacKay,
 BSD-2-Clause; unmodified vendor files under Sources/CTDSCarKitCrypto/Vendor/micro-ecc.
@@ -171,16 +152,15 @@ https://github.com/kmackay/micro-ecc
 
 KoveMirror (MIT)
 ----------------
-The experimental KOVE 800X 2024 Touring output uses the Kove24 Swift code
-from a contributor's CarWithin 1.5.71 source delivery, adapted from
+The KOVE 800X 2024 Touring output uses a contributed Kove24 Swift adaptation of
 https://github.com/MapaX/KoveMirror. See LICENSES/KoveMirror-MIT.txt.
 
-CFMOTO 800MT-X (Portrait CFDL26, experimental)
----------------------------------------------
-Experimental wire facts for the portrait CFMOTO 800MT-X MotoPlay / CFDL26
+CFMOTO 800MT-X (Portrait CFDL26)
+------------------------------
+Wire facts for the portrait CFMOTO 800MT-X MotoPlay / CFDL26
 instrument (portrait capture alignment, 0x10600 time sync reply, 0x10450 time
 query, post-CHECK_SN notify acknowledgements, and non-touch supportFunction=128
 CLIENT_INFO fields) were cross-checked against zanderp/open-cfmoto
 (https://github.com/zanderp/open-cfmoto, AGPL-3.0-or-later). Implemented
-independently on CarWithin's existing PxcConnection / CfmotoOutput (iOS) and
-TailingConnection (Android) stacks; subject to real-vehicle verification.
+independently on DriveCast's existing PxcConnection / CfmotoOutput (iOS) and
+TailingConnection (Android) stacks.

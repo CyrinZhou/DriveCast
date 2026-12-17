@@ -1469,7 +1469,7 @@ class MainActivity : ComponentActivity() {
     }
 
     // HyperOS may block a cold launch onto the CarWith display. Keep the current
-    // navigation task intact and return to the existing CarWithin activity.
+    // navigation task intact and return to the existing DriveCast activity.
     private fun warmUpAmapForXiaomi() {
         val amap = packageManager.getLaunchIntentForPackage("com.autonavi.minimap")
             ?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED or Intent.FLAG_ACTIVITY_NO_ANIMATION)

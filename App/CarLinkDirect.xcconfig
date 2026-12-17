@@ -1,4 +1,4 @@
 #include? "../.local/carlink-direct/output.xcconfig"
 
 // NEHotspotConfiguration keeps the user's confirmed dashboard network available for auto-join.
-TDS_WIFI_ENTITLEMENTS[sdk=iphoneos*] = App/CarWithin.entitlements
+TDS_WIFI_ENTITLEMENTS[sdk=iphoneos*] = App/DriveCast.entitlements

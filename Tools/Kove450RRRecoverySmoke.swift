@@ -116,7 +116,7 @@ private struct Fixture {
     let wifi = Box<String?>("127.0.0.1")
     let logs = Box<[String]>([]), states = Box<[String]>([]), requests = Box(0)
     let defaults: UserDefaults
-    let suite = "CarWithin.KoveRecoveryTest." + UUID().uuidString
+    let suite = "DriveCast.KoveRecoveryTest." + UUID().uuidString
 
     static var policy: Kove450RRRecovery.Policy {
         .init(delays: [0.10, 0.15, 0.20], window: 5, opening: 1.6, stableStreaming: 60)

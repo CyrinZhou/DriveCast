@@ -9,7 +9,7 @@ final class KoveConnection: NSObject, @unchecked Sendable {
     private let localAddress: String
     private let onLog: (String) -> Void
     private let onControl: (CarPlayControl) -> Void
-    private let queue = DispatchQueue(label: "CarWithin.kove.connection", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "DriveCast.kove.connection", qos: .userInitiated)
     private let condition = NSCondition()
 
     private var closed = false
@@ -566,7 +566,7 @@ extension KoveConnection: CBCentralManagerDelegate {
         case .poweredOff:
             onLog("请打开 iPhone 蓝牙以连接凯越 800X")
         case .unauthorized:
-            onLog("请在系统设置中允许 CarWithin 使用蓝牙")
+            onLog("请在系统设置中允许 DriveCast 使用蓝牙")
         default:
             onLog("凯越 800X 等待蓝牙状态恢复")
         }

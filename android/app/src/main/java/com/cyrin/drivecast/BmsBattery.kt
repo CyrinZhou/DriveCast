@@ -1,4 +1,4 @@
-// Read-only frame layouts adapted from the CarWithin iOS maibms adapters (MIT).
+// Read-only frame layouts adapted from the upstream iOS maibms adapters (MIT); see android/THIRD_PARTY_NOTICES.md.
 package com.cyrin.drivecast
 
 import android.annotation.SuppressLint

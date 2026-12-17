@@ -4,7 +4,7 @@ import VideoToolbox
 
 /// CarPlay H.264 -> bounded decoder -> safe-area compositor -> 600x1024 H.264 -> ThinkerRide.
 final class KoveOutput {
-    private let queue = DispatchQueue(label: "CarWithin.kove.output", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "DriveCast.kove.output", qos: .userInitiated)
     private var session: Session?
 
     deinit { stop() }

@@ -3,7 +3,7 @@ import CoreImage
 import Foundation
 import VideoToolbox
 
-// Original CarWithin v1.0.3 6.2-inch stack, isolated from SE+ adaptations.
+// Original upstream v1.0.3 6.2-inch stack, isolated from SE+ adaptations; see THIRD_PARTY_NOTICES.txt.
 // The connection and media negotiation stay in the original 6.2-inch stack.
 enum Zeeho62Legacy {
     /// Owned by the receiver queue. Every attempt gets a new legacy session and fresh codec state.
@@ -90,7 +90,7 @@ enum Zeeho62Legacy {
         static let height = 480
         static let fps = 25
 
-        private let queue = DispatchQueue(label: "CarWithin.zeeho", qos: .userInitiated)
+        private let queue = DispatchQueue(label: "DriveCast.zeeho", qos: .userInitiated)
         private var session: Session?
         private var bmsImage: CGImage?
         private var bmsConfiguration = ANTBMSCardConfiguration()

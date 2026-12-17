@@ -38,7 +38,7 @@ final class DeclaredJPEGOutput {
     deinit { stop() }
 
     private final class Session: @unchecked Sendable {
-        private let queue = DispatchQueue(label: "CarWithin.DeclaredJPEG")
+        private let queue = DispatchQueue(label: "DriveCast.DeclaredJPEG")
         private let lock = NSLock()
         private var active = true
         private var ready = false

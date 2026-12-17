@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 project_root="$(cd "$(dirname "$0")/.." && pwd)"
-work_dir="$(mktemp -d /private/tmp/carwithin-kove450rr.XXXXXX)"
+work_dir="$(mktemp -d /private/tmp/drivecast-kove450rr.XXXXXX)"
 trap 'rm -rf "$work_dir"' EXIT
 python3 "$project_root/Tools/kove450rr_settings_fixture.py" "$project_root" "$work_dir/SettingsSmoke.swift"
 swiftc -swift-version 5 \

@@ -48,11 +48,11 @@ internal object Rc401Hotspot {
     fun withPower(context: Context, project: () -> Unit) {
         val wake = runCatching {
             context.getSystemService(PowerManager::class.java)
-                .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "CarWithin:RC401").apply { acquire(2 * 3600_000L) }
+                .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "DriveCast:RC401").apply { acquire(2 * 3600_000L) }
         }.getOrNull()
         val wifi = runCatching {
             context.applicationContext.getSystemService(WifiManager::class.java)
-                .createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "CarWithin:RC401").apply { acquire() }
+                .createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "DriveCast:RC401").apply { acquire() }
         }.getOrNull()
         try {
             project()

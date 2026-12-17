@@ -8,7 +8,7 @@ final class ZeehoOutput {
     static let height = 480
     static let fps = 25
 
-    private let queue = DispatchQueue(label: "CarWithin.zeeho", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "DriveCast.zeeho", qos: .userInitiated)
     private var session: Session?
 
     deinit { stop() }

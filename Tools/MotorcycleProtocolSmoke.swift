@@ -76,7 +76,7 @@ final class ThinkerRideBLE {
                    "MotoPlay profiles are opt-in and require a verified vehicle hotspot")
         try expect(MotorcycleProfile.allCases.filter { $0.pxcProfile.usesAdvancedEasyConnProfile } == [.cfmoto800NKAdvanced],
                    "800NK Advanced selects the distinct CFDL26 profile")
-        let defaultsName = "carwithin-motoplay-test." + UUID().uuidString
+        let defaultsName = "drivecast-motoplay-test." + UUID().uuidString
         let defaults = UserDefaults(suiteName: defaultsName)!
         defer { defaults.removePersistentDomain(forName: defaultsName) }
         let mt450 = MotorcycleProfile.cfmoto450MT

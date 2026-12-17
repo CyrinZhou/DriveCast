@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 project_root="$(cd "$(dirname "$0")/.." && pwd)"
-work_dir="$(mktemp -d "${TMPDIR:-/tmp}/carwithin-yadea.XXXXXX")"
+work_dir="$(mktemp -d "${TMPDIR:-/tmp}/drivecast-yadea.XXXXXX")"
 trap 'rm -rf "$work_dir"' EXIT
 swiftc -swift-version 5 "$project_root/App/YadeaProtocol.swift" \
   "$project_root/Tools/YadeaProtocolSmoke.swift" -o "$work_dir/yadea-test"

@@ -3,9 +3,8 @@ Copyright © 2026 Cyrin
 Project: https://github.com/CyrinZhou/DriveCast
 Contact: cyrin.zhou@foxmail.com
 
-This application includes code derived from CarWithin.
-Original CarWithin copyright: Copyright © 2026 xmz28 and its contributors.
-Upstream source: https://github.com/xmz28/CarWithin
+Original copyright: Copyright © 2026 xmz28 and its contributors.
+Source attribution: https://github.com/CyrinZhou/DriveCast/blob/master/android/THIRD_PARTY_NOTICES.md
 
 The combined distribution is AGPL-3.0-only. Original author attributions and
 individual third-party licenses remain applicable to their respective modules.

@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-test_dir="$(mktemp -d "${TMPDIR:-/tmp}/carwithin-first-video.XXXXXX")"
+test_dir="$(mktemp -d "${TMPDIR:-/tmp}/drivecast-first-video.XXXXXX")"
 trap 'rm -rf "$test_dir"' EXIT
 xcrun clang -c Sources/CTDSCarKitCrypto/TDSCarKitCrypto.c -I Sources/CTDSCarKitCrypto/include -o "$test_dir/crypto.o"
 xcrun clang -c Sources/CTDSCarKitCrypto/DLSecp256k1.c -I Sources/CTDSCarKitCrypto/include -o "$test_dir/dl.o"

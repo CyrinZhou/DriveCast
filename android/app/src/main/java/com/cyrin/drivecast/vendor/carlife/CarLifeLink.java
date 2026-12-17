@@ -1,4 +1,4 @@
-// Derived from CarNine (c) 2026 xiaolu5hao, Apache-2.0. Modified for CarWithin. See bundled notices.
+// Derived from CarNine (c) 2026 xiaolu5hao, Apache-2.0. Subsequent upstream modifications: see bundled DriveCast-NOTICE.txt.
 package com.cyrin.drivecast.vendor.carlife;
 
 import java.io.EOFException;
@@ -543,7 +543,7 @@ public final class CarLifeLink {
         boolean navigation = frame.channel == Channel.TTS;
         int id = frame.messageId;
         if (observedAudioFrames.size() < 16 && observedAudioFrames.add(id)) {
-            android.util.Log.i("CarWithinAudio", "CarLife " + frame.channel + " 消息 0x"
+            android.util.Log.i("DriveCastAudio", "CarLife " + frame.channel + " 消息 0x"
                 + Integer.toHexString(id) + "，载荷 " + frame.body.length + " 字节");
         }
         if (id == 0x00030002 || id == 0x00030003 || id == 0x00040002) {

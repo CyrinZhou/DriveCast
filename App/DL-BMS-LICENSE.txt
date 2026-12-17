@@ -2,7 +2,7 @@ DL protocol adaptation: NinebotEnhance contributors, Copyright 2026.
 https://github.com/wx9614-cell/NinebotEnhance
 Reference commit: 2eb54bbd47f8edd89c9b7d7423487d520b01b04f
 Apache-2.0. Adapted to Swift with strict request correlation, bounded streaming,
-read-only allowlist, optional fields and CarWithin's telemetry model.
+read-only allowlist, optional fields and telemetry mapping.
 DL-only protocol and ECDH behavior referenced; Android, LSPosed and Shizuku code
 are not included. Original project notice: "Ninebot Enhance — Copyright 2026 Ninebot Enhance contributors."
 

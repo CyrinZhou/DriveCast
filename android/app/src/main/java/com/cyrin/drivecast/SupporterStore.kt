@@ -44,7 +44,7 @@ internal val appContributors = listOf(
     SupportContributor("Yont502", "极核 AE3／AE3i 五寸档位与协议验证", "Yont502"),
     SupportContributor("zhanxin-xu", "Android 凯越 450RR 曼岛一代、450R 2024 款、亿连蓝牙、高德完整地图、全屏预览及音频缓冲优化", "zhanxin-xu"),
     SupportContributor("lzmdps", "Android OPPO Car+ 的高德完整地图适配", "lzmdps"),
-    SupportContributor("zzw757026112-oss", "CarWithinPro 的 iOS 16 启动时序修复参考", "zzw757026112-oss"),
+    SupportContributor("zzw757026112-oss", "iOS 16 启动时序修复参考", "zzw757026112-oss"),
     SupportContributor("KAWS-mate", "Android 小米 CarWith 4.1 协商与通道重试适配", "KAWS-mate"),
     SupportContributor("gengetsurin-hub", "Android 凯越 625X 实车测试与 20 FPS 档位调整", "gengetsurin-hub"),
     SupportContributor("wxj612", "赛科龙 RT250 适配、Android 转码与 OPPO 音频路由参考", "wxj612"),

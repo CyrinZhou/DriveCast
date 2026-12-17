@@ -59,7 +59,7 @@ final class DiagnosticLogStoreTests: XCTestCase {
 
         let files = store.listFiles()
         XCTAssertEqual(files.count, 1)
-        XCTAssertEqual(files[0].name, "CarWithin-2026-12-03.txt")
+        XCTAssertEqual(files[0].name, "DriveCast-2026-12-03.txt")
 
         let content = try String(contentsOf: files[0].url, encoding: .utf8)
         XCTAssertTrue(content.contains("first line password=<redacted>"))
@@ -145,7 +145,7 @@ final class DiagnosticLogStoreTests: XCTestCase {
 
         let exportOne = expectation(description: "exportOne")
         store.exportForSharing(temporaryDirectory: tempRoot) { url in
-            XCTAssertEqual(url?.lastPathComponent, "CarWithin-2026-12-02.txt")
+            XCTAssertEqual(url?.lastPathComponent, "DriveCast-2026-12-02.txt")
             exportOne.fulfill()
         }
         wait(for: [exportOne], timeout: 2)

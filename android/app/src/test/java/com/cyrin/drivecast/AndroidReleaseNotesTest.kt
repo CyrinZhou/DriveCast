@@ -5,7 +5,7 @@ import org.junit.Test
 
 class AndroidReleaseNotesTest {
     @Test fun sharedReleaseWithIosOnlyNotesDoesNotShowThemInAndroid() {
-        assertEquals("", androidNotes(release("v1.0.7", "## CarWithin iOS 1.0.7\n- CarPlay")))
+        assertEquals("", androidNotes(release("v1.0.7", "## DriveCast iOS 1.0.7\n- CarPlay")))
     }
 
     @Test fun sharedReleaseShowsJustTheAndroidSectionIncludingItsSubsections() {

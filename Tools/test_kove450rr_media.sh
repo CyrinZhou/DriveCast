@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 project_root="$(cd "$(dirname "$0")/.." && pwd)"
-work_dir="$(mktemp -d /private/tmp/carwithin-kove-media.XXXXXX)"
+work_dir="$(mktemp -d /private/tmp/drivecast-kove-media.XXXXXX)"
 trap 'rm -rf "$work_dir"' EXIT
 swiftc -swift-version 5 \
   "$project_root"/Sources/TDSCarKitCore/{Binary,VideoCodec,AnnexB,Localization}.swift \

@@ -116,8 +116,8 @@ final class ProtocolTests: XCTestCase {
         }
     }
     func testAnnexBConversionBenchmark() throws {
-        guard ProcessInfo.processInfo.environment["CARWITHIN_BENCHMARK"] == "1" else {
-            throw XCTSkip("set CARWITHIN_BENCHMARK=1 to run the benchmark")
+        guard ProcessInfo.processInfo.environment["DRIVECAST_BENCHMARK"] == "1" else {
+            throw XCTSkip("set DRIVECAST_BENCHMARK=1 to run the benchmark")
         }
         var frame = Data()
         for index in 0..<120 {

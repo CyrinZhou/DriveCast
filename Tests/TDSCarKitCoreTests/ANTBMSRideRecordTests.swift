@@ -12,7 +12,7 @@ final class ANTBMSRideRecordTests: XCTestCase {
     }
 
     private func withStore(_ body: (BMSRideRecordStore) throws -> Void) throws {
-        let suite = "CarWithin.BMSRecordsTest.\(UUID().uuidString)"
+        let suite = "DriveCast.BMSRecordsTest.\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         try body(BMSRideRecordStore(defaults: defaults))

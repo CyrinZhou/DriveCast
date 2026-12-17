@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
-work="$(mktemp -d /private/tmp/carwithin-kove-source.XXXXXX)"
+work="$(mktemp -d /private/tmp/drivecast-kove-source.XXXXXX)"
 trap 'rm -rf "$work"' EXIT
 xcrun clang -c "$root/Sources/CTDSCarKitCrypto/TDSCarKitCrypto.c" \
   -I "$root/Sources/CTDSCarKitCrypto/include" -o "$work/core.o"

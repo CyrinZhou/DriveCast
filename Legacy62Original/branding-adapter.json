@@ -1,0 +1,8 @@
+{
+  "output": [
+    {
+      "original": "DispatchQueue(label: \"{upstream_product}.zeeho\", qos: .userInitiated)",
+      "adapted": "DispatchQueue(label: \"DriveCast.zeeho\", qos: .userInitiated)"
+    }
+  ]
+}

@@ -56,7 +56,7 @@ struct IOSUpdateMetadata: Codable, Sendable {
     let notes: String
     var notesEn: String? = nil
 
-    func localizedNotes(english: Bool = CarWithinLanguage.isEnglish) -> String {
+    func localizedNotes(english: Bool = DriveCastLanguage.isEnglish) -> String {
         guard english, let translated = notesEn?.trimmingCharacters(in: .whitespacesAndNewlines),
               !translated.isEmpty else { return notes }
         return translated
@@ -204,7 +204,7 @@ struct AppUpdatePolicy {
     static let interval: TimeInterval = 24 * 60 * 60
     let defaults: UserDefaults
     init(defaults: UserDefaults = .standard) { self.defaults = defaults }
-    private let prefix = "carwithin.updates."
+    private let prefix = "drivecast.updates."
 
     func shouldCheck(now: TimeInterval = Date().timeIntervalSince1970) -> Bool {
         let retry = defaults.double(forKey: prefix + "retry")

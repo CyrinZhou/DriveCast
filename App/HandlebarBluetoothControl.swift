@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// The volume-channel mapping was contributed by XiAn-JackMa in CarWithin #103.
+// The volume-channel mapping was contributed by XiAn-JackMa; see THIRD_PARTY_NOTICES.txt.
 import AVFoundation
 import MediaPlayer
 import UIKit

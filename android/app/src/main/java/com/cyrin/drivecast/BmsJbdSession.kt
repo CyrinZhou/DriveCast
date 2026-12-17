@@ -1,6 +1,6 @@
 package com.cyrin.drivecast
 
-// JBD read and module authentication from the CarWithin iOS maibms adapter (MIT).
+// JBD read and module authentication from the upstream iOS maibms adapter (MIT); see android/THIRD_PARTY_NOTICES.md.
 internal class JbdBmsSession(private val password: String, mac: String = "") : BmsReadSession {
     private var pending = 0
     private var sent = 0L

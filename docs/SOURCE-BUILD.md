@@ -60,3 +60,7 @@ cd android
 `App/`、`Sources/` 与 Swift 工具保留在仓库中，引用来源及代码位置统一见[第三方声明](../android/THIRD_PARTY_NOTICES.md)。DriveCast 当前只发布 Android APK，没有 IPA；iOS 更新服务只识别 DriveCast iOS 清单，不能使用 Android Release 升级。
 
 macOS 上可用 `python3 Tools/generate_project.py` 生成 Xcode 工程，再以自己的团队及 Bundle ID 构建。真实 CarPlay 联调需要有权使用的 MFi 配件身份，源码不附带该材料。身份文件、设备签名与发布密钥都应保留在本地授权环境。各原始模块的许可与出处见 [Android 第三方声明](../android/THIRD_PARTY_NOTICES.md)及仓库原有许可文件。
+
+`Vendor/OpenCfMotoKit` 只保留当前构建所需的源码与已启用的协议回归，裁剪范围和上游版本见其 [PROVENANCE.md](../Vendor/OpenCfMotoKit/PROVENANCE.md)。原始许可及署名一并保留。
+
+中文与英文界面文案维护于 `App/Localization/Localizable.xcstrings`，权限说明维护于该目录下的 `*.lproj/InfoPlist.strings`。英文浏览器接收页的译文映射位于 `Tools/localization/browser.en.json`，修改后运行 `python Tools/prepare_english_receiver.py` 生成 `App/Localization/Receiver.en.html`。

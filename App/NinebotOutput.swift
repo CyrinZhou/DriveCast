@@ -48,7 +48,7 @@ final class NinebotOutput {
         self.makeDecoder = makeDecoder
     }
 
-    private let queue = DispatchQueue(label: "CarWithin.ninebot", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "DriveCast.ninebot", qos: .userInitiated)
     private var session: Session?
 
     private var bmsImage: CGImage?

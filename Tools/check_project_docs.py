@@ -62,6 +62,7 @@ def main() -> None:
 
     if errors:
         raise SystemExit("\n".join(errors))
+    subprocess.run([sys.executable, str(ROOT / "Tools/check_project_identity.py")], check=True)
     subprocess.run([sys.executable, str(ROOT / "Tools/sync_vehicle_docs.py"), "--check"], check=True)
     print(f"PASS: {len(documents)} Markdown documents, current support endpoints and independent supporter data")
 

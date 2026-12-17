@@ -29,7 +29,7 @@ struct FirstVideoSmoke {
     }
 
     static func test(videoFirst: Bool, verified: Bool) throws {
-        let queue = DispatchQueue(label: "CarWithin.first-video-test")
+        let queue = DispatchQueue(label: "DriveCast.first-video-test")
         let media = CarPlayMediaSession(queue: queue, secret: SymmetricKey(size: .bits256),
                                         peerAddress: "127.0.0.1", audioEnabled: false, hevc: false,
                                         verifiedStreams: verified ? .init() : nil)

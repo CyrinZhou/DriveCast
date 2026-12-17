@@ -57,7 +57,7 @@ class EasyConnBleProtocolTest {
         assertEquals(4194304, profile.bitrate())
         assertTrue(profile.easyConn())
         assertTrue(profile.easyConnBle())
-        assertEquals("net.easyconn.carman.easyride", profile.pxcPackage("com.xmz28.carwithin"))
+        assertEquals("net.easyconn.carman.easyride", profile.pxcPackage("com.cyrin.drivecast"))
         assertEquals("凯越 450RR 曼岛一代（亿连仪表）", InstrumentModel.KOVE_450RR_MAN_ISLAND_1.title)
         assertEquals("凯越 450R 24 款（亿连仪表）", InstrumentModel.KOVE_450R_2024.title)
         assertTrue(InstrumentModel.KOVE_450R_2024.usesEasyConnBle)

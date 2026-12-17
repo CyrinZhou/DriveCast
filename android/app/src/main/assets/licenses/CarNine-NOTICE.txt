@@ -12,9 +12,9 @@ Third-party acknowledgements
   ble/NbFrames.java were written against that project's protocol description
   and test vectors.
 
-* CarLocal / CarWithin / OcarPlay
-  Protocol research references only; no source code or binaries from these
-  projects are redistributed in this repository.
+* CarLife protocol research
+  References relevant to the imported CarLife session and H.264 decoder
+  are consolidated in android/THIRD_PARTY_NOTICES.md.
 
 * Android Open Source Project, AndroidX, Material Components
   Apache License 2.0.

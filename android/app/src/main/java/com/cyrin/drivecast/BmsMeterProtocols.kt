@@ -1,6 +1,6 @@
 package com.cyrin.drivecast
 
-// Read-only Android port of the CarWithin iOS meter adapters. See maibms MIT notice.
+// Read-only Android port of the upstream iOS meter adapters. See maibms MIT notice and android/THIRD_PARTY_NOTICES.md.
 internal interface BmsReadSession : AutoCloseable {
     fun request(now: Long): ByteArray?
     fun append(bytes: ByteArray, now: Long): List<BmsReading>

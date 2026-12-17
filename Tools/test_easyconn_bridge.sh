@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
-work="$(mktemp -d "${TMPDIR:-/tmp}/carwithin-easyconn-wire.XXXXXX")"
+work="$(mktemp -d "${TMPDIR:-/tmp}/drivecast-easyconn-wire.XXXXXX")"
 cleanup() {
   sudo ifconfig lo0 -alias 198.18.0.1 >/dev/null 2>&1 || true
   sudo ifconfig lo0 -alias 198.18.0.2 >/dev/null 2>&1 || true

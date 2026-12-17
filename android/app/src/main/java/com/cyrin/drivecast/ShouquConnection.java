@@ -1,7 +1,7 @@
 package com.cyrin.drivecast;
 
 // SPDX-License-Identifier: AGPL-3.0-only
-// Based on CarWithin iOS v1.0.8 ShouquConnection and ShouquProtocol.
+// Based on the upstream iOS v1.0.8 ShouquConnection and ShouquProtocol; see android/THIRD_PARTY_NOTICES.md.
 import android.content.Context;
 import android.os.Build;
 import android.os.SystemClock;

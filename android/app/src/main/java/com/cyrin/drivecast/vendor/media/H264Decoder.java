@@ -1,4 +1,4 @@
-// Derived from CarNine (c) 2026 xiaolu5hao, Apache-2.0. Modified for CarWithin. See bundled notices.
+// Derived from CarNine (c) 2026 xiaolu5hao, Apache-2.0. Subsequent upstream modifications: see bundled DriveCast-NOTICE.txt.
 package com.cyrin.drivecast.vendor.media;
 
 import android.graphics.Bitmap;

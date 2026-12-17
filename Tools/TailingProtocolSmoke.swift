@@ -303,7 +303,7 @@ struct TailingTests {
         let address = "127.0.0.1"
         let listener = try TailingSocket.listening(localIP: address, port: 10930)
         defer { listener.close() }
-        let phone = TailingPhoneInfo(package: "CarWithin", versionCode: 22, model: "iPhone",
+        let phone = TailingPhoneInfo(package: "DriveCast", versionCode: 22, model: "iPhone",
                                      systemVersion: "27.0", width: 430, height: 932, rotation: 0)
         let connection = PxcConnection(localIP: address, targetIP: address, phone: phone, dashboard: "150D",
             identityProvider: { identity }, variant: .zontes150D,
@@ -700,7 +700,7 @@ struct TailingTests {
         reservations.forEach { $0.close() }
         let identity = try TailingIdentity.generate()
         let connection = TailingConnection(localIP: "127.0.0.1", targetIP: "127.0.0.1", profile: .tailing43,
-            phone: TailingPhoneInfo(package: "test.carwithin", versionCode: 2, model: "iPhone", systemVersion: "17", width: 1320, height: 2868, rotation: 0),
+            phone: TailingPhoneInfo(package: "test.drivecast", versionCode: 2, model: "iPhone", systemVersion: "17", width: 1320, height: 2868, rotation: 0),
             ports: ports, identityProvider: { identity }, log: { _ in })
         defer { connection.close() }
         let done = DispatchGroup(); done.enter()
@@ -734,7 +734,7 @@ struct TailingTests {
         reservations.forEach { $0.close() }
         let identity = try TailingIdentity.generate()
         let connection = TailingConnection(localIP: "127.0.0.1", targetIP: "127.0.0.1", profile: .tailing43,
-            phone: TailingPhoneInfo(package: "test.carwithin", versionCode: 2, model: "iPhone", systemVersion: "17", width: 1320, height: 2868, rotation: 0),
+            phone: TailingPhoneInfo(package: "test.drivecast", versionCode: 2, model: "iPhone", systemVersion: "17", width: 1320, height: 2868, rotation: 0),
             ports: ports, identityProvider: { identity }, log: { _ in })
         defer { connection.close() }
         let done = DispatchGroup(); done.enter()

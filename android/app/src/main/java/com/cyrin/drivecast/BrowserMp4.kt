@@ -4,7 +4,7 @@ import java.io.ByteArrayOutputStream
 import java.nio.ByteBuffer
 import java.util.concurrent.ArrayBlockingQueue
 
-/** Live AVC fragments, based on the iOS CarWithin FragmentedMP4 writer. */
+/** Live AVC fragments, based on the upstream iOS FragmentedMP4 writer; see android/THIRD_PARTY_NOTICES.md. */
 internal object BrowserMp4 {
     private fun words(vararg values: Int) = ByteBuffer.allocate(values.size * 4).apply {
         values.forEach { putInt(it) }
@@ -24,7 +24,7 @@ internal object BrowserMp4 {
             matrix + ByteArray(24) + words(2))
         val tkhd = full("tkhd", words(0, 0, 1, 0, 0) + ByteArray(16) + matrix + words(width shl 16, height shl 16), 7)
         val mdhd = full("mdhd", words(0, 0, 1000000, 0) + shorts(0x55c4, 0))
-        val hdlr = full("hdlr", words(0) + "vide".toByteArray() + ByteArray(12) + "CarWithin\u0000".toByteArray())
+        val hdlr = full("hdlr", words(0) + "vide".toByteArray() + ByteArray(12) + "DriveCast\u0000".toByteArray())
         val visual = ByteArray(6) + shorts(1) + ByteArray(16) + shorts(width, height) +
             words(0x00480000, 0x00480000, 0) + shorts(1) + ByteArray(32) + shorts(24, 65535) + box("avcC", config)
         val stbl = box("stbl", full("stsd", words(1) + box("avc1", visual)) +

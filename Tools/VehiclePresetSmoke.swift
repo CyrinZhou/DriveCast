@@ -9,7 +9,7 @@ import Foundation
         let store = VehiclePresetStore(file: file)
         let source = "https://github.com/example/profiles"
         let samples = try FileManager.default.contentsOfDirectory(atPath: "Examples/VehiclePresets").sorted()
-        for sample in samples where sample != "carwithin.ninebot-group.cwprofile" {
+        for sample in samples where sample != "drivecast.ninebot-group.cwprofile" {
             let data = try Data(contentsOf: URL(fileURLWithPath: "Examples/VehiclePresets/" + sample))
             let preset = try VehiclePreset.decode(data)
             precondition(sample == preset.id + ".cwprofile")
@@ -71,7 +71,7 @@ import Foundation
         let countAfter = try store.load().count
         precondition(countAfter == countBefore)
 
-        let groupFile = "Examples/VehiclePresets/carwithin.ninebot-group.cwprofile"
+        let groupFile = "Examples/VehiclePresets/drivecast.ninebot-group.cwprofile"
         let data = try Data(contentsOf: URL(fileURLWithPath: groupFile))
         let package = try VehiclePresetPackage.decode(data)
         precondition(package.groupName == "九号" && package.profiles.count == 2)

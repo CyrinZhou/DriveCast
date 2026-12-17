@@ -8,7 +8,7 @@ DriveCast currently ships Android APKs only. It projects a same-phone CarLife in
 
 Requires Android 8.0+. Download `DriveCast-Android-<version>.apk` from [official Releases](https://github.com/CyrinZhou/DriveCast/releases/latest). Android may request permission for the browser, file manager or DriveCast to install packages; final installation always requires system confirmation.
 
-The application ID is `com.cyrin.drivecast`. Update an existing independent DriveCast installation in place with the same official signing key and a higher versionCode; keep the old app if a signature check fails. Independent 1.0.0 needs a manual update to 1.0.1 or later to enable the new update source. The older CarWithin package can coexist, with separate settings and permissions.
+The application ID is `com.cyrin.drivecast`. Update an existing independent DriveCast installation in place with the same official signing key and a higher versionCode; keep the old app if a signature check fails. Independent 1.0.0 needs a manual update to 1.0.1 or later to enable the new update source. Older apps with a different application ID can coexist, with separate settings and permissions.
 
 CarLife mode needs a compatible OPPO Car+, Xiaomi CarWith, vivo Jovi InCar or standalone Baidu CarLife+ host. Other content sources do not require that host.
 

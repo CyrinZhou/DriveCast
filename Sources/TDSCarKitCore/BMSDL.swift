@@ -1,5 +1,5 @@
 // DL wire layout adapted from NinebotEnhance 2eb54bb (Apache-2.0).
-// Swift session, validation and telemetry mapping are modified for CarWithin.
+// Swift session, validation and telemetry mapping retain the upstream adaptation; see THIRD_PARTY_NOTICES.txt.
 // See App/DL-BMS-LICENSE.txt. No parameter or protection control commands.
 import Foundation
 #if SWIFT_PACKAGE

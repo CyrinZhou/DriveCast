@@ -154,7 +154,7 @@ code += '    func checkBrands() {\n' + brands + '''
     }
 }
 func verifyKoveSettings() {
-    let suite = "CarWithin.settings-smoke." + UUID().uuidString
+    let suite = "DriveCast.settings-smoke." + UUID().uuidString
     let defaults = UserDefaults(suiteName: suite)!
     defer { defaults.removePersistentDomain(forName: suite) }
     KoveSettingsFixture(defaults: defaults).verify()

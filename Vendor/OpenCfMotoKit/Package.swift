@@ -7,41 +7,9 @@ let package = Package(
     platforms: [.iOS(.v15), .macOS(.v13)],
     products: [.library(name: "OpenCfMotoCore", targets: ["OpenCfMotoCore"])],
     targets: [
-        // CarWithin uses the EasyConn transport and its dependencies.
-        .target(name: "OpenCfMotoCore", exclude: [
-                "Trips",
-                "Nav/Core/NavStrings.swift",
-                "Settings/SettingsStore.swift",
-                "Settings/SettingsBackup.swift",
-                "Dash/DashCamera.swift",
-                "Dash/DashFocus.swift",
-                "Dash/DashFollowEase.swift",
-                "Dash/DashGestures.swift",
-                "Dash/DashIcons.swift",
-                "Dash/DashInputMapping.swift",
-                "Dash/DashIntent.swift",
-                "Dash/DashLayout.swift",
-                "Dash/DashModel.swift",
-                "Dash/DashMusic.swift",
-                "Dash/DashPalette.swift",
-                "Dash/DashPathSVG.swift",
-                "Dash/DashSVGExporter.swift",
-                "Dash/DashScene.swift",
-                "Dash/DashStrings.swift",
-                "Dash/DashTextLayout.swift",
-                "Dash/DashUIController.swift",
-                "Dash/MapProjection.swift",
-                "Dash/MapTileSource.swift",
-                "Nav/Follow",
-                "Nav/Gpx",
-                "Nav/Places",
-                "Nav/Ride",
-                "Nav/Routing",
-                "Nav/Search",
-                "Nav/Session"
-        ]),
-        // Keep the upstream test files alongside the vendored sources.
-        // Run the suites for the EasyConn subset linked into CarWithin.
+        // DriveCast uses the EasyConn transport and its dependencies.
+        .target(name: "OpenCfMotoCore"),
+        // Run the suites for the EasyConn subset linked into DriveCast.
         .testTarget(name: "OpenCfMotoCoreTests", dependencies: ["OpenCfMotoCore"],
             sources: [
                 "ClockTimeSyncTests.swift",
@@ -52,6 +20,6 @@ let package = Package(
                 "LinkPOSIXTransportTests.swift",
                 "ProtocolClientInfoTests.swift",
                 "Support"
-            ], resources: [.copy("Fixtures")]),
+            ]),
     ]
 )

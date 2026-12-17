@@ -78,7 +78,7 @@ final class EasyConnDiscovery: NSObject, NetServiceBrowserDelegate, NetServiceDe
     }
 }
 
-/// Offline configuration import adapted from xiaoA0v0's EasyConn QR formats in CarWithin #92.
+/// Offline configuration import adapted from xiaoA0v0's EasyConn QR formats; see THIRD_PARTY_NOTICES.txt.
 struct EasyConnInstrumentQR {
     let ssid: String
     let password: String?
